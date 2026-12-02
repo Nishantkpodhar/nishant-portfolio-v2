@@ -1,0 +1,32 @@
+{
+  "name": "nishant-portfolio-v2",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@nishant-portfolio/portfolio",
+    "build": "npm run build --workspace=@nishant-portfolio/portfolio",
+    "start": "npm run start --workspace=@nishant-portfolio/portfolio",
+    "lint": "npm run lint --workspace=@nishant-portfolio/portfolio",
+    "typecheck": "npm run typecheck --workspace=@nishant-portfolio/portfolio",
+    "backend:dev": "npm run dev --workspace=@nishant-portfolio/backend",
+    "backend:build": "npm run build --workspace=@nishant-portfolio/backend",
+    "backend:start": "npm run start --workspace=@nishant-portfolio/backend",
+    "backend:typecheck": "npm run typecheck --workspace=@nishant-portfolio/backend",
+    "backend:lint": "npm run lint --workspace=@nishant-portfolio/backend",
+    "backend:test": "npm run test --workspace=@nishant-portfolio/backend",
+    "backend:db:check": "npm run db:check --workspace=@nishant-portfolio/backend",
+    "backend:seed": "npm run seed --workspace=@nishant-portfolio/backend --",
+    "backend:admin:status": "npm run admin:status --workspace=@nishant-portfolio/backend",
+    "backend:admin:create": "npm run admin:create --workspace=@nishant-portfolio/backend --",
+    "backend:admin:disable": "npm run admin:disable --workspace=@nishant-portfolio/backend --",
+    "admin:dev": "npm run dev --workspace=@nishant-portfolio/admin",
+    "admin:build": "npm run build --workspace=@nishant-portfolio/admin",
+    "admin:start": "npm run start --workspace=@nishant-portfolio/admin",
+    "admin:typecheck": "npm run typecheck --workspace=@nishant-portfolio/admin",
+    "admin:lint": "npm run lint --workspace=@nishant-portfolio/admin",
+    "admin:test": "npm run test --workspace=@nishant-portfolio/admin"
+  }
+}

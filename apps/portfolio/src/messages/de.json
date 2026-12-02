@@ -1,0 +1,58 @@
+{
+  "Navbar": {
+    "mainNavigation": "Hauptnavigation",
+    "role": "Full-Stack-Entwickler",
+    "chooseLanguage": "Sprache auswählen",
+    "toggleTheme": "Farbschema wechseln",
+    "toggleNavigation": "Navigation umschalten",
+    "hireMe": "Kontakt",
+    "home": "Startseite",
+    "about": "Über mich",
+    "skills": "Fähigkeiten",
+    "experience": "Berufserfahrung",
+    "projects": "Projekte",
+    "contact": "Kontakt"
+  },
+  "Hero": {
+    "experienceLabel": "Erfahrung",
+    "frontendLabel": "Frontend",
+    "backendLabel": "Backend",
+    "learningLabel": "Lerne"
+  },
+  "Contact": {
+    "genericError": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "thankYou": "Vielen Dank!",
+    "success": "Ihre Nachricht wurde erfolgreich gesendet. Ich melde mich bald bei Ihnen.",
+    "errorTitle": "Ein Fehler ist aufgetreten",
+    "closeNotification": "Benachrichtigung schließen",
+    "email": "E-Mail",
+    "emailNotSet": "E-Mail-Adresse hinzufügen",
+    "name": "Ihr Name",
+    "namePlaceholder": "Geben Sie Ihren Namen ein",
+    "emailAddress": "E-Mail-Adresse",
+    "emailPlaceholder": "sie@beispiel.de",
+    "subject": "Betreff",
+    "subjectPlaceholder": "Worum geht es?",
+    "message": "Ihre Nachricht",
+    "messagePlaceholder": "Erzählen Sie mir von Ihrem Projekt oder Ihrer Gelegenheit ...",
+    "sending": "Wird gesendet ...",
+    "send": "Nachricht senden",
+    "nameRequired": "Bitte geben Sie Ihren Namen ein.",
+    "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "subjectRequired": "Bitte geben Sie einen Betreff ein.",
+    "messageInvalid": "Die Nachricht muss zwischen 10 und 5.000 Zeichen lang sein."
+  },
+  "Common": {
+    "loading": "Portfolio-Inhalte werden geladen …",
+    "errorTitle": "Portfolio-Inhalte sind nicht verfügbar",
+    "errorMessage": "Die Inhalte konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "emptyPortfolio": "Es wurden noch keine Portfolio-Inhalte veröffentlicht.",
+    "technologies": "Technologien",
+    "retry": "Erneut versuchen",
+    "imageUnavailable": "Bild nicht verfügbar"
+  },
+  "Metadata": {
+    "title": "Nishant Kumar | Senior Full-Stack-Entwickler",
+    "description": "Das Portfolio von Nishant Kumar. Senior Full-Stack-Entwickler mit mehr als sieben Jahren Erfahrung mit React.js, Next.js, TypeScript, JavaScript und Node.js."
+  }
+}

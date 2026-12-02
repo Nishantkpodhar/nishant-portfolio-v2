@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "portfolio.schema.json",
+  "title": "Localized portfolio API payload",
+  "type": "object",
+  "required": ["locales"],
+  "properties": {
+    "locales": {
+      "type": "object",
+      "required": ["en", "hi", "de", "fr", "es"],
+      "properties": {
+        "en": { "$ref": "#/$defs/portfolio" },
+        "hi": { "$ref": "#/$defs/portfolio" },
+        "de": { "$ref": "#/$defs/portfolio" },
+        "fr": { "$ref": "#/$defs/portfolio" },
+        "es": { "$ref": "#/$defs/portfolio" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "required": ["label", "value"],
+      "properties": { "label": { "type": "string" }, "value": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "required": ["label", "href"],
+      "properties": { "label": { "type": "string" }, "href": { "type": "string" }, "external": { "type": "boolean" } },
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "required": ["id", "type", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["default", "profile", "skill", "experience", "project", "contact", "statistics", "feature"] },
+        "title": { "type": "string" }, "subtitle": { "type": "string" }, "description": { "type": "string" },
+        "image": { "type": "string" }, "imageAlt": { "type": "string" }, "icon": { "type": "string" }, "badge": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }, "metadata": { "type": "array", "items": { "$ref": "#/$defs/metadata" } },
+        "actions": { "type": "array", "items": { "$ref": "#/$defs/action" } }, "links": { "type": "array", "items": { "$ref": "#/$defs/action" } }, "contributions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": ["id", "type", "enabled", "order", "title", "layout", "columns", "items", "emptyMessage"],
+      "properties": {
+        "id": { "type": "string" }, "type": { "type": "string" }, "enabled": { "type": "boolean" }, "order": { "type": "integer" },
+        "title": { "type": "string" }, "subtitle": { "type": "string" }, "description": { "type": "string" }, "emptyMessage": { "type": "string" },
+        "layout": { "enum": ["grid", "list", "feature"] }, "columns": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/card" } }
+      },
+      "additionalProperties": false
+    },
+    "portfolio": {
+      "type": "object",
+      "required": ["locale", "profile", "navigation", "hero", "about", "skills", "experience", "projects", "contact", "footer", "sections"],
+      "properties": {
+        "locale": { "enum": ["en", "hi", "de", "fr", "es"] }, "profile": { "$ref": "#/$defs/profile" },
+        "navigation": { "type": "array", "items": { "$ref": "#/$defs/navigationItem" } }, "hero": { "$ref": "#/$defs/hero" }, "about": { "$ref": "#/$defs/section" },
+        "skills": { "$ref": "#/$defs/section" }, "experience": { "$ref": "#/$defs/section" }, "projects": { "$ref": "#/$defs/section" },
+        "contact": { "$ref": "#/$defs/section" }, "footer": { "$ref": "#/$defs/footer" }, "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } }
+      }, "additionalProperties": false
+    },
+    "profile": {
+      "type": "object", "required": ["name", "role", "experience", "frontend", "backend", "learning"],
+      "properties": { "name": { "type": "string" }, "role": { "type": "string" }, "experience": { "type": "string" }, "frontend": { "type": "string" }, "backend": { "type": "string" }, "learning": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "navigationItem": {
+      "type": "object", "required": ["id", "label", "href"],
+      "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "href": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "hero": {
+      "type": "object", "required": ["title", "greeting", "name", "description", "availability", "focusDescription", "technologies", "actions"],
+      "properties": {
+        "title": { "type": "string" }, "greeting": { "type": "string" }, "name": { "type": "string" }, "description": { "type": "string" },
+        "availability": { "type": "string" }, "focusDescription": { "type": "string" }, "technologies": { "type": "array", "items": { "type": "string" } },
+        "actions": { "type": "array", "items": { "$ref": "#/$defs/action" } }
+      }, "additionalProperties": false
+    },
+    "footer": {
+      "type": "object", "required": ["copyright"], "properties": { "copyright": { "type": "string" } }, "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

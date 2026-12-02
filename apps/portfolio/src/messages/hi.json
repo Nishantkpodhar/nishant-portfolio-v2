@@ -1,0 +1,58 @@
+{
+  "Navbar": {
+    "mainNavigation": "मुख्य नेविगेशन",
+    "role": "फुल स्टैक डेवलपर",
+    "chooseLanguage": "भाषा चुनें",
+    "toggleTheme": "थीम बदलें",
+    "toggleNavigation": "नेविगेशन खोलें",
+    "hireMe": "संपर्क करें",
+    "home": "होम",
+    "about": "परिचय",
+    "skills": "कौशल",
+    "experience": "अनुभव",
+    "projects": "प्रोजेक्ट्स",
+    "contact": "संपर्क"
+  },
+  "Hero": {
+    "experienceLabel": "अनुभव",
+    "frontendLabel": "फ्रंटएंड",
+    "backendLabel": "बैकएंड",
+    "learningLabel": "सीख रहा हूँ"
+  },
+  "Contact": {
+    "genericError": "संदेश नहीं भेजा जा सका। कृपया फिर प्रयास करें।",
+    "thankYou": "धन्यवाद!",
+    "success": "आपका संदेश सफलतापूर्वक भेज दिया गया है। संपर्क करने के लिए धन्यवाद; मैं जल्द ही जवाब दूँगा।",
+    "errorTitle": "कुछ गलत हुआ!",
+    "closeNotification": "सूचना बंद करें",
+    "email": "ईमेल",
+    "emailNotSet": "अपना ईमेल जोड़ें",
+    "name": "आपका नाम",
+    "namePlaceholder": "अपना नाम लिखें",
+    "emailAddress": "ईमेल पता",
+    "emailPlaceholder": "you@example.com",
+    "subject": "विषय",
+    "subjectPlaceholder": "संपर्क का विषय क्या है?",
+    "message": "आपका संदेश",
+    "messagePlaceholder": "अपने प्रोजेक्ट या अवसर के बारे में बताएँ...",
+    "sending": "भेजा जा रहा है...",
+    "send": "संदेश भेजें",
+    "nameRequired": "कृपया अपना नाम दर्ज करें।",
+    "emailInvalid": "कृपया मान्य ईमेल पता दर्ज करें।",
+    "subjectRequired": "कृपया विषय दर्ज करें।",
+    "messageInvalid": "संदेश 10 से 5,000 वर्णों के बीच होना चाहिए।"
+  },
+  "Common": {
+    "loading": "पोर्टफोलियो की जानकारी लोड हो रही है…",
+    "errorTitle": "पोर्टफोलियो की जानकारी उपलब्ध नहीं है",
+    "errorMessage": "जानकारी लोड नहीं हो सकी। कृपया फिर प्रयास करें।",
+    "emptyPortfolio": "पोर्टफोलियो की सामग्री अभी प्रकाशित नहीं हुई है।",
+    "technologies": "तकनीकें",
+    "retry": "फिर प्रयास करें",
+    "imageUnavailable": "चित्र उपलब्ध नहीं"
+  },
+  "Metadata": {
+    "title": "निशांत कुमार | सीनियर फुल स्टैक डेवलपर",
+    "description": "निशांत कुमार का पोर्टफोलियो देखें। React.js, Next.js, TypeScript, JavaScript और Node.js में 7+ वर्षों के अनुभव वाले सीनियर फुल स्टैक डेवलपर।"
+  }
+}

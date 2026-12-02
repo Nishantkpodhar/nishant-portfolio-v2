@@ -1,0 +1,58 @@
+{
+  "Navbar": {
+    "mainNavigation": "Navigation principale",
+    "role": "Développeur full stack",
+    "chooseLanguage": "Choisir la langue",
+    "toggleTheme": "Changer le thème",
+    "toggleNavigation": "Afficher la navigation",
+    "hireMe": "Me contacter",
+    "home": "Accueil",
+    "about": "À propos",
+    "skills": "Compétences",
+    "experience": "Expérience",
+    "projects": "Projets",
+    "contact": "Contact"
+  },
+  "Hero": {
+    "experienceLabel": "Expérience",
+    "frontendLabel": "Frontend",
+    "backendLabel": "Backend",
+    "learningLabel": "En apprentissage"
+  },
+  "Contact": {
+    "genericError": "Impossible d’envoyer le message. Veuillez réessayer.",
+    "thankYou": "Merci !",
+    "success": "Votre message a bien été envoyé. Je vous répondrai bientôt.",
+    "errorTitle": "Une erreur est survenue",
+    "closeNotification": "Fermer la notification",
+    "email": "E-mail",
+    "emailNotSet": "Ajoutez votre adresse e-mail",
+    "name": "Votre nom",
+    "namePlaceholder": "Saisissez votre nom",
+    "emailAddress": "Adresse e-mail",
+    "emailPlaceholder": "vous@exemple.fr",
+    "subject": "Objet",
+    "subjectPlaceholder": "Quel est le sujet ?",
+    "message": "Votre message",
+    "messagePlaceholder": "Parlez-moi de votre projet ou de votre opportunité…",
+    "sending": "Envoi en cours…",
+    "send": "Envoyer le message",
+    "nameRequired": "Veuillez saisir votre nom.",
+    "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+    "subjectRequired": "Veuillez saisir un objet.",
+    "messageInvalid": "Le message doit contenir entre 10 et 5 000 caractères."
+  },
+  "Common": {
+    "loading": "Chargement du portfolio…",
+    "errorTitle": "Portfolio indisponible",
+    "errorMessage": "Le contenu n’a pas pu être chargé. Veuillez réessayer.",
+    "emptyPortfolio": "Aucun contenu du portfolio n’a encore été publié.",
+    "technologies": "Technologies",
+    "retry": "Réessayer",
+    "imageUnavailable": "Image indisponible"
+  },
+  "Metadata": {
+    "title": "Nishant Kumar | Développeur full stack senior",
+    "description": "Découvrez le portfolio de Nishant Kumar, développeur full stack senior avec plus de sept ans d’expérience avec React.js, Next.js, TypeScript, JavaScript et Node.js."
+  }
+}

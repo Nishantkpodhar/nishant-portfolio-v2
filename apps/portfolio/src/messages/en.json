@@ -1,0 +1,58 @@
+{
+  "Navbar": {
+    "mainNavigation": "Main navigation",
+    "role": "Full Stack Developer",
+    "chooseLanguage": "Choose language",
+    "toggleTheme": "Toggle color theme",
+    "toggleNavigation": "Toggle navigation",
+    "hireMe": "Hire Me",
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "Hero": {
+    "experienceLabel": "experience",
+    "frontendLabel": "frontend",
+    "backendLabel": "backend",
+    "learningLabel": "learning"
+  },
+  "Contact": {
+    "genericError": "Unable to send your message. Please try again.",
+    "thankYou": "Thank You!",
+    "success": "Your message has been sent successfully. I appreciate you reaching out and will get back to you soon.",
+    "errorTitle": "Something Went Wrong!",
+    "closeNotification": "Close notification",
+    "email": "Email",
+    "emailNotSet": "Add your email",
+    "name": "Your Name",
+    "namePlaceholder": "Enter your name",
+    "emailAddress": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "What is this about?",
+    "message": "Your Message",
+    "messagePlaceholder": "Tell me about your project or opportunity...",
+    "sending": "Sending...",
+    "send": "Send Message",
+    "nameRequired": "Please enter your name.",
+    "emailInvalid": "Please enter a valid email address.",
+    "subjectRequired": "Please enter a subject.",
+    "messageInvalid": "Your message must contain between 10 and 5,000 characters."
+  },
+  "Common": {
+    "loading": "Loading portfolio content…",
+    "errorTitle": "Portfolio content is unavailable",
+    "errorMessage": "We could not load this content. Please try again.",
+    "emptyPortfolio": "Portfolio content has not been published yet.",
+    "technologies": "Technologies",
+    "retry": "Try again",
+    "imageUnavailable": "Image unavailable"
+  },
+  "Metadata": {
+    "title": "Nishant Kumar | Senior Full Stack Developer",
+    "description": "Explore Nishant Kumar's portfolio. Senior Full Stack Developer with 7+ years of experience in React.js, Next.js, TypeScript, JavaScript and Node.js."
+  }
+}

@@ -1,0 +1,5319 @@
+{
+  "locales": {
+    "en": {
+      "locale": "en",
+      "profile": {
+        "name": "Nishant Kumar",
+        "role": "Senior Full Stack Developer",
+        "experience": "7+ years",
+        "frontend": "React, Next.js",
+        "backend": "Node.js, Express",
+        "learning": "Python, FastAPI"
+      },
+      "navigation": [
+        {
+          "id": "home",
+          "label": "Home",
+          "href": "#home"
+        },
+        {
+          "id": "about",
+          "label": "About",
+          "href": "#about"
+        },
+        {
+          "id": "skills",
+          "label": "Skills",
+          "href": "#skills"
+        },
+        {
+          "id": "experience",
+          "label": "Experience",
+          "href": "#experience"
+        },
+        {
+          "id": "projects",
+          "label": "Projects",
+          "href": "#projects"
+        },
+        {
+          "id": "contact",
+          "label": "Contact",
+          "href": "#contact"
+        }
+      ],
+      "hero": {
+        "title": "Senior Full Stack Developer",
+        "greeting": "Hello, I'm",
+        "name": "Nishant Kumar",
+        "description": "I build scalable and responsive web applications using React, Next.js, TypeScript and Python.",
+        "availability": "Available for new opportunities",
+        "technologies": [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "Python",
+          "REST APIs",
+          "Redux Toolkit"
+        ],
+        "actions": [
+          {
+            "label": "View Projects",
+            "href": "#projects"
+          },
+          {
+            "label": "Contact Me",
+            "href": "#contact"
+          }
+        ],
+        "focusDescription": "Building scalable web applications and better user experiences."
+      },
+      "about": {
+        "id": "about",
+        "type": "feature",
+        "enabled": true,
+        "order": 1,
+        "title": "About Me",
+        "subtitle": "Get To Know Me",
+        "description": "I'm Nishant Kumar, a Senior Full Stack Developer with 7+ years of software development experience. I specialize in building modern web applications using React.js, Next.js, TypeScript and JavaScript.\n\nMy experience includes banking, fintech and enterprise applications, with a focus on Micro Frontend Architecture, reusable components, API integration, performance optimization and design system migration.\n\nAlongside frontend engineering, I work with backend technologies such as Node.js and Express.js, while expanding my capabilities with Python and modern backend development.\n\nMy goal is to create reliable, maintainable and scalable software solutions that solve real business problems.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "stat-1",
+            "type": "statistics",
+            "title": "Years of Experience",
+            "subtitle": "Software development experience",
+            "description": "7+"
+          },
+          {
+            "id": "stat-2",
+            "type": "statistics",
+            "title": "Frontend Expertise",
+            "subtitle": "Modern React and Next.js applications",
+            "description": "React"
+          },
+          {
+            "id": "stat-3",
+            "type": "statistics",
+            "title": "Application Development",
+            "subtitle": "Scalable business applications",
+            "description": "Enterprise"
+          },
+          {
+            "id": "stat-4",
+            "type": "statistics",
+            "title": "Development Focus",
+            "subtitle": "Frontend, APIs and backend technologies",
+            "description": "Full Stack"
+          }
+        ],
+        "emptyMessage": "Profile information is not available."
+      },
+      "skills": {
+        "id": "skills",
+        "type": "skill",
+        "enabled": true,
+        "order": 2,
+        "title": "Technical Skills",
+        "subtitle": "My Expertise",
+        "description": "Technologies and tools I use to build modern web applications and scalable software solutions.",
+        "layout": "grid",
+        "columns": 3,
+        "items": [
+          {
+            "id": "skill-01",
+            "type": "skill",
+            "title": "Frontend Development",
+            "description": "Building modern and responsive user interfaces.",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript ES6+",
+              "HTML5",
+              "CSS3",
+              "Tailwind CSS",
+              "Material UI"
+            ]
+          },
+          {
+            "id": "skill-02",
+            "type": "skill",
+            "title": "State Management",
+            "description": "Managing application state and server data.",
+            "tags": [
+              "Redux Toolkit",
+              "RTK Query",
+              "React Context API",
+              "React Hook Form",
+              "Zod"
+            ]
+          },
+          {
+            "id": "skill-03",
+            "type": "skill",
+            "title": "Backend Development",
+            "description": "Building APIs and backend application services.",
+            "tags": [
+              "Node.js",
+              "Express.js",
+              "REST APIs",
+              "JWT Authentication",
+              "Python",
+              "FastAPI"
+            ]
+          },
+          {
+            "id": "skill-04",
+            "type": "skill",
+            "title": "Database",
+            "description": "Working with structured and document databases.",
+            "tags": [
+              "MongoDB",
+              "Mongoose",
+              "PostgreSQL",
+              "Prisma"
+            ]
+          },
+          {
+            "id": "skill-05",
+            "type": "skill",
+            "title": "Testing & Development Tools",
+            "description": "Writing reliable code and maintaining quality.",
+            "tags": [
+              "Jest",
+              "React Testing Library",
+              "Git",
+              "GitHub",
+              "Webpack",
+              "Babel",
+              "NPM",
+              "Yarn"
+            ]
+          },
+          {
+            "id": "skill-06",
+            "type": "skill",
+            "title": "Cloud & DevOps",
+            "description": "Working with cloud services and delivery workflows.",
+            "tags": [
+              "AWS",
+              "Docker",
+              "CI/CD",
+              "Azure",
+              "Google Cloud"
+            ]
+          },
+          {
+            "id": "skill-07",
+            "type": "skill",
+            "title": "Architecture & AI Tools",
+            "description": "Building scalable applications with modern engineering tools.",
+            "tags": [
+              "Micro Frontend Architecture",
+              "ChatGPT",
+              "OpenAI Codex",
+              "GitHub Copilot",
+              "Claude"
+            ]
+          }
+        ],
+        "emptyMessage": "Skills are not available."
+      },
+      "experience": {
+        "id": "experience",
+        "type": "experience",
+        "enabled": true,
+        "order": 3,
+        "title": "Professional Experience",
+        "subtitle": "My Journey",
+        "description": "My professional journey, key contributions, and the teams I've worked with.",
+        "layout": "list",
+        "columns": 2,
+        "items": [
+          {
+            "id": "experience-01",
+            "type": "experience",
+            "title": "Persistent Systems",
+            "subtitle": "Senior Engineering Lead / Senior Frontend Engineer Team Lead",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client",
+                "value": "Wells Fargo"
+              },
+              {
+                "label": "Period",
+                "value": "Jul 2025 – Jun 2026"
+              },
+              {
+                "label": "Location",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "JavaScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Worked on an enterprise onboarding and document management platform.",
+              "Contributed to Micro Frontend architecture and frontend application development.",
+              "Worked on migration to the Pioneer Design System.",
+              "Collaborated with cross-functional teams to deliver scalable user experiences."
+            ]
+          },
+          {
+            "id": "experience-02",
+            "type": "experience",
+            "title": "Apexon",
+            "subtitle": "Software Engineer II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client",
+                "value": "Builder.ai"
+              },
+              {
+                "label": "Period",
+                "value": "Aug 2024 – Jun 2025"
+              },
+              {
+                "label": "Location",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Developed frontend features for a booking platform.",
+              "Worked with React.js, Next.js, and TypeScript.",
+              "Built reusable UI components and integrated REST APIs.",
+              "Focused on maintainable code and responsive user interfaces."
+            ]
+          },
+          {
+            "id": "experience-03",
+            "type": "experience",
+            "title": "Reward360 Global Services",
+            "subtitle": "Software Development Engineer II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client",
+                "value": "HDFC MyCards"
+              },
+              {
+                "label": "Period",
+                "value": "Sep 2022 – Feb 2024"
+              },
+              {
+                "label": "Location",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "REST APIs",
+              "PWA"
+            ],
+            "contributions": [
+              "Worked on a banking-focused mobile Progressive Web Application.",
+              "Developed frontend features using React.js.",
+              "Integrated APIs and implemented reusable UI components.",
+              "Contributed to a responsive and user-friendly banking experience."
+            ]
+          },
+          {
+            "id": "experience-04",
+            "type": "experience",
+            "title": "Capgemini India Pvt. Ltd.",
+            "subtitle": "Associate Consultant Software Engineer",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client",
+                "value": ""
+              },
+              {
+                "label": "Period",
+                "value": "Nov 2021 – Aug 2022"
+              },
+              {
+                "label": "Location",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "HTML5",
+              "CSS3",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Worked on frontend application development.",
+              "Contributed to implementing UI features and reusable components.",
+              "Collaborated with team members during development and delivery."
+            ]
+          },
+          {
+            "id": "experience-05",
+            "type": "experience",
+            "title": "Doodleblue Innovations",
+            "subtitle": "React Developer",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client",
+                "value": "Asian Paints"
+              },
+              {
+                "label": "Period",
+                "value": "Jul 2021 – Sep 2021"
+              },
+              {
+                "label": "Location",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "contributions": [
+              "Worked on an Asian Paints sales dashboard project.",
+              "Developed dashboard UI components using React.js.",
+              "Worked with Chart.js for data visualization."
+            ]
+          }
+        ],
+        "emptyMessage": "Experience details are not available."
+      },
+      "projects": {
+        "id": "projects",
+        "type": "project",
+        "enabled": true,
+        "order": 4,
+        "title": "Featured Projects",
+        "subtitle": "My Work",
+        "description": "A selection of projects where I contributed to frontend development, application architecture, and user experience.",
+        "layout": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "id": "project-01",
+            "type": "project",
+            "title": "Enterprise Onboarding Platform",
+            "subtitle": "Wells Fargo",
+            "description": "An enterprise onboarding and document management platform focused on streamlined workflows and scalable frontend architecture.",
+            "badge": "Enterprise Banking",
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Contributed to Micro Frontend architecture.",
+              "Worked on Pioneer Design System migration.",
+              "Developed reusable frontend components."
+            ]
+          },
+          {
+            "id": "project-02",
+            "type": "project",
+            "title": "Booking Platform",
+            "subtitle": "Builder.ai",
+            "description": "A booking platform with responsive user interfaces and reusable frontend functionality.",
+            "badge": "SaaS Application",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript"
+            ],
+            "actions": [],
+            "contributions": [
+              "Developed frontend application features.",
+              "Built reusable React components.",
+              "Integrated REST APIs using modern frontend technologies."
+            ]
+          },
+          {
+            "id": "project-03",
+            "type": "project",
+            "title": "MyCards Banking Application",
+            "subtitle": "HDFC MyCards",
+            "description": "A banking-focused Progressive Web Application designed to provide a responsive mobile experience.",
+            "badge": "FinTech / Banking",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "PWA",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Developed React-based application features.",
+              "Integrated backend APIs.",
+              "Worked on reusable UI components and responsive layouts."
+            ]
+          },
+          {
+            "id": "project-04",
+            "type": "project",
+            "title": "Sales Dashboard",
+            "subtitle": "Asian Paints",
+            "description": "A sales dashboard project focused on presenting business information through interactive visualizations.",
+            "badge": "Business Dashboard",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "actions": [],
+            "contributions": [
+              "Developed dashboard UI using React.",
+              "Worked on interactive data visualization.",
+              "Implemented charts using Chart.js."
+            ]
+          },
+          {
+            "id": "project-05",
+            "type": "project",
+            "title": "Airline Reservation System",
+            "subtitle": "Personal Project",
+            "description": "An airline reservation system project included in my development portfolio.",
+            "badge": "Web Application",
+            "tags": [
+              "Web Development"
+            ],
+            "actions": [],
+            "contributions": [
+              "Project experience in airline reservation application development."
+            ]
+          }
+        ],
+        "emptyMessage": "Projects are not available."
+      },
+      "contact": {
+        "id": "contact",
+        "type": "contact",
+        "enabled": true,
+        "order": 5,
+        "title": "Let's Work Together",
+        "subtitle": "Get In Touch",
+        "description": "Have a project, opportunity, or collaboration in mind? Send me a message.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "contact-info",
+            "type": "contact",
+            "title": "Contact Information",
+            "description": "Feel free to reach out for freelance projects, full-time opportunities, and professional collaborations.",
+            "metadata": [
+              {
+                "label": "Location",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/Nishantkpodhar"
+              },
+              {
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/"
+              }
+            ]
+          }
+        ],
+        "emptyMessage": "Contact information is not available."
+      },
+      "footer": {
+        "copyright": "All rights reserved."
+      },
+      "sections": [
+        {
+          "id": "about",
+          "type": "feature",
+          "enabled": true,
+          "order": 1,
+          "title": "About Me",
+          "subtitle": "Get To Know Me",
+          "description": "I'm Nishant Kumar, a Senior Full Stack Developer with 7+ years of software development experience. I specialize in building modern web applications using React.js, Next.js, TypeScript and JavaScript.\n\nMy experience includes banking, fintech and enterprise applications, with a focus on Micro Frontend Architecture, reusable components, API integration, performance optimization and design system migration.\n\nAlongside frontend engineering, I work with backend technologies such as Node.js and Express.js, while expanding my capabilities with Python and modern backend development.\n\nMy goal is to create reliable, maintainable and scalable software solutions that solve real business problems.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "stat-1",
+              "type": "statistics",
+              "title": "Years of Experience",
+              "subtitle": "Software development experience",
+              "description": "7+"
+            },
+            {
+              "id": "stat-2",
+              "type": "statistics",
+              "title": "Frontend Expertise",
+              "subtitle": "Modern React and Next.js applications",
+              "description": "React"
+            },
+            {
+              "id": "stat-3",
+              "type": "statistics",
+              "title": "Application Development",
+              "subtitle": "Scalable business applications",
+              "description": "Enterprise"
+            },
+            {
+              "id": "stat-4",
+              "type": "statistics",
+              "title": "Development Focus",
+              "subtitle": "Frontend, APIs and backend technologies",
+              "description": "Full Stack"
+            }
+          ],
+          "emptyMessage": "Profile information is not available."
+        },
+        {
+          "id": "skills",
+          "type": "skill",
+          "enabled": true,
+          "order": 2,
+          "title": "Technical Skills",
+          "subtitle": "My Expertise",
+          "description": "Technologies and tools I use to build modern web applications and scalable software solutions.",
+          "layout": "grid",
+          "columns": 3,
+          "items": [
+            {
+              "id": "skill-01",
+              "type": "skill",
+              "title": "Frontend Development",
+              "description": "Building modern and responsive user interfaces.",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript ES6+",
+                "HTML5",
+                "CSS3",
+                "Tailwind CSS",
+                "Material UI"
+              ]
+            },
+            {
+              "id": "skill-02",
+              "type": "skill",
+              "title": "State Management",
+              "description": "Managing application state and server data.",
+              "tags": [
+                "Redux Toolkit",
+                "RTK Query",
+                "React Context API",
+                "React Hook Form",
+                "Zod"
+              ]
+            },
+            {
+              "id": "skill-03",
+              "type": "skill",
+              "title": "Backend Development",
+              "description": "Building APIs and backend application services.",
+              "tags": [
+                "Node.js",
+                "Express.js",
+                "REST APIs",
+                "JWT Authentication",
+                "Python",
+                "FastAPI"
+              ]
+            },
+            {
+              "id": "skill-04",
+              "type": "skill",
+              "title": "Database",
+              "description": "Working with structured and document databases.",
+              "tags": [
+                "MongoDB",
+                "Mongoose",
+                "PostgreSQL",
+                "Prisma"
+              ]
+            },
+            {
+              "id": "skill-05",
+              "type": "skill",
+              "title": "Testing & Development Tools",
+              "description": "Writing reliable code and maintaining quality.",
+              "tags": [
+                "Jest",
+                "React Testing Library",
+                "Git",
+                "GitHub",
+                "Webpack",
+                "Babel",
+                "NPM",
+                "Yarn"
+              ]
+            },
+            {
+              "id": "skill-06",
+              "type": "skill",
+              "title": "Cloud & DevOps",
+              "description": "Working with cloud services and delivery workflows.",
+              "tags": [
+                "AWS",
+                "Docker",
+                "CI/CD",
+                "Azure",
+                "Google Cloud"
+              ]
+            },
+            {
+              "id": "skill-07",
+              "type": "skill",
+              "title": "Architecture & AI Tools",
+              "description": "Building scalable applications with modern engineering tools.",
+              "tags": [
+                "Micro Frontend Architecture",
+                "ChatGPT",
+                "OpenAI Codex",
+                "GitHub Copilot",
+                "Claude"
+              ]
+            }
+          ],
+          "emptyMessage": "Skills are not available."
+        },
+        {
+          "id": "experience",
+          "type": "experience",
+          "enabled": true,
+          "order": 3,
+          "title": "Professional Experience",
+          "subtitle": "My Journey",
+          "description": "My professional journey, key contributions, and the teams I've worked with.",
+          "layout": "list",
+          "columns": 2,
+          "items": [
+            {
+              "id": "experience-01",
+              "type": "experience",
+              "title": "Persistent Systems",
+              "subtitle": "Senior Engineering Lead / Senior Frontend Engineer Team Lead",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client",
+                  "value": "Wells Fargo"
+                },
+                {
+                  "label": "Period",
+                  "value": "Jul 2025 – Jun 2026"
+                },
+                {
+                  "label": "Location",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "JavaScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Worked on an enterprise onboarding and document management platform.",
+                "Contributed to Micro Frontend architecture and frontend application development.",
+                "Worked on migration to the Pioneer Design System.",
+                "Collaborated with cross-functional teams to deliver scalable user experiences."
+              ]
+            },
+            {
+              "id": "experience-02",
+              "type": "experience",
+              "title": "Apexon",
+              "subtitle": "Software Engineer II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client",
+                  "value": "Builder.ai"
+                },
+                {
+                  "label": "Period",
+                  "value": "Aug 2024 – Jun 2025"
+                },
+                {
+                  "label": "Location",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Developed frontend features for a booking platform.",
+                "Worked with React.js, Next.js, and TypeScript.",
+                "Built reusable UI components and integrated REST APIs.",
+                "Focused on maintainable code and responsive user interfaces."
+              ]
+            },
+            {
+              "id": "experience-03",
+              "type": "experience",
+              "title": "Reward360 Global Services",
+              "subtitle": "Software Development Engineer II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client",
+                  "value": "HDFC MyCards"
+                },
+                {
+                  "label": "Period",
+                  "value": "Sep 2022 – Feb 2024"
+                },
+                {
+                  "label": "Location",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "REST APIs",
+                "PWA"
+              ],
+              "contributions": [
+                "Worked on a banking-focused mobile Progressive Web Application.",
+                "Developed frontend features using React.js.",
+                "Integrated APIs and implemented reusable UI components.",
+                "Contributed to a responsive and user-friendly banking experience."
+              ]
+            },
+            {
+              "id": "experience-04",
+              "type": "experience",
+              "title": "Capgemini India Pvt. Ltd.",
+              "subtitle": "Associate Consultant Software Engineer",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client",
+                  "value": ""
+                },
+                {
+                  "label": "Period",
+                  "value": "Nov 2021 – Aug 2022"
+                },
+                {
+                  "label": "Location",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "HTML5",
+                "CSS3",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Worked on frontend application development.",
+                "Contributed to implementing UI features and reusable components.",
+                "Collaborated with team members during development and delivery."
+              ]
+            },
+            {
+              "id": "experience-05",
+              "type": "experience",
+              "title": "Doodleblue Innovations",
+              "subtitle": "React Developer",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client",
+                  "value": "Asian Paints"
+                },
+                {
+                  "label": "Period",
+                  "value": "Jul 2021 – Sep 2021"
+                },
+                {
+                  "label": "Location",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "contributions": [
+                "Worked on an Asian Paints sales dashboard project.",
+                "Developed dashboard UI components using React.js.",
+                "Worked with Chart.js for data visualization."
+              ]
+            }
+          ],
+          "emptyMessage": "Experience details are not available."
+        },
+        {
+          "id": "projects",
+          "type": "project",
+          "enabled": true,
+          "order": 4,
+          "title": "Featured Projects",
+          "subtitle": "My Work",
+          "description": "A selection of projects where I contributed to frontend development, application architecture, and user experience.",
+          "layout": "grid",
+          "columns": 2,
+          "items": [
+            {
+              "id": "project-01",
+              "type": "project",
+              "title": "Enterprise Onboarding Platform",
+              "subtitle": "Wells Fargo",
+              "description": "An enterprise onboarding and document management platform focused on streamlined workflows and scalable frontend architecture.",
+              "badge": "Enterprise Banking",
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Contributed to Micro Frontend architecture.",
+                "Worked on Pioneer Design System migration.",
+                "Developed reusable frontend components."
+              ]
+            },
+            {
+              "id": "project-02",
+              "type": "project",
+              "title": "Booking Platform",
+              "subtitle": "Builder.ai",
+              "description": "A booking platform with responsive user interfaces and reusable frontend functionality.",
+              "badge": "SaaS Application",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript"
+              ],
+              "actions": [],
+              "contributions": [
+                "Developed frontend application features.",
+                "Built reusable React components.",
+                "Integrated REST APIs using modern frontend technologies."
+              ]
+            },
+            {
+              "id": "project-03",
+              "type": "project",
+              "title": "MyCards Banking Application",
+              "subtitle": "HDFC MyCards",
+              "description": "A banking-focused Progressive Web Application designed to provide a responsive mobile experience.",
+              "badge": "FinTech / Banking",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "PWA",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Developed React-based application features.",
+                "Integrated backend APIs.",
+                "Worked on reusable UI components and responsive layouts."
+              ]
+            },
+            {
+              "id": "project-04",
+              "type": "project",
+              "title": "Sales Dashboard",
+              "subtitle": "Asian Paints",
+              "description": "A sales dashboard project focused on presenting business information through interactive visualizations.",
+              "badge": "Business Dashboard",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "actions": [],
+              "contributions": [
+                "Developed dashboard UI using React.",
+                "Worked on interactive data visualization.",
+                "Implemented charts using Chart.js."
+              ]
+            },
+            {
+              "id": "project-05",
+              "type": "project",
+              "title": "Airline Reservation System",
+              "subtitle": "Personal Project",
+              "description": "An airline reservation system project included in my development portfolio.",
+              "badge": "Web Application",
+              "tags": [
+                "Web Development"
+              ],
+              "actions": [],
+              "contributions": [
+                "Project experience in airline reservation application development."
+              ]
+            }
+          ],
+          "emptyMessage": "Projects are not available."
+        },
+        {
+          "id": "contact",
+          "type": "contact",
+          "enabled": true,
+          "order": 5,
+          "title": "Let's Work Together",
+          "subtitle": "Get In Touch",
+          "description": "Have a project, opportunity, or collaboration in mind? Send me a message.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "contact-info",
+              "type": "contact",
+              "title": "Contact Information",
+              "description": "Feel free to reach out for freelance projects, full-time opportunities, and professional collaborations.",
+              "metadata": [
+                {
+                  "label": "Location",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "links": [
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/Nishantkpodhar"
+                },
+                {
+                  "label": "LinkedIn",
+                  "href": "https://www.linkedin.com/"
+                }
+              ]
+            }
+          ],
+          "emptyMessage": "Contact information is not available."
+        },
+        {
+          "id": "home",
+          "type": "profile",
+          "enabled": true,
+          "order": 0,
+          "title": "Senior Full Stack Developer",
+          "subtitle": "Hello, I'm",
+          "description": "I build scalable and responsive web applications using React, Next.js, TypeScript and Python.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "profile-card",
+              "type": "profile",
+              "title": "Nishant Kumar",
+              "subtitle": "Senior Full Stack Developer",
+              "description": "Building scalable web applications and better user experiences.",
+              "badge": "Available for new opportunities",
+              "metadata": []
+            }
+          ],
+          "emptyMessage": "Profile information is not available."
+        }
+      ]
+    },
+    "hi": {
+      "locale": "hi",
+      "profile": {
+        "name": "निशांत कुमार",
+        "role": "सीनियर फुल स्टैक डेवलपर",
+        "experience": "7+ वर्ष",
+        "frontend": "React, Next.js",
+        "backend": "Node.js, Express",
+        "learning": "Python, FastAPI"
+      },
+      "navigation": [
+        {
+          "id": "home",
+          "label": "होम",
+          "href": "#home"
+        },
+        {
+          "id": "about",
+          "label": "परिचय",
+          "href": "#about"
+        },
+        {
+          "id": "skills",
+          "label": "कौशल",
+          "href": "#skills"
+        },
+        {
+          "id": "experience",
+          "label": "अनुभव",
+          "href": "#experience"
+        },
+        {
+          "id": "projects",
+          "label": "प्रोजेक्ट्स",
+          "href": "#projects"
+        },
+        {
+          "id": "contact",
+          "label": "संपर्क",
+          "href": "#contact"
+        }
+      ],
+      "hero": {
+        "title": "सीनियर फुल स्टैक डेवलपर",
+        "greeting": "नमस्ते, मैं हूँ",
+        "name": "निशांत कुमार",
+        "description": "मैं React, Next.js, TypeScript और Python का उपयोग करके स्केलेबल और उत्तरदायी वेब एप्लिकेशन बनाता हूँ।",
+        "availability": "नए अवसरों के लिए उपलब्ध",
+        "technologies": [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "Python",
+          "REST APIs",
+          "Redux Toolkit"
+        ],
+        "actions": [
+          {
+            "label": "प्रोजेक्ट देखें",
+            "href": "#projects"
+          },
+          {
+            "label": "संपर्क करें",
+            "href": "#contact"
+          }
+        ],
+        "focusDescription": "स्केलेबल वेब एप्लिकेशन और बेहतर उपयोगकर्ता अनुभव बनाना।"
+      },
+      "about": {
+        "id": "about",
+        "type": "feature",
+        "enabled": true,
+        "order": 1,
+        "title": "परिचय",
+        "subtitle": "मेरे बारे में",
+        "description": "मैं निशांत कुमार हूँ, 7+ वर्षों के सॉफ्टवेयर विकास अनुभव वाला सीनियर फुल स्टैक डेवलपर। मैं React.js, Next.js, TypeScript और JavaScript से आधुनिक वेब एप्लिकेशन बनाता हूँ।\n\nमेरे अनुभव में बैंकिंग, फिनटेक और एंटरप्राइज़ एप्लिकेशन शामिल हैं। मेरा काम Micro Frontend Architecture, पुन: उपयोग योग्य कंपोनेंट, API एकीकरण, प्रदर्शन अनुकूलन और डिज़ाइन सिस्टम माइग्रेशन पर केंद्रित रहा है।\n\nफ्रंटएंड इंजीनियरिंग के साथ मैं Node.js और Express.js जैसी बैकएंड तकनीकों पर काम करता हूँ और Python तथा आधुनिक बैकएंड विकास में अपनी क्षमताएँ बढ़ा रहा हूँ।\n\nमेरा लक्ष्य भरोसेमंद, रखरखाव योग्य और स्केलेबल सॉफ्टवेयर समाधान बनाना है जो वास्तविक व्यावसायिक समस्याएँ हल करें।",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "stat-1",
+            "type": "statistics",
+            "title": "वर्षों का अनुभव",
+            "subtitle": "सॉफ्टवेयर विकास का अनुभव",
+            "description": "7+"
+          },
+          {
+            "id": "stat-2",
+            "type": "statistics",
+            "title": "फ्रंटएंड विशेषज्ञता",
+            "subtitle": "आधुनिक React और Next.js एप्लिकेशन",
+            "description": "React"
+          },
+          {
+            "id": "stat-3",
+            "type": "statistics",
+            "title": "एप्लिकेशन विकास",
+            "subtitle": "स्केलेबल व्यावसायिक एप्लिकेशन",
+            "description": "Enterprise"
+          },
+          {
+            "id": "stat-4",
+            "type": "statistics",
+            "title": "विकास का फोकस",
+            "subtitle": "फ्रंटएंड, API और बैकएंड तकनीकें",
+            "description": "Full Stack"
+          }
+        ],
+        "emptyMessage": "प्रोफ़ाइल जानकारी उपलब्ध नहीं है।"
+      },
+      "skills": {
+        "id": "skills",
+        "type": "skill",
+        "enabled": true,
+        "order": 2,
+        "title": "तकनीकी कौशल",
+        "subtitle": "मेरी विशेषज्ञता",
+        "description": "आधुनिक वेब एप्लिकेशन और स्केलेबल सॉफ्टवेयर समाधान बनाने में उपयोग की जाने वाली तकनीकें और टूल।",
+        "layout": "grid",
+        "columns": 3,
+        "items": [
+          {
+            "id": "skill-01",
+            "type": "skill",
+            "title": "फ्रंटएंड विकास",
+            "description": "आधुनिक और उत्तरदायी यूज़र इंटरफ़ेस बनाना।",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript ES6+",
+              "HTML5",
+              "CSS3",
+              "Tailwind CSS",
+              "Material UI"
+            ]
+          },
+          {
+            "id": "skill-02",
+            "type": "skill",
+            "title": "स्टेट प्रबंधन",
+            "description": "एप्लिकेशन स्टेट और सर्वर डेटा प्रबंधित करना।",
+            "tags": [
+              "Redux Toolkit",
+              "RTK Query",
+              "React Context API",
+              "React Hook Form",
+              "Zod"
+            ]
+          },
+          {
+            "id": "skill-03",
+            "type": "skill",
+            "title": "बैकएंड विकास",
+            "description": "API और बैकएंड एप्लिकेशन सेवाएँ बनाना।",
+            "tags": [
+              "Node.js",
+              "Express.js",
+              "REST APIs",
+              "JWT Authentication",
+              "Python",
+              "FastAPI"
+            ]
+          },
+          {
+            "id": "skill-04",
+            "type": "skill",
+            "title": "डेटाबेस",
+            "description": "रिलेशनल और डॉक्यूमेंट डेटाबेस के साथ काम करना।",
+            "tags": [
+              "MongoDB",
+              "Mongoose",
+              "PostgreSQL",
+              "Prisma"
+            ]
+          },
+          {
+            "id": "skill-05",
+            "type": "skill",
+            "title": "टेस्टिंग और विकास टूल",
+            "description": "विश्वसनीय कोड और गुणवत्ता बनाए रखना।",
+            "tags": [
+              "Jest",
+              "React Testing Library",
+              "Git",
+              "GitHub",
+              "Webpack",
+              "Babel",
+              "NPM",
+              "Yarn"
+            ]
+          },
+          {
+            "id": "skill-06",
+            "type": "skill",
+            "title": "क्लाउड और DevOps",
+            "description": "क्लाउड सेवाओं और डिलीवरी वर्कफ़्लो के साथ काम करना।",
+            "tags": [
+              "AWS",
+              "Docker",
+              "CI/CD",
+              "Azure",
+              "Google Cloud"
+            ]
+          },
+          {
+            "id": "skill-07",
+            "type": "skill",
+            "title": "आर्किटेक्चर और AI टूल",
+            "description": "आधुनिक इंजीनियरिंग टूल से स्केलेबल एप्लिकेशन बनाना।",
+            "tags": [
+              "Micro Frontend Architecture",
+              "ChatGPT",
+              "OpenAI Codex",
+              "GitHub Copilot",
+              "Claude"
+            ]
+          }
+        ],
+        "emptyMessage": "कौशल की जानकारी उपलब्ध नहीं है।"
+      },
+      "experience": {
+        "id": "experience",
+        "type": "experience",
+        "enabled": true,
+        "order": 3,
+        "title": "पेशेवर अनुभव",
+        "subtitle": "मेरी पेशेवर यात्रा",
+        "description": "मेरी पेशेवर यात्रा, प्रमुख योगदान और जिन टीमों के साथ मैंने काम किया।",
+        "layout": "list",
+        "columns": 2,
+        "items": [
+          {
+            "id": "experience-01",
+            "type": "experience",
+            "title": "Persistent Systems",
+            "subtitle": "सीनियर इंजीनियरिंग लीड / सीनियर फ्रंटएंड इंजीनियर टीम लीड",
+            "description": "",
+            "metadata": [
+              {
+                "label": "क्लाइंट",
+                "value": "Wells Fargo"
+              },
+              {
+                "label": "अवधि",
+                "value": "जुलाई 2025 – जून 2026"
+              },
+              {
+                "label": "स्थान",
+                "value": "बेंगलुरु, भारत"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "JavaScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "contributions": [
+              "एंटरप्राइज़ ऑनबोर्डिंग और दस्तावेज़ प्रबंधन प्लेटफ़ॉर्म पर काम किया।",
+              "Micro Frontend आर्किटेक्चर और फ्रंटएंड विकास में योगदान दिया।",
+              "Pioneer Design System माइग्रेशन पर काम किया।",
+              "स्केलेबल यूज़र अनुभव देने के लिए विभिन्न टीमों के साथ सहयोग किया।"
+            ]
+          },
+          {
+            "id": "experience-02",
+            "type": "experience",
+            "title": "Apexon",
+            "subtitle": "सॉफ्टवेयर इंजीनियर II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "क्लाइंट",
+                "value": "Builder.ai"
+              },
+              {
+                "label": "अवधि",
+                "value": "अगस्त 2024 – जून 2025"
+              },
+              {
+                "label": "स्थान",
+                "value": "बेंगलुरु, भारत"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript",
+              "REST APIs"
+            ],
+            "contributions": [
+              "बुकिंग प्लेटफ़ॉर्म के लिए फ्रंटएंड सुविधाएँ विकसित कीं।",
+              "React.js, Next.js और TypeScript के साथ काम किया।",
+              "पुन: उपयोग योग्य UI कंपोनेंट बनाए और REST API जोड़े।",
+              "रखरखाव योग्य कोड और उत्तरदायी इंटरफ़ेस पर ध्यान दिया।"
+            ]
+          },
+          {
+            "id": "experience-03",
+            "type": "experience",
+            "title": "Reward360 Global Services",
+            "subtitle": "सॉफ्टवेयर डेवलपमेंट इंजीनियर II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "क्लाइंट",
+                "value": "HDFC MyCards"
+              },
+              {
+                "label": "अवधि",
+                "value": "सितंबर 2022 – फ़रवरी 2024"
+              },
+              {
+                "label": "स्थान",
+                "value": "बेंगलुरु, भारत"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "REST APIs",
+              "PWA"
+            ],
+            "contributions": [
+              "बैंकिंग-केंद्रित मोबाइल Progressive Web Application पर काम किया।",
+              "React.js से फ्रंटएंड सुविधाएँ विकसित कीं।",
+              "API एकीकृत कीं और पुन: उपयोग योग्य UI कंपोनेंट बनाए।",
+              "उत्तरदायी और उपयोगकर्ता-अनुकूल बैंकिंग अनुभव में योगदान दिया।"
+            ]
+          },
+          {
+            "id": "experience-04",
+            "type": "experience",
+            "title": "Capgemini India Pvt. Ltd.",
+            "subtitle": "एसोसिएट कंसल्टेंट सॉफ्टवेयर इंजीनियर",
+            "description": "",
+            "metadata": [
+              {
+                "label": "क्लाइंट",
+                "value": ""
+              },
+              {
+                "label": "अवधि",
+                "value": "नवंबर 2021 – अगस्त 2022"
+              },
+              {
+                "label": "स्थान",
+                "value": "बेंगलुरु, भारत"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "HTML5",
+              "CSS3",
+              "REST APIs"
+            ],
+            "contributions": [
+              "फ्रंटएंड एप्लिकेशन विकास पर काम किया।",
+              "UI सुविधाओं और पुन: उपयोग योग्य कंपोनेंट बनाने में योगदान दिया।",
+              "विकास और डिलीवरी के दौरान टीम के साथ सहयोग किया।"
+            ]
+          },
+          {
+            "id": "experience-05",
+            "type": "experience",
+            "title": "Doodleblue Innovations",
+            "subtitle": "React डेवलपर",
+            "description": "",
+            "metadata": [
+              {
+                "label": "क्लाइंट",
+                "value": "Asian Paints"
+              },
+              {
+                "label": "अवधि",
+                "value": "जुलाई 2021 – सितंबर 2021"
+              },
+              {
+                "label": "स्थान",
+                "value": "बेंगलुरु, भारत"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "contributions": [
+              "Asian Paints के सेल्स डैशबोर्ड प्रोजेक्ट पर काम किया।",
+              "React.js से डैशबोर्ड UI कंपोनेंट बनाए।",
+              "डेटा विज़ुअलाइज़ेशन के लिए Chart.js का उपयोग किया।"
+            ]
+          }
+        ],
+        "emptyMessage": "अनुभव की जानकारी उपलब्ध नहीं है।"
+      },
+      "projects": {
+        "id": "projects",
+        "type": "project",
+        "enabled": true,
+        "order": 4,
+        "title": "प्रमुख प्रोजेक्ट्स",
+        "subtitle": "मेरा काम",
+        "description": "वे प्रोजेक्ट जिनमें मैंने फ्रंटएंड विकास, एप्लिकेशन आर्किटेक्चर और उपयोगकर्ता अनुभव में योगदान दिया।",
+        "layout": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "id": "project-01",
+            "type": "project",
+            "title": "एंटरप्राइज़ ऑनबोर्डिंग प्लेटफ़ॉर्म",
+            "subtitle": "Wells Fargo",
+            "description": "वर्कफ़्लो को सरल बनाने और स्केलेबल फ्रंटएंड आर्किटेक्चर पर केंद्रित एंटरप्राइज़ ऑनबोर्डिंग तथा दस्तावेज़ प्रबंधन प्लेटफ़ॉर्म।",
+            "badge": "एंटरप्राइज़ बैंकिंग",
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Micro Frontend आर्किटेक्चर में योगदान दिया।",
+              "Pioneer Design System माइग्रेशन पर काम किया।",
+              "पुन: उपयोग योग्य फ्रंटएंड कंपोनेंट बनाए।"
+            ]
+          },
+          {
+            "id": "project-02",
+            "type": "project",
+            "title": "बुकिंग प्लेटफ़ॉर्म",
+            "subtitle": "Builder.ai",
+            "description": "उत्तरदायी यूज़र इंटरफ़ेस और पुन: उपयोग योग्य फ्रंटएंड सुविधाओं वाला बुकिंग प्लेटफ़ॉर्म।",
+            "badge": "SaaS एप्लिकेशन",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript"
+            ],
+            "actions": [],
+            "contributions": [
+              "फ्रंटएंड एप्लिकेशन सुविधाएँ विकसित कीं।",
+              "पुन: उपयोग योग्य React कंपोनेंट बनाए।",
+              "आधुनिक फ्रंटएंड तकनीकों से REST API एकीकृत कीं।"
+            ]
+          },
+          {
+            "id": "project-03",
+            "type": "project",
+            "title": "MyCards बैंकिंग एप्लिकेशन",
+            "subtitle": "HDFC MyCards",
+            "description": "मोबाइल पर उत्तरदायी अनुभव देने के लिए बनाया गया बैंकिंग-केंद्रित Progressive Web Application।",
+            "badge": "फिनटेक / बैंकिंग",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "PWA",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "React-आधारित एप्लिकेशन सुविधाएँ विकसित कीं।",
+              "बैकएंड API एकीकृत कीं।",
+              "पुन: उपयोग योग्य UI कंपोनेंट और उत्तरदायी लेआउट पर काम किया।"
+            ]
+          },
+          {
+            "id": "project-04",
+            "type": "project",
+            "title": "सेल्स डैशबोर्ड",
+            "subtitle": "Asian Paints",
+            "description": "इंटरैक्टिव विज़ुअलाइज़ेशन के माध्यम से व्यावसायिक जानकारी दिखाने वाला सेल्स डैशबोर्ड।",
+            "badge": "व्यावसायिक डैशबोर्ड",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "actions": [],
+            "contributions": [
+              "React से डैशबोर्ड UI बनाया।",
+              "इंटरैक्टिव डेटा विज़ुअलाइज़ेशन पर काम किया।",
+              "Chart.js से चार्ट बनाए।"
+            ]
+          },
+          {
+            "id": "project-05",
+            "type": "project",
+            "title": "एयरलाइन आरक्षण प्रणाली",
+            "subtitle": "व्यक्तिगत प्रोजेक्ट",
+            "description": "मेरे विकास पोर्टफोलियो में शामिल एक एयरलाइन आरक्षण प्रणाली प्रोजेक्ट।",
+            "badge": "वेब एप्लिकेशन",
+            "tags": [
+              "Web Development"
+            ],
+            "actions": [],
+            "contributions": [
+              "एयरलाइन आरक्षण एप्लिकेशन विकास का अनुभव।"
+            ]
+          }
+        ],
+        "emptyMessage": "प्रोजेक्ट की जानकारी उपलब्ध नहीं है।"
+      },
+      "contact": {
+        "id": "contact",
+        "type": "contact",
+        "enabled": true,
+        "order": 5,
+        "title": "आइए साथ काम करें",
+        "subtitle": "संपर्क करें",
+        "description": "क्या आपके पास कोई प्रोजेक्ट, अवसर या सहयोग का विचार है? मुझे संदेश भेजें।",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "contact-info",
+            "type": "contact",
+            "title": "संपर्क जानकारी",
+            "description": "फ्रीलांस प्रोजेक्ट, पूर्णकालिक अवसर और पेशेवर सहयोग के लिए संपर्क करें।",
+            "metadata": [
+              {
+                "label": "स्थान",
+                "value": "बेंगलुरु, भारत"
+              }
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/Nishantkpodhar"
+              },
+              {
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/"
+              }
+            ]
+          }
+        ],
+        "emptyMessage": "संपर्क जानकारी उपलब्ध नहीं है।"
+      },
+      "footer": {
+        "copyright": "सर्वाधिकार सुरक्षित।"
+      },
+      "sections": [
+        {
+          "id": "about",
+          "type": "feature",
+          "enabled": true,
+          "order": 1,
+          "title": "परिचय",
+          "subtitle": "मेरे बारे में",
+          "description": "मैं निशांत कुमार हूँ, 7+ वर्षों के सॉफ्टवेयर विकास अनुभव वाला सीनियर फुल स्टैक डेवलपर। मैं React.js, Next.js, TypeScript और JavaScript से आधुनिक वेब एप्लिकेशन बनाता हूँ।\n\nमेरे अनुभव में बैंकिंग, फिनटेक और एंटरप्राइज़ एप्लिकेशन शामिल हैं। मेरा काम Micro Frontend Architecture, पुन: उपयोग योग्य कंपोनेंट, API एकीकरण, प्रदर्शन अनुकूलन और डिज़ाइन सिस्टम माइग्रेशन पर केंद्रित रहा है।\n\nफ्रंटएंड इंजीनियरिंग के साथ मैं Node.js और Express.js जैसी बैकएंड तकनीकों पर काम करता हूँ और Python तथा आधुनिक बैकएंड विकास में अपनी क्षमताएँ बढ़ा रहा हूँ।\n\nमेरा लक्ष्य भरोसेमंद, रखरखाव योग्य और स्केलेबल सॉफ्टवेयर समाधान बनाना है जो वास्तविक व्यावसायिक समस्याएँ हल करें।",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "stat-1",
+              "type": "statistics",
+              "title": "वर्षों का अनुभव",
+              "subtitle": "सॉफ्टवेयर विकास का अनुभव",
+              "description": "7+"
+            },
+            {
+              "id": "stat-2",
+              "type": "statistics",
+              "title": "फ्रंटएंड विशेषज्ञता",
+              "subtitle": "आधुनिक React और Next.js एप्लिकेशन",
+              "description": "React"
+            },
+            {
+              "id": "stat-3",
+              "type": "statistics",
+              "title": "एप्लिकेशन विकास",
+              "subtitle": "स्केलेबल व्यावसायिक एप्लिकेशन",
+              "description": "Enterprise"
+            },
+            {
+              "id": "stat-4",
+              "type": "statistics",
+              "title": "विकास का फोकस",
+              "subtitle": "फ्रंटएंड, API और बैकएंड तकनीकें",
+              "description": "Full Stack"
+            }
+          ],
+          "emptyMessage": "प्रोफ़ाइल जानकारी उपलब्ध नहीं है।"
+        },
+        {
+          "id": "skills",
+          "type": "skill",
+          "enabled": true,
+          "order": 2,
+          "title": "तकनीकी कौशल",
+          "subtitle": "मेरी विशेषज्ञता",
+          "description": "आधुनिक वेब एप्लिकेशन और स्केलेबल सॉफ्टवेयर समाधान बनाने में उपयोग की जाने वाली तकनीकें और टूल।",
+          "layout": "grid",
+          "columns": 3,
+          "items": [
+            {
+              "id": "skill-01",
+              "type": "skill",
+              "title": "फ्रंटएंड विकास",
+              "description": "आधुनिक और उत्तरदायी यूज़र इंटरफ़ेस बनाना।",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript ES6+",
+                "HTML5",
+                "CSS3",
+                "Tailwind CSS",
+                "Material UI"
+              ]
+            },
+            {
+              "id": "skill-02",
+              "type": "skill",
+              "title": "स्टेट प्रबंधन",
+              "description": "एप्लिकेशन स्टेट और सर्वर डेटा प्रबंधित करना।",
+              "tags": [
+                "Redux Toolkit",
+                "RTK Query",
+                "React Context API",
+                "React Hook Form",
+                "Zod"
+              ]
+            },
+            {
+              "id": "skill-03",
+              "type": "skill",
+              "title": "बैकएंड विकास",
+              "description": "API और बैकएंड एप्लिकेशन सेवाएँ बनाना।",
+              "tags": [
+                "Node.js",
+                "Express.js",
+                "REST APIs",
+                "JWT Authentication",
+                "Python",
+                "FastAPI"
+              ]
+            },
+            {
+              "id": "skill-04",
+              "type": "skill",
+              "title": "डेटाबेस",
+              "description": "रिलेशनल और डॉक्यूमेंट डेटाबेस के साथ काम करना।",
+              "tags": [
+                "MongoDB",
+                "Mongoose",
+                "PostgreSQL",
+                "Prisma"
+              ]
+            },
+            {
+              "id": "skill-05",
+              "type": "skill",
+              "title": "टेस्टिंग और विकास टूल",
+              "description": "विश्वसनीय कोड और गुणवत्ता बनाए रखना।",
+              "tags": [
+                "Jest",
+                "React Testing Library",
+                "Git",
+                "GitHub",
+                "Webpack",
+                "Babel",
+                "NPM",
+                "Yarn"
+              ]
+            },
+            {
+              "id": "skill-06",
+              "type": "skill",
+              "title": "क्लाउड और DevOps",
+              "description": "क्लाउड सेवाओं और डिलीवरी वर्कफ़्लो के साथ काम करना।",
+              "tags": [
+                "AWS",
+                "Docker",
+                "CI/CD",
+                "Azure",
+                "Google Cloud"
+              ]
+            },
+            {
+              "id": "skill-07",
+              "type": "skill",
+              "title": "आर्किटेक्चर और AI टूल",
+              "description": "आधुनिक इंजीनियरिंग टूल से स्केलेबल एप्लिकेशन बनाना।",
+              "tags": [
+                "Micro Frontend Architecture",
+                "ChatGPT",
+                "OpenAI Codex",
+                "GitHub Copilot",
+                "Claude"
+              ]
+            }
+          ],
+          "emptyMessage": "कौशल की जानकारी उपलब्ध नहीं है।"
+        },
+        {
+          "id": "experience",
+          "type": "experience",
+          "enabled": true,
+          "order": 3,
+          "title": "पेशेवर अनुभव",
+          "subtitle": "मेरी पेशेवर यात्रा",
+          "description": "मेरी पेशेवर यात्रा, प्रमुख योगदान और जिन टीमों के साथ मैंने काम किया।",
+          "layout": "list",
+          "columns": 2,
+          "items": [
+            {
+              "id": "experience-01",
+              "type": "experience",
+              "title": "Persistent Systems",
+              "subtitle": "सीनियर इंजीनियरिंग लीड / सीनियर फ्रंटएंड इंजीनियर टीम लीड",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "क्लाइंट",
+                  "value": "Wells Fargo"
+                },
+                {
+                  "label": "अवधि",
+                  "value": "जुलाई 2025 – जून 2026"
+                },
+                {
+                  "label": "स्थान",
+                  "value": "बेंगलुरु, भारत"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "JavaScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "contributions": [
+                "एंटरप्राइज़ ऑनबोर्डिंग और दस्तावेज़ प्रबंधन प्लेटफ़ॉर्म पर काम किया।",
+                "Micro Frontend आर्किटेक्चर और फ्रंटएंड विकास में योगदान दिया।",
+                "Pioneer Design System माइग्रेशन पर काम किया।",
+                "स्केलेबल यूज़र अनुभव देने के लिए विभिन्न टीमों के साथ सहयोग किया।"
+              ]
+            },
+            {
+              "id": "experience-02",
+              "type": "experience",
+              "title": "Apexon",
+              "subtitle": "सॉफ्टवेयर इंजीनियर II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "क्लाइंट",
+                  "value": "Builder.ai"
+                },
+                {
+                  "label": "अवधि",
+                  "value": "अगस्त 2024 – जून 2025"
+                },
+                {
+                  "label": "स्थान",
+                  "value": "बेंगलुरु, भारत"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript",
+                "REST APIs"
+              ],
+              "contributions": [
+                "बुकिंग प्लेटफ़ॉर्म के लिए फ्रंटएंड सुविधाएँ विकसित कीं।",
+                "React.js, Next.js और TypeScript के साथ काम किया।",
+                "पुन: उपयोग योग्य UI कंपोनेंट बनाए और REST API जोड़े।",
+                "रखरखाव योग्य कोड और उत्तरदायी इंटरफ़ेस पर ध्यान दिया।"
+              ]
+            },
+            {
+              "id": "experience-03",
+              "type": "experience",
+              "title": "Reward360 Global Services",
+              "subtitle": "सॉफ्टवेयर डेवलपमेंट इंजीनियर II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "क्लाइंट",
+                  "value": "HDFC MyCards"
+                },
+                {
+                  "label": "अवधि",
+                  "value": "सितंबर 2022 – फ़रवरी 2024"
+                },
+                {
+                  "label": "स्थान",
+                  "value": "बेंगलुरु, भारत"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "REST APIs",
+                "PWA"
+              ],
+              "contributions": [
+                "बैंकिंग-केंद्रित मोबाइल Progressive Web Application पर काम किया।",
+                "React.js से फ्रंटएंड सुविधाएँ विकसित कीं।",
+                "API एकीकृत कीं और पुन: उपयोग योग्य UI कंपोनेंट बनाए।",
+                "उत्तरदायी और उपयोगकर्ता-अनुकूल बैंकिंग अनुभव में योगदान दिया।"
+              ]
+            },
+            {
+              "id": "experience-04",
+              "type": "experience",
+              "title": "Capgemini India Pvt. Ltd.",
+              "subtitle": "एसोसिएट कंसल्टेंट सॉफ्टवेयर इंजीनियर",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "क्लाइंट",
+                  "value": ""
+                },
+                {
+                  "label": "अवधि",
+                  "value": "नवंबर 2021 – अगस्त 2022"
+                },
+                {
+                  "label": "स्थान",
+                  "value": "बेंगलुरु, भारत"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "HTML5",
+                "CSS3",
+                "REST APIs"
+              ],
+              "contributions": [
+                "फ्रंटएंड एप्लिकेशन विकास पर काम किया।",
+                "UI सुविधाओं और पुन: उपयोग योग्य कंपोनेंट बनाने में योगदान दिया।",
+                "विकास और डिलीवरी के दौरान टीम के साथ सहयोग किया।"
+              ]
+            },
+            {
+              "id": "experience-05",
+              "type": "experience",
+              "title": "Doodleblue Innovations",
+              "subtitle": "React डेवलपर",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "क्लाइंट",
+                  "value": "Asian Paints"
+                },
+                {
+                  "label": "अवधि",
+                  "value": "जुलाई 2021 – सितंबर 2021"
+                },
+                {
+                  "label": "स्थान",
+                  "value": "बेंगलुरु, भारत"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "contributions": [
+                "Asian Paints के सेल्स डैशबोर्ड प्रोजेक्ट पर काम किया।",
+                "React.js से डैशबोर्ड UI कंपोनेंट बनाए।",
+                "डेटा विज़ुअलाइज़ेशन के लिए Chart.js का उपयोग किया।"
+              ]
+            }
+          ],
+          "emptyMessage": "अनुभव की जानकारी उपलब्ध नहीं है।"
+        },
+        {
+          "id": "projects",
+          "type": "project",
+          "enabled": true,
+          "order": 4,
+          "title": "प्रमुख प्रोजेक्ट्स",
+          "subtitle": "मेरा काम",
+          "description": "वे प्रोजेक्ट जिनमें मैंने फ्रंटएंड विकास, एप्लिकेशन आर्किटेक्चर और उपयोगकर्ता अनुभव में योगदान दिया।",
+          "layout": "grid",
+          "columns": 2,
+          "items": [
+            {
+              "id": "project-01",
+              "type": "project",
+              "title": "एंटरप्राइज़ ऑनबोर्डिंग प्लेटफ़ॉर्म",
+              "subtitle": "Wells Fargo",
+              "description": "वर्कफ़्लो को सरल बनाने और स्केलेबल फ्रंटएंड आर्किटेक्चर पर केंद्रित एंटरप्राइज़ ऑनबोर्डिंग तथा दस्तावेज़ प्रबंधन प्लेटफ़ॉर्म।",
+              "badge": "एंटरप्राइज़ बैंकिंग",
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Micro Frontend आर्किटेक्चर में योगदान दिया।",
+                "Pioneer Design System माइग्रेशन पर काम किया।",
+                "पुन: उपयोग योग्य फ्रंटएंड कंपोनेंट बनाए।"
+              ]
+            },
+            {
+              "id": "project-02",
+              "type": "project",
+              "title": "बुकिंग प्लेटफ़ॉर्म",
+              "subtitle": "Builder.ai",
+              "description": "उत्तरदायी यूज़र इंटरफ़ेस और पुन: उपयोग योग्य फ्रंटएंड सुविधाओं वाला बुकिंग प्लेटफ़ॉर्म।",
+              "badge": "SaaS एप्लिकेशन",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript"
+              ],
+              "actions": [],
+              "contributions": [
+                "फ्रंटएंड एप्लिकेशन सुविधाएँ विकसित कीं।",
+                "पुन: उपयोग योग्य React कंपोनेंट बनाए।",
+                "आधुनिक फ्रंटएंड तकनीकों से REST API एकीकृत कीं।"
+              ]
+            },
+            {
+              "id": "project-03",
+              "type": "project",
+              "title": "MyCards बैंकिंग एप्लिकेशन",
+              "subtitle": "HDFC MyCards",
+              "description": "मोबाइल पर उत्तरदायी अनुभव देने के लिए बनाया गया बैंकिंग-केंद्रित Progressive Web Application।",
+              "badge": "फिनटेक / बैंकिंग",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "PWA",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "React-आधारित एप्लिकेशन सुविधाएँ विकसित कीं।",
+                "बैकएंड API एकीकृत कीं।",
+                "पुन: उपयोग योग्य UI कंपोनेंट और उत्तरदायी लेआउट पर काम किया।"
+              ]
+            },
+            {
+              "id": "project-04",
+              "type": "project",
+              "title": "सेल्स डैशबोर्ड",
+              "subtitle": "Asian Paints",
+              "description": "इंटरैक्टिव विज़ुअलाइज़ेशन के माध्यम से व्यावसायिक जानकारी दिखाने वाला सेल्स डैशबोर्ड।",
+              "badge": "व्यावसायिक डैशबोर्ड",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "actions": [],
+              "contributions": [
+                "React से डैशबोर्ड UI बनाया।",
+                "इंटरैक्टिव डेटा विज़ुअलाइज़ेशन पर काम किया।",
+                "Chart.js से चार्ट बनाए।"
+              ]
+            },
+            {
+              "id": "project-05",
+              "type": "project",
+              "title": "एयरलाइन आरक्षण प्रणाली",
+              "subtitle": "व्यक्तिगत प्रोजेक्ट",
+              "description": "मेरे विकास पोर्टफोलियो में शामिल एक एयरलाइन आरक्षण प्रणाली प्रोजेक्ट।",
+              "badge": "वेब एप्लिकेशन",
+              "tags": [
+                "Web Development"
+              ],
+              "actions": [],
+              "contributions": [
+                "एयरलाइन आरक्षण एप्लिकेशन विकास का अनुभव।"
+              ]
+            }
+          ],
+          "emptyMessage": "प्रोजेक्ट की जानकारी उपलब्ध नहीं है।"
+        },
+        {
+          "id": "contact",
+          "type": "contact",
+          "enabled": true,
+          "order": 5,
+          "title": "आइए साथ काम करें",
+          "subtitle": "संपर्क करें",
+          "description": "क्या आपके पास कोई प्रोजेक्ट, अवसर या सहयोग का विचार है? मुझे संदेश भेजें।",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "contact-info",
+              "type": "contact",
+              "title": "संपर्क जानकारी",
+              "description": "फ्रीलांस प्रोजेक्ट, पूर्णकालिक अवसर और पेशेवर सहयोग के लिए संपर्क करें।",
+              "metadata": [
+                {
+                  "label": "स्थान",
+                  "value": "बेंगलुरु, भारत"
+                }
+              ],
+              "links": [
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/Nishantkpodhar"
+                },
+                {
+                  "label": "LinkedIn",
+                  "href": "https://www.linkedin.com/"
+                }
+              ]
+            }
+          ],
+          "emptyMessage": "संपर्क जानकारी उपलब्ध नहीं है।"
+        },
+        {
+          "id": "home",
+          "type": "profile",
+          "enabled": true,
+          "order": 0,
+          "title": "सीनियर फुल स्टैक डेवलपर",
+          "subtitle": "नमस्ते, मैं हूँ",
+          "description": "मैं React, Next.js, TypeScript और Python का उपयोग करके स्केलेबल और उत्तरदायी वेब एप्लिकेशन बनाता हूँ।",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "profile-card",
+              "type": "profile",
+              "title": "निशांत कुमार",
+              "subtitle": "सीनियर फुल स्टैक डेवलपर",
+              "description": "स्केलेबल वेब एप्लिकेशन और बेहतर उपयोगकर्ता अनुभव बनाना।",
+              "badge": "नए अवसरों के लिए उपलब्ध",
+              "metadata": []
+            }
+          ],
+          "emptyMessage": "प्रोफ़ाइल जानकारी उपलब्ध नहीं है।"
+        }
+      ]
+    },
+    "de": {
+      "locale": "de",
+      "profile": {
+        "name": "Nishant Kumar",
+        "role": "Senior Full-Stack-Entwickler",
+        "experience": "7+ Jahre",
+        "frontend": "React, Next.js",
+        "backend": "Node.js, Express",
+        "learning": "Python, FastAPI"
+      },
+      "navigation": [
+        {
+          "id": "home",
+          "label": "Startseite",
+          "href": "#home"
+        },
+        {
+          "id": "about",
+          "label": "Über mich",
+          "href": "#about"
+        },
+        {
+          "id": "skills",
+          "label": "Fähigkeiten",
+          "href": "#skills"
+        },
+        {
+          "id": "experience",
+          "label": "Berufserfahrung",
+          "href": "#experience"
+        },
+        {
+          "id": "projects",
+          "label": "Projekte",
+          "href": "#projects"
+        },
+        {
+          "id": "contact",
+          "label": "Kontakt",
+          "href": "#contact"
+        }
+      ],
+      "hero": {
+        "title": "Senior Full-Stack-Entwickler",
+        "greeting": "Hallo, ich bin",
+        "name": "Nishant Kumar",
+        "description": "Ich entwickle skalierbare und responsive Webanwendungen mit React, Next.js, TypeScript und Python.",
+        "availability": "Offen für neue Möglichkeiten",
+        "technologies": [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "Python",
+          "REST APIs",
+          "Redux Toolkit"
+        ],
+        "actions": [
+          {
+            "label": "Projekte ansehen",
+            "href": "#projects"
+          },
+          {
+            "label": "Kontakt aufnehmen",
+            "href": "#contact"
+          }
+        ],
+        "focusDescription": "Skalierbare Webanwendungen und bessere Nutzererlebnisse entwickeln."
+      },
+      "about": {
+        "id": "about",
+        "type": "feature",
+        "enabled": true,
+        "order": 1,
+        "title": "Über mich",
+        "subtitle": "Lernen Sie mich kennen",
+        "description": "Ich bin Nishant Kumar, Senior Full-Stack-Entwickler mit mehr als sieben Jahren Erfahrung in der Softwareentwicklung. Ich entwickle moderne Webanwendungen mit React.js, Next.js, TypeScript und JavaScript.\n\nMeine Erfahrung umfasst Anwendungen für Banken, FinTech und Unternehmen. Zu meinen Schwerpunkten zählen Micro-Frontend-Architektur, wiederverwendbare Komponenten, API-Integration, Performance-Optimierung und die Migration von Designsystemen.\n\nNeben der Frontend-Entwicklung arbeite ich mit Backend-Technologien wie Node.js und Express.js und erweitere derzeit meine Kenntnisse in Python und moderner Backend-Entwicklung.\n\nMein Ziel ist es, zuverlässige, wartbare und skalierbare Softwarelösungen zu entwickeln, die reale Geschäftsprobleme lösen.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "stat-1",
+            "type": "statistics",
+            "title": "Berufserfahrung",
+            "subtitle": "Erfahrung in der Softwareentwicklung",
+            "description": "7+"
+          },
+          {
+            "id": "stat-2",
+            "type": "statistics",
+            "title": "Frontend-Expertise",
+            "subtitle": "Moderne React- und Next.js-Anwendungen",
+            "description": "React"
+          },
+          {
+            "id": "stat-3",
+            "type": "statistics",
+            "title": "Anwendungsentwicklung",
+            "subtitle": "Skalierbare Unternehmensanwendungen",
+            "description": "Enterprise"
+          },
+          {
+            "id": "stat-4",
+            "type": "statistics",
+            "title": "Entwicklungsschwerpunkt",
+            "subtitle": "Frontend, APIs und Backend-Technologien",
+            "description": "Full Stack"
+          }
+        ],
+        "emptyMessage": "Profilinformationen sind nicht verfügbar."
+      },
+      "skills": {
+        "id": "skills",
+        "type": "skill",
+        "enabled": true,
+        "order": 2,
+        "title": "Technische Fähigkeiten",
+        "subtitle": "Meine Expertise",
+        "description": "Technologien und Werkzeuge für moderne Webanwendungen und skalierbare Softwarelösungen.",
+        "layout": "grid",
+        "columns": 3,
+        "items": [
+          {
+            "id": "skill-01",
+            "type": "skill",
+            "title": "Frontend-Entwicklung",
+            "description": "Moderne, responsive Benutzeroberflächen entwickeln.",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript ES6+",
+              "HTML5",
+              "CSS3",
+              "Tailwind CSS",
+              "Material UI"
+            ]
+          },
+          {
+            "id": "skill-02",
+            "type": "skill",
+            "title": "Zustandsverwaltung",
+            "description": "Anwendungszustand und Serverdaten verwalten.",
+            "tags": [
+              "Redux Toolkit",
+              "RTK Query",
+              "React Context API",
+              "React Hook Form",
+              "Zod"
+            ]
+          },
+          {
+            "id": "skill-03",
+            "type": "skill",
+            "title": "Backend-Entwicklung",
+            "description": "APIs und Backend-Dienste entwickeln.",
+            "tags": [
+              "Node.js",
+              "Express.js",
+              "REST APIs",
+              "JWT Authentication",
+              "Python",
+              "FastAPI"
+            ]
+          },
+          {
+            "id": "skill-04",
+            "type": "skill",
+            "title": "Datenbanken",
+            "description": "Mit relationalen und dokumentenorientierten Datenbanken arbeiten.",
+            "tags": [
+              "MongoDB",
+              "Mongoose",
+              "PostgreSQL",
+              "Prisma"
+            ]
+          },
+          {
+            "id": "skill-05",
+            "type": "skill",
+            "title": "Tests und Entwicklungstools",
+            "description": "Zuverlässigen Code und Qualität sicherstellen.",
+            "tags": [
+              "Jest",
+              "React Testing Library",
+              "Git",
+              "GitHub",
+              "Webpack",
+              "Babel",
+              "NPM",
+              "Yarn"
+            ]
+          },
+          {
+            "id": "skill-06",
+            "type": "skill",
+            "title": "Cloud und DevOps",
+            "description": "Cloud-Dienste und Bereitstellungsprozesse nutzen.",
+            "tags": [
+              "AWS",
+              "Docker",
+              "CI/CD",
+              "Azure",
+              "Google Cloud"
+            ]
+          },
+          {
+            "id": "skill-07",
+            "type": "skill",
+            "title": "Architektur und KI-Tools",
+            "description": "Skalierbare Anwendungen mit modernen Werkzeugen entwickeln.",
+            "tags": [
+              "Micro Frontend Architecture",
+              "ChatGPT",
+              "OpenAI Codex",
+              "GitHub Copilot",
+              "Claude"
+            ]
+          }
+        ],
+        "emptyMessage": "Fähigkeiten sind nicht verfügbar."
+      },
+      "experience": {
+        "id": "experience",
+        "type": "experience",
+        "enabled": true,
+        "order": 3,
+        "title": "Berufserfahrung",
+        "subtitle": "Mein Werdegang",
+        "description": "Mein beruflicher Werdegang, wichtige Beiträge und die Teams, mit denen ich gearbeitet habe.",
+        "layout": "list",
+        "columns": 2,
+        "items": [
+          {
+            "id": "experience-01",
+            "type": "experience",
+            "title": "Persistent Systems",
+            "subtitle": "Senior Engineering Lead / Teamleiter Senior Frontend Engineering",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Kunde",
+                "value": "Wells Fargo"
+              },
+              {
+                "label": "Zeitraum",
+                "value": "Juli 2025 – Juni 2026"
+              },
+              {
+                "label": "Standort",
+                "value": "Bengaluru, Indien"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "JavaScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Mitarbeit an einer Plattform für Unternehmens-Onboarding und Dokumentenverwaltung.",
+              "Beitrag zur Micro-Frontend-Architektur und Frontend-Entwicklung.",
+              "Mitarbeit bei der Migration zum Pioneer Design System.",
+              "Zusammenarbeit mit interdisziplinären Teams an skalierbaren Nutzererlebnissen."
+            ]
+          },
+          {
+            "id": "experience-02",
+            "type": "experience",
+            "title": "Apexon",
+            "subtitle": "Software Engineer II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Kunde",
+                "value": "Builder.ai"
+              },
+              {
+                "label": "Zeitraum",
+                "value": "August 2024 – Juni 2025"
+              },
+              {
+                "label": "Standort",
+                "value": "Bengaluru, Indien"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Frontend-Funktionen für eine Buchungsplattform entwickelt.",
+              "Mit React.js, Next.js und TypeScript gearbeitet.",
+              "Wiederverwendbare UI-Komponenten erstellt und REST-APIs integriert.",
+              "Wartbaren Code und responsive Benutzeroberflächen umgesetzt."
+            ]
+          },
+          {
+            "id": "experience-03",
+            "type": "experience",
+            "title": "Reward360 Global Services",
+            "subtitle": "Software Development Engineer II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Kunde",
+                "value": "HDFC MyCards"
+              },
+              {
+                "label": "Zeitraum",
+                "value": "September 2022 – Februar 2024"
+              },
+              {
+                "label": "Standort",
+                "value": "Bengaluru, Indien"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "REST APIs",
+              "PWA"
+            ],
+            "contributions": [
+              "An einer bankorientierten mobilen Progressive Web App gearbeitet.",
+              "Frontend-Funktionen mit React.js entwickelt.",
+              "APIs integriert und wiederverwendbare UI-Komponenten umgesetzt.",
+              "Zu einem responsiven und nutzerfreundlichen Bankerlebnis beigetragen."
+            ]
+          },
+          {
+            "id": "experience-04",
+            "type": "experience",
+            "title": "Capgemini India Pvt. Ltd.",
+            "subtitle": "Associate Consultant Software Engineer",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Kunde",
+                "value": ""
+              },
+              {
+                "label": "Zeitraum",
+                "value": "November 2021 – August 2022"
+              },
+              {
+                "label": "Standort",
+                "value": "Bengaluru, Indien"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "HTML5",
+              "CSS3",
+              "REST APIs"
+            ],
+            "contributions": [
+              "An der Frontend-Entwicklung gearbeitet.",
+              "UI-Funktionen und wiederverwendbare Komponenten umgesetzt.",
+              "Während Entwicklung und Bereitstellung mit dem Team zusammengearbeitet."
+            ]
+          },
+          {
+            "id": "experience-05",
+            "type": "experience",
+            "title": "Doodleblue Innovations",
+            "subtitle": "React-Entwickler",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Kunde",
+                "value": "Asian Paints"
+              },
+              {
+                "label": "Zeitraum",
+                "value": "Juli 2021 – September 2021"
+              },
+              {
+                "label": "Standort",
+                "value": "Bengaluru, Indien"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "contributions": [
+              "An einem Vertriebsdashboard für Asian Paints gearbeitet.",
+              "Dashboard-Komponenten mit React.js entwickelt.",
+              "Chart.js für die Datenvisualisierung eingesetzt."
+            ]
+          }
+        ],
+        "emptyMessage": "Berufserfahrung ist nicht verfügbar."
+      },
+      "projects": {
+        "id": "projects",
+        "type": "project",
+        "enabled": true,
+        "order": 4,
+        "title": "Ausgewählte Projekte",
+        "subtitle": "Meine Arbeit",
+        "description": "Projekte, zu denen ich in den Bereichen Frontend-Entwicklung, Architektur und Nutzererlebnis beigetragen habe.",
+        "layout": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "id": "project-01",
+            "type": "project",
+            "title": "Plattform für Unternehmens-Onboarding",
+            "subtitle": "Wells Fargo",
+            "description": "Plattform für Onboarding und Dokumentenverwaltung mit optimierten Abläufen und skalierbarer Frontend-Architektur.",
+            "badge": "Unternehmensbanking",
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Zur Micro-Frontend-Architektur beigetragen.",
+              "An der Migration zum Pioneer Design System mitgewirkt.",
+              "Wiederverwendbare Frontend-Komponenten entwickelt."
+            ]
+          },
+          {
+            "id": "project-02",
+            "type": "project",
+            "title": "Buchungsplattform",
+            "subtitle": "Builder.ai",
+            "description": "Buchungsplattform mit responsiven Benutzeroberflächen und wiederverwendbaren Frontend-Funktionen.",
+            "badge": "SaaS-Anwendung",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript"
+            ],
+            "actions": [],
+            "contributions": [
+              "Frontend-Funktionen entwickelt.",
+              "Wiederverwendbare React-Komponenten erstellt.",
+              "REST-APIs mit modernen Frontend-Technologien integriert."
+            ]
+          },
+          {
+            "id": "project-03",
+            "type": "project",
+            "title": "MyCards-Banking-Anwendung",
+            "subtitle": "HDFC MyCards",
+            "description": "Bankorientierte Progressive Web App für ein responsives mobiles Nutzungserlebnis.",
+            "badge": "FinTech / Banking",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "PWA",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "React-basierte Anwendungsfunktionen entwickelt.",
+              "Backend-APIs integriert.",
+              "An wiederverwendbaren UI-Komponenten und responsiven Layouts gearbeitet."
+            ]
+          },
+          {
+            "id": "project-04",
+            "type": "project",
+            "title": "Vertriebsdashboard",
+            "subtitle": "Asian Paints",
+            "description": "Vertriebsdashboard zur Darstellung von Geschäftsinformationen mit interaktiven Visualisierungen.",
+            "badge": "Geschäftsdashboard",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "actions": [],
+            "contributions": [
+              "Dashboard-Oberfläche mit React entwickelt.",
+              "Interaktive Datenvisualisierung umgesetzt.",
+              "Diagramme mit Chart.js erstellt."
+            ]
+          },
+          {
+            "id": "project-05",
+            "type": "project",
+            "title": "Flugreservierungssystem",
+            "subtitle": "Persönliches Projekt",
+            "description": "Projekt zu einem Flugreservierungssystem in meinem Entwicklungsportfolio.",
+            "badge": "Webanwendung",
+            "tags": [
+              "Web Development"
+            ],
+            "actions": [],
+            "contributions": [
+              "Erfahrung in der Entwicklung einer Flugreservierungsanwendung."
+            ]
+          }
+        ],
+        "emptyMessage": "Projekte sind nicht verfügbar."
+      },
+      "contact": {
+        "id": "contact",
+        "type": "contact",
+        "enabled": true,
+        "order": 5,
+        "title": "Lassen Sie uns zusammenarbeiten",
+        "subtitle": "Kontakt",
+        "description": "Sie haben ein Projekt, eine Möglichkeit oder eine Idee zur Zusammenarbeit? Schreiben Sie mir.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "contact-info",
+            "type": "contact",
+            "title": "Kontaktinformationen",
+            "description": "Melden Sie sich gern wegen freiberuflicher Projekte, Festanstellungen oder beruflicher Zusammenarbeit.",
+            "metadata": [
+              {
+                "label": "Standort",
+                "value": "Bengaluru, Indien"
+              }
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/Nishantkpodhar"
+              },
+              {
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/"
+              }
+            ]
+          }
+        ],
+        "emptyMessage": "Kontaktinformationen sind nicht verfügbar."
+      },
+      "footer": {
+        "copyright": "Alle Rechte vorbehalten."
+      },
+      "sections": [
+        {
+          "id": "about",
+          "type": "feature",
+          "enabled": true,
+          "order": 1,
+          "title": "Über mich",
+          "subtitle": "Lernen Sie mich kennen",
+          "description": "Ich bin Nishant Kumar, Senior Full-Stack-Entwickler mit mehr als sieben Jahren Erfahrung in der Softwareentwicklung. Ich entwickle moderne Webanwendungen mit React.js, Next.js, TypeScript und JavaScript.\n\nMeine Erfahrung umfasst Anwendungen für Banken, FinTech und Unternehmen. Zu meinen Schwerpunkten zählen Micro-Frontend-Architektur, wiederverwendbare Komponenten, API-Integration, Performance-Optimierung und die Migration von Designsystemen.\n\nNeben der Frontend-Entwicklung arbeite ich mit Backend-Technologien wie Node.js und Express.js und erweitere derzeit meine Kenntnisse in Python und moderner Backend-Entwicklung.\n\nMein Ziel ist es, zuverlässige, wartbare und skalierbare Softwarelösungen zu entwickeln, die reale Geschäftsprobleme lösen.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "stat-1",
+              "type": "statistics",
+              "title": "Berufserfahrung",
+              "subtitle": "Erfahrung in der Softwareentwicklung",
+              "description": "7+"
+            },
+            {
+              "id": "stat-2",
+              "type": "statistics",
+              "title": "Frontend-Expertise",
+              "subtitle": "Moderne React- und Next.js-Anwendungen",
+              "description": "React"
+            },
+            {
+              "id": "stat-3",
+              "type": "statistics",
+              "title": "Anwendungsentwicklung",
+              "subtitle": "Skalierbare Unternehmensanwendungen",
+              "description": "Enterprise"
+            },
+            {
+              "id": "stat-4",
+              "type": "statistics",
+              "title": "Entwicklungsschwerpunkt",
+              "subtitle": "Frontend, APIs und Backend-Technologien",
+              "description": "Full Stack"
+            }
+          ],
+          "emptyMessage": "Profilinformationen sind nicht verfügbar."
+        },
+        {
+          "id": "skills",
+          "type": "skill",
+          "enabled": true,
+          "order": 2,
+          "title": "Technische Fähigkeiten",
+          "subtitle": "Meine Expertise",
+          "description": "Technologien und Werkzeuge für moderne Webanwendungen und skalierbare Softwarelösungen.",
+          "layout": "grid",
+          "columns": 3,
+          "items": [
+            {
+              "id": "skill-01",
+              "type": "skill",
+              "title": "Frontend-Entwicklung",
+              "description": "Moderne, responsive Benutzeroberflächen entwickeln.",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript ES6+",
+                "HTML5",
+                "CSS3",
+                "Tailwind CSS",
+                "Material UI"
+              ]
+            },
+            {
+              "id": "skill-02",
+              "type": "skill",
+              "title": "Zustandsverwaltung",
+              "description": "Anwendungszustand und Serverdaten verwalten.",
+              "tags": [
+                "Redux Toolkit",
+                "RTK Query",
+                "React Context API",
+                "React Hook Form",
+                "Zod"
+              ]
+            },
+            {
+              "id": "skill-03",
+              "type": "skill",
+              "title": "Backend-Entwicklung",
+              "description": "APIs und Backend-Dienste entwickeln.",
+              "tags": [
+                "Node.js",
+                "Express.js",
+                "REST APIs",
+                "JWT Authentication",
+                "Python",
+                "FastAPI"
+              ]
+            },
+            {
+              "id": "skill-04",
+              "type": "skill",
+              "title": "Datenbanken",
+              "description": "Mit relationalen und dokumentenorientierten Datenbanken arbeiten.",
+              "tags": [
+                "MongoDB",
+                "Mongoose",
+                "PostgreSQL",
+                "Prisma"
+              ]
+            },
+            {
+              "id": "skill-05",
+              "type": "skill",
+              "title": "Tests und Entwicklungstools",
+              "description": "Zuverlässigen Code und Qualität sicherstellen.",
+              "tags": [
+                "Jest",
+                "React Testing Library",
+                "Git",
+                "GitHub",
+                "Webpack",
+                "Babel",
+                "NPM",
+                "Yarn"
+              ]
+            },
+            {
+              "id": "skill-06",
+              "type": "skill",
+              "title": "Cloud und DevOps",
+              "description": "Cloud-Dienste und Bereitstellungsprozesse nutzen.",
+              "tags": [
+                "AWS",
+                "Docker",
+                "CI/CD",
+                "Azure",
+                "Google Cloud"
+              ]
+            },
+            {
+              "id": "skill-07",
+              "type": "skill",
+              "title": "Architektur und KI-Tools",
+              "description": "Skalierbare Anwendungen mit modernen Werkzeugen entwickeln.",
+              "tags": [
+                "Micro Frontend Architecture",
+                "ChatGPT",
+                "OpenAI Codex",
+                "GitHub Copilot",
+                "Claude"
+              ]
+            }
+          ],
+          "emptyMessage": "Fähigkeiten sind nicht verfügbar."
+        },
+        {
+          "id": "experience",
+          "type": "experience",
+          "enabled": true,
+          "order": 3,
+          "title": "Berufserfahrung",
+          "subtitle": "Mein Werdegang",
+          "description": "Mein beruflicher Werdegang, wichtige Beiträge und die Teams, mit denen ich gearbeitet habe.",
+          "layout": "list",
+          "columns": 2,
+          "items": [
+            {
+              "id": "experience-01",
+              "type": "experience",
+              "title": "Persistent Systems",
+              "subtitle": "Senior Engineering Lead / Teamleiter Senior Frontend Engineering",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Kunde",
+                  "value": "Wells Fargo"
+                },
+                {
+                  "label": "Zeitraum",
+                  "value": "Juli 2025 – Juni 2026"
+                },
+                {
+                  "label": "Standort",
+                  "value": "Bengaluru, Indien"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "JavaScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Mitarbeit an einer Plattform für Unternehmens-Onboarding und Dokumentenverwaltung.",
+                "Beitrag zur Micro-Frontend-Architektur und Frontend-Entwicklung.",
+                "Mitarbeit bei der Migration zum Pioneer Design System.",
+                "Zusammenarbeit mit interdisziplinären Teams an skalierbaren Nutzererlebnissen."
+              ]
+            },
+            {
+              "id": "experience-02",
+              "type": "experience",
+              "title": "Apexon",
+              "subtitle": "Software Engineer II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Kunde",
+                  "value": "Builder.ai"
+                },
+                {
+                  "label": "Zeitraum",
+                  "value": "August 2024 – Juni 2025"
+                },
+                {
+                  "label": "Standort",
+                  "value": "Bengaluru, Indien"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Frontend-Funktionen für eine Buchungsplattform entwickelt.",
+                "Mit React.js, Next.js und TypeScript gearbeitet.",
+                "Wiederverwendbare UI-Komponenten erstellt und REST-APIs integriert.",
+                "Wartbaren Code und responsive Benutzeroberflächen umgesetzt."
+              ]
+            },
+            {
+              "id": "experience-03",
+              "type": "experience",
+              "title": "Reward360 Global Services",
+              "subtitle": "Software Development Engineer II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Kunde",
+                  "value": "HDFC MyCards"
+                },
+                {
+                  "label": "Zeitraum",
+                  "value": "September 2022 – Februar 2024"
+                },
+                {
+                  "label": "Standort",
+                  "value": "Bengaluru, Indien"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "REST APIs",
+                "PWA"
+              ],
+              "contributions": [
+                "An einer bankorientierten mobilen Progressive Web App gearbeitet.",
+                "Frontend-Funktionen mit React.js entwickelt.",
+                "APIs integriert und wiederverwendbare UI-Komponenten umgesetzt.",
+                "Zu einem responsiven und nutzerfreundlichen Bankerlebnis beigetragen."
+              ]
+            },
+            {
+              "id": "experience-04",
+              "type": "experience",
+              "title": "Capgemini India Pvt. Ltd.",
+              "subtitle": "Associate Consultant Software Engineer",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Kunde",
+                  "value": ""
+                },
+                {
+                  "label": "Zeitraum",
+                  "value": "November 2021 – August 2022"
+                },
+                {
+                  "label": "Standort",
+                  "value": "Bengaluru, Indien"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "HTML5",
+                "CSS3",
+                "REST APIs"
+              ],
+              "contributions": [
+                "An der Frontend-Entwicklung gearbeitet.",
+                "UI-Funktionen und wiederverwendbare Komponenten umgesetzt.",
+                "Während Entwicklung und Bereitstellung mit dem Team zusammengearbeitet."
+              ]
+            },
+            {
+              "id": "experience-05",
+              "type": "experience",
+              "title": "Doodleblue Innovations",
+              "subtitle": "React-Entwickler",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Kunde",
+                  "value": "Asian Paints"
+                },
+                {
+                  "label": "Zeitraum",
+                  "value": "Juli 2021 – September 2021"
+                },
+                {
+                  "label": "Standort",
+                  "value": "Bengaluru, Indien"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "contributions": [
+                "An einem Vertriebsdashboard für Asian Paints gearbeitet.",
+                "Dashboard-Komponenten mit React.js entwickelt.",
+                "Chart.js für die Datenvisualisierung eingesetzt."
+              ]
+            }
+          ],
+          "emptyMessage": "Berufserfahrung ist nicht verfügbar."
+        },
+        {
+          "id": "projects",
+          "type": "project",
+          "enabled": true,
+          "order": 4,
+          "title": "Ausgewählte Projekte",
+          "subtitle": "Meine Arbeit",
+          "description": "Projekte, zu denen ich in den Bereichen Frontend-Entwicklung, Architektur und Nutzererlebnis beigetragen habe.",
+          "layout": "grid",
+          "columns": 2,
+          "items": [
+            {
+              "id": "project-01",
+              "type": "project",
+              "title": "Plattform für Unternehmens-Onboarding",
+              "subtitle": "Wells Fargo",
+              "description": "Plattform für Onboarding und Dokumentenverwaltung mit optimierten Abläufen und skalierbarer Frontend-Architektur.",
+              "badge": "Unternehmensbanking",
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Zur Micro-Frontend-Architektur beigetragen.",
+                "An der Migration zum Pioneer Design System mitgewirkt.",
+                "Wiederverwendbare Frontend-Komponenten entwickelt."
+              ]
+            },
+            {
+              "id": "project-02",
+              "type": "project",
+              "title": "Buchungsplattform",
+              "subtitle": "Builder.ai",
+              "description": "Buchungsplattform mit responsiven Benutzeroberflächen und wiederverwendbaren Frontend-Funktionen.",
+              "badge": "SaaS-Anwendung",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript"
+              ],
+              "actions": [],
+              "contributions": [
+                "Frontend-Funktionen entwickelt.",
+                "Wiederverwendbare React-Komponenten erstellt.",
+                "REST-APIs mit modernen Frontend-Technologien integriert."
+              ]
+            },
+            {
+              "id": "project-03",
+              "type": "project",
+              "title": "MyCards-Banking-Anwendung",
+              "subtitle": "HDFC MyCards",
+              "description": "Bankorientierte Progressive Web App für ein responsives mobiles Nutzungserlebnis.",
+              "badge": "FinTech / Banking",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "PWA",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "React-basierte Anwendungsfunktionen entwickelt.",
+                "Backend-APIs integriert.",
+                "An wiederverwendbaren UI-Komponenten und responsiven Layouts gearbeitet."
+              ]
+            },
+            {
+              "id": "project-04",
+              "type": "project",
+              "title": "Vertriebsdashboard",
+              "subtitle": "Asian Paints",
+              "description": "Vertriebsdashboard zur Darstellung von Geschäftsinformationen mit interaktiven Visualisierungen.",
+              "badge": "Geschäftsdashboard",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "actions": [],
+              "contributions": [
+                "Dashboard-Oberfläche mit React entwickelt.",
+                "Interaktive Datenvisualisierung umgesetzt.",
+                "Diagramme mit Chart.js erstellt."
+              ]
+            },
+            {
+              "id": "project-05",
+              "type": "project",
+              "title": "Flugreservierungssystem",
+              "subtitle": "Persönliches Projekt",
+              "description": "Projekt zu einem Flugreservierungssystem in meinem Entwicklungsportfolio.",
+              "badge": "Webanwendung",
+              "tags": [
+                "Web Development"
+              ],
+              "actions": [],
+              "contributions": [
+                "Erfahrung in der Entwicklung einer Flugreservierungsanwendung."
+              ]
+            }
+          ],
+          "emptyMessage": "Projekte sind nicht verfügbar."
+        },
+        {
+          "id": "contact",
+          "type": "contact",
+          "enabled": true,
+          "order": 5,
+          "title": "Lassen Sie uns zusammenarbeiten",
+          "subtitle": "Kontakt",
+          "description": "Sie haben ein Projekt, eine Möglichkeit oder eine Idee zur Zusammenarbeit? Schreiben Sie mir.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "contact-info",
+              "type": "contact",
+              "title": "Kontaktinformationen",
+              "description": "Melden Sie sich gern wegen freiberuflicher Projekte, Festanstellungen oder beruflicher Zusammenarbeit.",
+              "metadata": [
+                {
+                  "label": "Standort",
+                  "value": "Bengaluru, Indien"
+                }
+              ],
+              "links": [
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/Nishantkpodhar"
+                },
+                {
+                  "label": "LinkedIn",
+                  "href": "https://www.linkedin.com/"
+                }
+              ]
+            }
+          ],
+          "emptyMessage": "Kontaktinformationen sind nicht verfügbar."
+        },
+        {
+          "id": "home",
+          "type": "profile",
+          "enabled": true,
+          "order": 0,
+          "title": "Senior Full-Stack-Entwickler",
+          "subtitle": "Hallo, ich bin",
+          "description": "Ich entwickle skalierbare und responsive Webanwendungen mit React, Next.js, TypeScript und Python.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "profile-card",
+              "type": "profile",
+              "title": "Nishant Kumar",
+              "subtitle": "Senior Full-Stack-Entwickler",
+              "description": "Skalierbare Webanwendungen und bessere Nutzererlebnisse entwickeln.",
+              "badge": "Offen für neue Möglichkeiten",
+              "metadata": []
+            }
+          ],
+          "emptyMessage": "Profilinformationen sind nicht verfügbar."
+        }
+      ]
+    },
+    "fr": {
+      "locale": "fr",
+      "profile": {
+        "name": "Nishant Kumar",
+        "role": "Développeur full stack senior",
+        "experience": "7+ ans",
+        "frontend": "React, Next.js",
+        "backend": "Node.js, Express",
+        "learning": "Python, FastAPI"
+      },
+      "navigation": [
+        {
+          "id": "home",
+          "label": "Accueil",
+          "href": "#home"
+        },
+        {
+          "id": "about",
+          "label": "À propos",
+          "href": "#about"
+        },
+        {
+          "id": "skills",
+          "label": "Compétences",
+          "href": "#skills"
+        },
+        {
+          "id": "experience",
+          "label": "Expérience",
+          "href": "#experience"
+        },
+        {
+          "id": "projects",
+          "label": "Projets",
+          "href": "#projects"
+        },
+        {
+          "id": "contact",
+          "label": "Contact",
+          "href": "#contact"
+        }
+      ],
+      "hero": {
+        "title": "Développeur full stack senior",
+        "greeting": "Bonjour, je suis",
+        "name": "Nishant Kumar",
+        "description": "Je conçois des applications web évolutives et adaptatives avec React, Next.js, TypeScript et Python.",
+        "availability": "Ouvert à de nouvelles opportunités",
+        "technologies": [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "Python",
+          "REST APIs",
+          "Redux Toolkit"
+        ],
+        "actions": [
+          {
+            "label": "Voir les projets",
+            "href": "#projects"
+          },
+          {
+            "label": "Me contacter",
+            "href": "#contact"
+          }
+        ],
+        "focusDescription": "Créer des applications web évolutives et de meilleures expériences utilisateur."
+      },
+      "about": {
+        "id": "about",
+        "type": "feature",
+        "enabled": true,
+        "order": 1,
+        "title": "À propos",
+        "subtitle": "Faisons connaissance",
+        "description": "Je suis Nishant Kumar, développeur full stack senior avec plus de 7 ans d’expérience en développement logiciel. Je crée des applications web modernes avec React.js, Next.js, TypeScript et JavaScript.\n\nMon expérience couvre les secteurs bancaire, fintech et entreprise, avec un intérêt particulier pour l’architecture Micro Frontend, les composants réutilisables, l’intégration d’API, l’optimisation des performances et la migration de systèmes de design.\n\nEn complément du développement frontend, je travaille avec Node.js et Express.js et approfondis actuellement Python et le développement backend moderne.\n\nMon objectif est de créer des solutions logicielles fiables, maintenables et évolutives qui répondent à de vrais enjeux métier.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "stat-1",
+            "type": "statistics",
+            "title": "Années d’expérience",
+            "subtitle": "Expérience en développement logiciel",
+            "description": "7+"
+          },
+          {
+            "id": "stat-2",
+            "type": "statistics",
+            "title": "Expertise frontend",
+            "subtitle": "Applications modernes avec React et Next.js",
+            "description": "React"
+          },
+          {
+            "id": "stat-3",
+            "type": "statistics",
+            "title": "Développement applicatif",
+            "subtitle": "Applications métier évolutives",
+            "description": "Enterprise"
+          },
+          {
+            "id": "stat-4",
+            "type": "statistics",
+            "title": "Domaines de développement",
+            "subtitle": "Frontend, API et technologies backend",
+            "description": "Full Stack"
+          }
+        ],
+        "emptyMessage": "Les informations du profil ne sont pas disponibles."
+      },
+      "skills": {
+        "id": "skills",
+        "type": "skill",
+        "enabled": true,
+        "order": 2,
+        "title": "Compétences techniques",
+        "subtitle": "Mon expertise",
+        "description": "Technologies et outils utilisés pour créer des applications web modernes et des solutions logicielles évolutives.",
+        "layout": "grid",
+        "columns": 3,
+        "items": [
+          {
+            "id": "skill-01",
+            "type": "skill",
+            "title": "Développement frontend",
+            "description": "Créer des interfaces modernes et adaptatives.",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript ES6+",
+              "HTML5",
+              "CSS3",
+              "Tailwind CSS",
+              "Material UI"
+            ]
+          },
+          {
+            "id": "skill-02",
+            "type": "skill",
+            "title": "Gestion d’état",
+            "description": "Gérer l’état de l’application et les données serveur.",
+            "tags": [
+              "Redux Toolkit",
+              "RTK Query",
+              "React Context API",
+              "React Hook Form",
+              "Zod"
+            ]
+          },
+          {
+            "id": "skill-03",
+            "type": "skill",
+            "title": "Développement backend",
+            "description": "Créer des API et des services backend.",
+            "tags": [
+              "Node.js",
+              "Express.js",
+              "REST APIs",
+              "JWT Authentication",
+              "Python",
+              "FastAPI"
+            ]
+          },
+          {
+            "id": "skill-04",
+            "type": "skill",
+            "title": "Bases de données",
+            "description": "Utiliser des bases relationnelles et documentaires.",
+            "tags": [
+              "MongoDB",
+              "Mongoose",
+              "PostgreSQL",
+              "Prisma"
+            ]
+          },
+          {
+            "id": "skill-05",
+            "type": "skill",
+            "title": "Tests et outils de développement",
+            "description": "Produire du code fiable et maintenir la qualité.",
+            "tags": [
+              "Jest",
+              "React Testing Library",
+              "Git",
+              "GitHub",
+              "Webpack",
+              "Babel",
+              "NPM",
+              "Yarn"
+            ]
+          },
+          {
+            "id": "skill-06",
+            "type": "skill",
+            "title": "Cloud et DevOps",
+            "description": "Utiliser des services cloud et des processus de livraison.",
+            "tags": [
+              "AWS",
+              "Docker",
+              "CI/CD",
+              "Azure",
+              "Google Cloud"
+            ]
+          },
+          {
+            "id": "skill-07",
+            "type": "skill",
+            "title": "Architecture et outils IA",
+            "description": "Créer des applications évolutives avec des outils modernes.",
+            "tags": [
+              "Micro Frontend Architecture",
+              "ChatGPT",
+              "OpenAI Codex",
+              "GitHub Copilot",
+              "Claude"
+            ]
+          }
+        ],
+        "emptyMessage": "Les compétences ne sont pas disponibles."
+      },
+      "experience": {
+        "id": "experience",
+        "type": "experience",
+        "enabled": true,
+        "order": 3,
+        "title": "Expérience professionnelle",
+        "subtitle": "Mon parcours",
+        "description": "Mon parcours professionnel, mes principales contributions et les équipes avec lesquelles j’ai travaillé.",
+        "layout": "list",
+        "columns": 2,
+        "items": [
+          {
+            "id": "experience-01",
+            "type": "experience",
+            "title": "Persistent Systems",
+            "subtitle": "Responsable principal de l’ingénierie / Lead frontend senior",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client ",
+                "value": "Wells Fargo"
+              },
+              {
+                "label": "Période",
+                "value": "Juil. 2025 – juin 2026"
+              },
+              {
+                "label": "Lieu",
+                "value": "Bengaluru, Inde"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "JavaScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Contribution à une plateforme d’intégration et de gestion documentaire pour entreprise.",
+              "Contribution à l’architecture Micro Frontend et au développement frontend.",
+              "Participation à la migration vers le Pioneer Design System.",
+              "Collaboration avec plusieurs équipes pour créer des expériences évolutives."
+            ]
+          },
+          {
+            "id": "experience-02",
+            "type": "experience",
+            "title": "Apexon",
+            "subtitle": "Ingénieur logiciel II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client ",
+                "value": "Builder.ai"
+              },
+              {
+                "label": "Période",
+                "value": "Août 2024 – juin 2025"
+              },
+              {
+                "label": "Lieu",
+                "value": "Bengaluru, Inde"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Développement de fonctionnalités frontend pour une plateforme de réservation.",
+              "Travail avec React.js, Next.js et TypeScript.",
+              "Création de composants réutilisables et intégration d’API REST.",
+              "Priorité au code maintenable et aux interfaces adaptatives."
+            ]
+          },
+          {
+            "id": "experience-03",
+            "type": "experience",
+            "title": "Reward360 Global Services",
+            "subtitle": "Ingénieur en développement logiciel II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client ",
+                "value": "HDFC MyCards"
+              },
+              {
+                "label": "Période",
+                "value": "Sept. 2022 – févr. 2024"
+              },
+              {
+                "label": "Lieu",
+                "value": "Bengaluru, Inde"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "REST APIs",
+              "PWA"
+            ],
+            "contributions": [
+              "Travail sur une application web progressive mobile dédiée aux services bancaires.",
+              "Développement de fonctionnalités frontend avec React.js.",
+              "Intégration d’API et création de composants réutilisables.",
+              "Contribution à une expérience bancaire adaptée et conviviale."
+            ]
+          },
+          {
+            "id": "experience-04",
+            "type": "experience",
+            "title": "Capgemini India Pvt. Ltd.",
+            "subtitle": "Consultant associé, ingénieur logiciel",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client ",
+                "value": ""
+              },
+              {
+                "label": "Période",
+                "value": "Nov. 2021 – août 2022"
+              },
+              {
+                "label": "Lieu",
+                "value": "Bengaluru, Inde"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "HTML5",
+              "CSS3",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Travail sur le développement d’applications frontend.",
+              "Contribution aux fonctionnalités UI et aux composants réutilisables.",
+              "Collaboration avec l’équipe lors du développement et de la livraison."
+            ]
+          },
+          {
+            "id": "experience-05",
+            "type": "experience",
+            "title": "Doodleblue Innovations",
+            "subtitle": "Développeur React",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Client ",
+                "value": "Asian Paints"
+              },
+              {
+                "label": "Période",
+                "value": "Juil. 2021 – sept. 2021"
+              },
+              {
+                "label": "Lieu",
+                "value": "Bengaluru, Inde"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "contributions": [
+              "Travail sur un tableau de bord commercial pour Asian Paints.",
+              "Développement de composants de tableau de bord avec React.js.",
+              "Utilisation de Chart.js pour la visualisation des données."
+            ]
+          }
+        ],
+        "emptyMessage": "Les informations sur l’expérience ne sont pas disponibles."
+      },
+      "projects": {
+        "id": "projects",
+        "type": "project",
+        "enabled": true,
+        "order": 4,
+        "title": "Projets sélectionnés",
+        "subtitle": "Mes réalisations",
+        "description": "Projets auxquels j’ai contribué dans le développement frontend, l’architecture et l’expérience utilisateur.",
+        "layout": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "id": "project-01",
+            "type": "project",
+            "title": "Plateforme d’intégration d’entreprise",
+            "subtitle": "Wells Fargo",
+            "description": "Plateforme d’intégration et de gestion documentaire conçue autour de flux simplifiés et d’une architecture frontend évolutive.",
+            "badge": "Banque d’entreprise",
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Contribution à l’architecture Micro Frontend.",
+              "Participation à la migration vers le Pioneer Design System.",
+              "Développement de composants frontend réutilisables."
+            ]
+          },
+          {
+            "id": "project-02",
+            "type": "project",
+            "title": "Plateforme de réservation",
+            "subtitle": "Builder.ai",
+            "description": "Plateforme de réservation dotée d’interfaces adaptatives et de fonctionnalités frontend réutilisables.",
+            "badge": "Application SaaS",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript"
+            ],
+            "actions": [],
+            "contributions": [
+              "Développement de fonctionnalités frontend.",
+              "Création de composants React réutilisables.",
+              "Intégration d’API REST avec des technologies frontend modernes."
+            ]
+          },
+          {
+            "id": "project-03",
+            "type": "project",
+            "title": "Application bancaire MyCards",
+            "subtitle": "HDFC MyCards",
+            "description": "Application web progressive dédiée aux services bancaires et à une expérience mobile adaptative.",
+            "badge": "FinTech / Banque",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "PWA",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Développement de fonctionnalités avec React.",
+              "Intégration d’API backend.",
+              "Création de composants UI réutilisables et de mises en page adaptatives."
+            ]
+          },
+          {
+            "id": "project-04",
+            "type": "project",
+            "title": "Tableau de bord commercial",
+            "subtitle": "Asian Paints",
+            "description": "Tableau de bord présentant des informations commerciales à l’aide de visualisations interactives.",
+            "badge": "Tableau de bord métier",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "actions": [],
+            "contributions": [
+              "Développement de l’interface avec React.",
+              "Travail sur la visualisation interactive des données.",
+              "Création de graphiques avec Chart.js."
+            ]
+          },
+          {
+            "id": "project-05",
+            "type": "project",
+            "title": "Système de réservation aérienne",
+            "subtitle": "Projet personnel",
+            "description": "Projet de système de réservation aérienne présenté dans mon portfolio.",
+            "badge": "Application web",
+            "tags": [
+              "Web Development"
+            ],
+            "actions": [],
+            "contributions": [
+              "Expérience en développement d’une application de réservation aérienne."
+            ]
+          }
+        ],
+        "emptyMessage": "Les projets ne sont pas disponibles."
+      },
+      "contact": {
+        "id": "contact",
+        "type": "contact",
+        "enabled": true,
+        "order": 5,
+        "title": "Travaillons ensemble",
+        "subtitle": "Me contacter",
+        "description": "Vous avez un projet, une opportunité ou une idée de collaboration ? Envoyez-moi un message.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "contact-info",
+            "type": "contact",
+            "title": "Coordonnées",
+            "description": "N’hésitez pas à me contacter pour des missions freelance, des postes à temps plein ou une collaboration professionnelle.",
+            "metadata": [
+              {
+                "label": "Lieu",
+                "value": "Bengaluru, Inde"
+              }
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/Nishantkpodhar"
+              },
+              {
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/"
+              }
+            ]
+          }
+        ],
+        "emptyMessage": "Les coordonnées ne sont pas disponibles."
+      },
+      "footer": {
+        "copyright": "Tous droits réservés."
+      },
+      "sections": [
+        {
+          "id": "about",
+          "type": "feature",
+          "enabled": true,
+          "order": 1,
+          "title": "À propos",
+          "subtitle": "Faisons connaissance",
+          "description": "Je suis Nishant Kumar, développeur full stack senior avec plus de 7 ans d’expérience en développement logiciel. Je crée des applications web modernes avec React.js, Next.js, TypeScript et JavaScript.\n\nMon expérience couvre les secteurs bancaire, fintech et entreprise, avec un intérêt particulier pour l’architecture Micro Frontend, les composants réutilisables, l’intégration d’API, l’optimisation des performances et la migration de systèmes de design.\n\nEn complément du développement frontend, je travaille avec Node.js et Express.js et approfondis actuellement Python et le développement backend moderne.\n\nMon objectif est de créer des solutions logicielles fiables, maintenables et évolutives qui répondent à de vrais enjeux métier.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "stat-1",
+              "type": "statistics",
+              "title": "Années d’expérience",
+              "subtitle": "Expérience en développement logiciel",
+              "description": "7+"
+            },
+            {
+              "id": "stat-2",
+              "type": "statistics",
+              "title": "Expertise frontend",
+              "subtitle": "Applications modernes avec React et Next.js",
+              "description": "React"
+            },
+            {
+              "id": "stat-3",
+              "type": "statistics",
+              "title": "Développement applicatif",
+              "subtitle": "Applications métier évolutives",
+              "description": "Enterprise"
+            },
+            {
+              "id": "stat-4",
+              "type": "statistics",
+              "title": "Domaines de développement",
+              "subtitle": "Frontend, API et technologies backend",
+              "description": "Full Stack"
+            }
+          ],
+          "emptyMessage": "Les informations du profil ne sont pas disponibles."
+        },
+        {
+          "id": "skills",
+          "type": "skill",
+          "enabled": true,
+          "order": 2,
+          "title": "Compétences techniques",
+          "subtitle": "Mon expertise",
+          "description": "Technologies et outils utilisés pour créer des applications web modernes et des solutions logicielles évolutives.",
+          "layout": "grid",
+          "columns": 3,
+          "items": [
+            {
+              "id": "skill-01",
+              "type": "skill",
+              "title": "Développement frontend",
+              "description": "Créer des interfaces modernes et adaptatives.",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript ES6+",
+                "HTML5",
+                "CSS3",
+                "Tailwind CSS",
+                "Material UI"
+              ]
+            },
+            {
+              "id": "skill-02",
+              "type": "skill",
+              "title": "Gestion d’état",
+              "description": "Gérer l’état de l’application et les données serveur.",
+              "tags": [
+                "Redux Toolkit",
+                "RTK Query",
+                "React Context API",
+                "React Hook Form",
+                "Zod"
+              ]
+            },
+            {
+              "id": "skill-03",
+              "type": "skill",
+              "title": "Développement backend",
+              "description": "Créer des API et des services backend.",
+              "tags": [
+                "Node.js",
+                "Express.js",
+                "REST APIs",
+                "JWT Authentication",
+                "Python",
+                "FastAPI"
+              ]
+            },
+            {
+              "id": "skill-04",
+              "type": "skill",
+              "title": "Bases de données",
+              "description": "Utiliser des bases relationnelles et documentaires.",
+              "tags": [
+                "MongoDB",
+                "Mongoose",
+                "PostgreSQL",
+                "Prisma"
+              ]
+            },
+            {
+              "id": "skill-05",
+              "type": "skill",
+              "title": "Tests et outils de développement",
+              "description": "Produire du code fiable et maintenir la qualité.",
+              "tags": [
+                "Jest",
+                "React Testing Library",
+                "Git",
+                "GitHub",
+                "Webpack",
+                "Babel",
+                "NPM",
+                "Yarn"
+              ]
+            },
+            {
+              "id": "skill-06",
+              "type": "skill",
+              "title": "Cloud et DevOps",
+              "description": "Utiliser des services cloud et des processus de livraison.",
+              "tags": [
+                "AWS",
+                "Docker",
+                "CI/CD",
+                "Azure",
+                "Google Cloud"
+              ]
+            },
+            {
+              "id": "skill-07",
+              "type": "skill",
+              "title": "Architecture et outils IA",
+              "description": "Créer des applications évolutives avec des outils modernes.",
+              "tags": [
+                "Micro Frontend Architecture",
+                "ChatGPT",
+                "OpenAI Codex",
+                "GitHub Copilot",
+                "Claude"
+              ]
+            }
+          ],
+          "emptyMessage": "Les compétences ne sont pas disponibles."
+        },
+        {
+          "id": "experience",
+          "type": "experience",
+          "enabled": true,
+          "order": 3,
+          "title": "Expérience professionnelle",
+          "subtitle": "Mon parcours",
+          "description": "Mon parcours professionnel, mes principales contributions et les équipes avec lesquelles j’ai travaillé.",
+          "layout": "list",
+          "columns": 2,
+          "items": [
+            {
+              "id": "experience-01",
+              "type": "experience",
+              "title": "Persistent Systems",
+              "subtitle": "Responsable principal de l’ingénierie / Lead frontend senior",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client ",
+                  "value": "Wells Fargo"
+                },
+                {
+                  "label": "Période",
+                  "value": "Juil. 2025 – juin 2026"
+                },
+                {
+                  "label": "Lieu",
+                  "value": "Bengaluru, Inde"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "JavaScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Contribution à une plateforme d’intégration et de gestion documentaire pour entreprise.",
+                "Contribution à l’architecture Micro Frontend et au développement frontend.",
+                "Participation à la migration vers le Pioneer Design System.",
+                "Collaboration avec plusieurs équipes pour créer des expériences évolutives."
+              ]
+            },
+            {
+              "id": "experience-02",
+              "type": "experience",
+              "title": "Apexon",
+              "subtitle": "Ingénieur logiciel II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client ",
+                  "value": "Builder.ai"
+                },
+                {
+                  "label": "Période",
+                  "value": "Août 2024 – juin 2025"
+                },
+                {
+                  "label": "Lieu",
+                  "value": "Bengaluru, Inde"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Développement de fonctionnalités frontend pour une plateforme de réservation.",
+                "Travail avec React.js, Next.js et TypeScript.",
+                "Création de composants réutilisables et intégration d’API REST.",
+                "Priorité au code maintenable et aux interfaces adaptatives."
+              ]
+            },
+            {
+              "id": "experience-03",
+              "type": "experience",
+              "title": "Reward360 Global Services",
+              "subtitle": "Ingénieur en développement logiciel II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client ",
+                  "value": "HDFC MyCards"
+                },
+                {
+                  "label": "Période",
+                  "value": "Sept. 2022 – févr. 2024"
+                },
+                {
+                  "label": "Lieu",
+                  "value": "Bengaluru, Inde"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "REST APIs",
+                "PWA"
+              ],
+              "contributions": [
+                "Travail sur une application web progressive mobile dédiée aux services bancaires.",
+                "Développement de fonctionnalités frontend avec React.js.",
+                "Intégration d’API et création de composants réutilisables.",
+                "Contribution à une expérience bancaire adaptée et conviviale."
+              ]
+            },
+            {
+              "id": "experience-04",
+              "type": "experience",
+              "title": "Capgemini India Pvt. Ltd.",
+              "subtitle": "Consultant associé, ingénieur logiciel",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client ",
+                  "value": ""
+                },
+                {
+                  "label": "Période",
+                  "value": "Nov. 2021 – août 2022"
+                },
+                {
+                  "label": "Lieu",
+                  "value": "Bengaluru, Inde"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "HTML5",
+                "CSS3",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Travail sur le développement d’applications frontend.",
+                "Contribution aux fonctionnalités UI et aux composants réutilisables.",
+                "Collaboration avec l’équipe lors du développement et de la livraison."
+              ]
+            },
+            {
+              "id": "experience-05",
+              "type": "experience",
+              "title": "Doodleblue Innovations",
+              "subtitle": "Développeur React",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Client ",
+                  "value": "Asian Paints"
+                },
+                {
+                  "label": "Période",
+                  "value": "Juil. 2021 – sept. 2021"
+                },
+                {
+                  "label": "Lieu",
+                  "value": "Bengaluru, Inde"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "contributions": [
+                "Travail sur un tableau de bord commercial pour Asian Paints.",
+                "Développement de composants de tableau de bord avec React.js.",
+                "Utilisation de Chart.js pour la visualisation des données."
+              ]
+            }
+          ],
+          "emptyMessage": "Les informations sur l’expérience ne sont pas disponibles."
+        },
+        {
+          "id": "projects",
+          "type": "project",
+          "enabled": true,
+          "order": 4,
+          "title": "Projets sélectionnés",
+          "subtitle": "Mes réalisations",
+          "description": "Projets auxquels j’ai contribué dans le développement frontend, l’architecture et l’expérience utilisateur.",
+          "layout": "grid",
+          "columns": 2,
+          "items": [
+            {
+              "id": "project-01",
+              "type": "project",
+              "title": "Plateforme d’intégration d’entreprise",
+              "subtitle": "Wells Fargo",
+              "description": "Plateforme d’intégration et de gestion documentaire conçue autour de flux simplifiés et d’une architecture frontend évolutive.",
+              "badge": "Banque d’entreprise",
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Contribution à l’architecture Micro Frontend.",
+                "Participation à la migration vers le Pioneer Design System.",
+                "Développement de composants frontend réutilisables."
+              ]
+            },
+            {
+              "id": "project-02",
+              "type": "project",
+              "title": "Plateforme de réservation",
+              "subtitle": "Builder.ai",
+              "description": "Plateforme de réservation dotée d’interfaces adaptatives et de fonctionnalités frontend réutilisables.",
+              "badge": "Application SaaS",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript"
+              ],
+              "actions": [],
+              "contributions": [
+                "Développement de fonctionnalités frontend.",
+                "Création de composants React réutilisables.",
+                "Intégration d’API REST avec des technologies frontend modernes."
+              ]
+            },
+            {
+              "id": "project-03",
+              "type": "project",
+              "title": "Application bancaire MyCards",
+              "subtitle": "HDFC MyCards",
+              "description": "Application web progressive dédiée aux services bancaires et à une expérience mobile adaptative.",
+              "badge": "FinTech / Banque",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "PWA",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Développement de fonctionnalités avec React.",
+                "Intégration d’API backend.",
+                "Création de composants UI réutilisables et de mises en page adaptatives."
+              ]
+            },
+            {
+              "id": "project-04",
+              "type": "project",
+              "title": "Tableau de bord commercial",
+              "subtitle": "Asian Paints",
+              "description": "Tableau de bord présentant des informations commerciales à l’aide de visualisations interactives.",
+              "badge": "Tableau de bord métier",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "actions": [],
+              "contributions": [
+                "Développement de l’interface avec React.",
+                "Travail sur la visualisation interactive des données.",
+                "Création de graphiques avec Chart.js."
+              ]
+            },
+            {
+              "id": "project-05",
+              "type": "project",
+              "title": "Système de réservation aérienne",
+              "subtitle": "Projet personnel",
+              "description": "Projet de système de réservation aérienne présenté dans mon portfolio.",
+              "badge": "Application web",
+              "tags": [
+                "Web Development"
+              ],
+              "actions": [],
+              "contributions": [
+                "Expérience en développement d’une application de réservation aérienne."
+              ]
+            }
+          ],
+          "emptyMessage": "Les projets ne sont pas disponibles."
+        },
+        {
+          "id": "contact",
+          "type": "contact",
+          "enabled": true,
+          "order": 5,
+          "title": "Travaillons ensemble",
+          "subtitle": "Me contacter",
+          "description": "Vous avez un projet, une opportunité ou une idée de collaboration ? Envoyez-moi un message.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "contact-info",
+              "type": "contact",
+              "title": "Coordonnées",
+              "description": "N’hésitez pas à me contacter pour des missions freelance, des postes à temps plein ou une collaboration professionnelle.",
+              "metadata": [
+                {
+                  "label": "Lieu",
+                  "value": "Bengaluru, Inde"
+                }
+              ],
+              "links": [
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/Nishantkpodhar"
+                },
+                {
+                  "label": "LinkedIn",
+                  "href": "https://www.linkedin.com/"
+                }
+              ]
+            }
+          ],
+          "emptyMessage": "Les coordonnées ne sont pas disponibles."
+        },
+        {
+          "id": "home",
+          "type": "profile",
+          "enabled": true,
+          "order": 0,
+          "title": "Développeur full stack senior",
+          "subtitle": "Bonjour, je suis",
+          "description": "Je conçois des applications web évolutives et adaptatives avec React, Next.js, TypeScript et Python.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "profile-card",
+              "type": "profile",
+              "title": "Nishant Kumar",
+              "subtitle": "Développeur full stack senior",
+              "description": "Créer des applications web évolutives et de meilleures expériences utilisateur.",
+              "badge": "Ouvert à de nouvelles opportunités",
+              "metadata": []
+            }
+          ],
+          "emptyMessage": "Les informations du profil ne sont pas disponibles."
+        }
+      ]
+    },
+    "es": {
+      "locale": "es",
+      "profile": {
+        "name": "Nishant Kumar",
+        "role": "Desarrollador full stack sénior",
+        "experience": "Más de 7 años",
+        "frontend": "React, Next.js",
+        "backend": "Node.js, Express",
+        "learning": "Python, FastAPI"
+      },
+      "navigation": [
+        {
+          "id": "home",
+          "label": "Inicio",
+          "href": "#home"
+        },
+        {
+          "id": "about",
+          "label": "Sobre mí",
+          "href": "#about"
+        },
+        {
+          "id": "skills",
+          "label": "Habilidades",
+          "href": "#skills"
+        },
+        {
+          "id": "experience",
+          "label": "Experiencia",
+          "href": "#experience"
+        },
+        {
+          "id": "projects",
+          "label": "Proyectos",
+          "href": "#projects"
+        },
+        {
+          "id": "contact",
+          "label": "Contacto",
+          "href": "#contact"
+        }
+      ],
+      "hero": {
+        "title": "Desarrollador full stack sénior",
+        "greeting": "Hola, soy",
+        "name": "Nishant Kumar",
+        "description": "Creo aplicaciones web escalables y adaptables con React, Next.js, TypeScript y Python.",
+        "availability": "Disponible para nuevas oportunidades",
+        "technologies": [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "Python",
+          "REST APIs",
+          "Redux Toolkit"
+        ],
+        "actions": [
+          {
+            "label": "Ver proyectos",
+            "href": "#projects"
+          },
+          {
+            "label": "Contactar",
+            "href": "#contact"
+          }
+        ],
+        "focusDescription": "Crear aplicaciones web escalables y mejores experiencias de usuario."
+      },
+      "about": {
+        "id": "about",
+        "type": "feature",
+        "enabled": true,
+        "order": 1,
+        "title": "Sobre mí",
+        "subtitle": "Conóceme",
+        "description": "Soy Nishant Kumar, desarrollador full stack sénior con más de 7 años de experiencia en desarrollo de software. Creo aplicaciones web modernas con React.js, Next.js, TypeScript y JavaScript.\n\nMi experiencia abarca aplicaciones bancarias, fintech y empresariales, con especial atención a la arquitectura Micro Frontend, componentes reutilizables, integración de API, optimización del rendimiento y migración de sistemas de diseño.\n\nAdemás del desarrollo frontend, trabajo con tecnologías backend como Node.js y Express.js y sigo ampliando mis conocimientos de Python y desarrollo backend moderno.\n\nMi objetivo es crear soluciones de software fiables, mantenibles y escalables que resuelvan problemas empresariales reales.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "stat-1",
+            "type": "statistics",
+            "title": "Años de experiencia",
+            "subtitle": "Experiencia en desarrollo de software",
+            "description": "7+"
+          },
+          {
+            "id": "stat-2",
+            "type": "statistics",
+            "title": "Experiencia frontend",
+            "subtitle": "Aplicaciones modernas con React y Next.js",
+            "description": "React"
+          },
+          {
+            "id": "stat-3",
+            "type": "statistics",
+            "title": "Desarrollo de aplicaciones",
+            "subtitle": "Aplicaciones empresariales escalables",
+            "description": "Enterprise"
+          },
+          {
+            "id": "stat-4",
+            "type": "statistics",
+            "title": "Enfoque de desarrollo",
+            "subtitle": "Frontend, API y tecnologías backend",
+            "description": "Full Stack"
+          }
+        ],
+        "emptyMessage": "La información del perfil no está disponible."
+      },
+      "skills": {
+        "id": "skills",
+        "type": "skill",
+        "enabled": true,
+        "order": 2,
+        "title": "Habilidades técnicas",
+        "subtitle": "Mi experiencia",
+        "description": "Tecnologías y herramientas que utilizo para crear aplicaciones web modernas y soluciones de software escalables.",
+        "layout": "grid",
+        "columns": 3,
+        "items": [
+          {
+            "id": "skill-01",
+            "type": "skill",
+            "title": "Desarrollo frontend",
+            "description": "Crear interfaces modernas y adaptables.",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript ES6+",
+              "HTML5",
+              "CSS3",
+              "Tailwind CSS",
+              "Material UI"
+            ]
+          },
+          {
+            "id": "skill-02",
+            "type": "skill",
+            "title": "Gestión del estado",
+            "description": "Gestionar el estado de la aplicación y los datos del servidor.",
+            "tags": [
+              "Redux Toolkit",
+              "RTK Query",
+              "React Context API",
+              "React Hook Form",
+              "Zod"
+            ]
+          },
+          {
+            "id": "skill-03",
+            "type": "skill",
+            "title": "Desarrollo backend",
+            "description": "Crear API y servicios de backend.",
+            "tags": [
+              "Node.js",
+              "Express.js",
+              "REST APIs",
+              "JWT Authentication",
+              "Python",
+              "FastAPI"
+            ]
+          },
+          {
+            "id": "skill-04",
+            "type": "skill",
+            "title": "Bases de datos",
+            "description": "Trabajar con bases de datos relacionales y documentales.",
+            "tags": [
+              "MongoDB",
+              "Mongoose",
+              "PostgreSQL",
+              "Prisma"
+            ]
+          },
+          {
+            "id": "skill-05",
+            "type": "skill",
+            "title": "Pruebas y herramientas de desarrollo",
+            "description": "Mantener la calidad y escribir código fiable.",
+            "tags": [
+              "Jest",
+              "React Testing Library",
+              "Git",
+              "GitHub",
+              "Webpack",
+              "Babel",
+              "NPM",
+              "Yarn"
+            ]
+          },
+          {
+            "id": "skill-06",
+            "type": "skill",
+            "title": "Cloud y DevOps",
+            "description": "Trabajar con servicios cloud y procesos de entrega.",
+            "tags": [
+              "AWS",
+              "Docker",
+              "CI/CD",
+              "Azure",
+              "Google Cloud"
+            ]
+          },
+          {
+            "id": "skill-07",
+            "type": "skill",
+            "title": "Arquitectura y herramientas de IA",
+            "description": "Crear aplicaciones escalables con herramientas modernas.",
+            "tags": [
+              "Micro Frontend Architecture",
+              "ChatGPT",
+              "OpenAI Codex",
+              "GitHub Copilot",
+              "Claude"
+            ]
+          }
+        ],
+        "emptyMessage": "Las habilidades no están disponibles."
+      },
+      "experience": {
+        "id": "experience",
+        "type": "experience",
+        "enabled": true,
+        "order": 3,
+        "title": "Experiencia profesional",
+        "subtitle": "Mi trayectoria",
+        "description": "Mi trayectoria profesional, mis principales contribuciones y los equipos con los que he trabajado.",
+        "layout": "list",
+        "columns": 2,
+        "items": [
+          {
+            "id": "experience-01",
+            "type": "experience",
+            "title": "Persistent Systems",
+            "subtitle": "Líder sénior de ingeniería / responsable sénior de frontend",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Cliente",
+                "value": "Wells Fargo"
+              },
+              {
+                "label": "Periodo",
+                "value": "Jul. 2025 – jun. 2026"
+              },
+              {
+                "label": "Ubicación",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "JavaScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Colaboré en una plataforma empresarial de incorporación y gestión documental.",
+              "Contribuí a la arquitectura Micro Frontend y al desarrollo frontend.",
+              "Participé en la migración al Pioneer Design System.",
+              "Colaboré con equipos multidisciplinares para ofrecer experiencias escalables."
+            ]
+          },
+          {
+            "id": "experience-02",
+            "type": "experience",
+            "title": "Apexon",
+            "subtitle": "Ingeniero de software II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Cliente",
+                "value": "Builder.ai"
+              },
+              {
+                "label": "Periodo",
+                "value": "Ago. 2024 – jun. 2025"
+              },
+              {
+                "label": "Ubicación",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Desarrollé funcionalidades frontend para una plataforma de reservas.",
+              "Trabajé con React.js, Next.js y TypeScript.",
+              "Creé componentes UI reutilizables e integré API REST.",
+              "Me centré en código mantenible e interfaces adaptables."
+            ]
+          },
+          {
+            "id": "experience-03",
+            "type": "experience",
+            "title": "Reward360 Global Services",
+            "subtitle": "Ingeniero de desarrollo de software II",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Cliente",
+                "value": "HDFC MyCards"
+              },
+              {
+                "label": "Periodo",
+                "value": "Sep. 2022 – feb. 2024"
+              },
+              {
+                "label": "Ubicación",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "REST APIs",
+              "PWA"
+            ],
+            "contributions": [
+              "Trabajé en una aplicación web progresiva móvil para el sector bancario.",
+              "Desarrollé funcionalidades frontend con React.js.",
+              "Integré API y creé componentes UI reutilizables.",
+              "Contribuí a una experiencia bancaria adaptable y fácil de usar."
+            ]
+          },
+          {
+            "id": "experience-04",
+            "type": "experience",
+            "title": "Capgemini India Pvt. Ltd.",
+            "subtitle": "Consultor asociado, ingeniero de software",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Cliente",
+                "value": ""
+              },
+              {
+                "label": "Periodo",
+                "value": "Nov. 2021 – ago. 2022"
+              },
+              {
+                "label": "Ubicación",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "HTML5",
+              "CSS3",
+              "REST APIs"
+            ],
+            "contributions": [
+              "Trabajé en el desarrollo de aplicaciones frontend.",
+              "Contribuí a crear funcionalidades UI y componentes reutilizables.",
+              "Colaboré con el equipo durante el desarrollo y la entrega."
+            ]
+          },
+          {
+            "id": "experience-05",
+            "type": "experience",
+            "title": "Doodleblue Innovations",
+            "subtitle": "Desarrollador React",
+            "description": "",
+            "metadata": [
+              {
+                "label": "Cliente",
+                "value": "Asian Paints"
+              },
+              {
+                "label": "Periodo",
+                "value": "Jul. 2021 – sep. 2021"
+              },
+              {
+                "label": "Ubicación",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "contributions": [
+              "Trabajé en un panel de ventas para Asian Paints.",
+              "Desarrollé componentes del panel con React.js.",
+              "Utilicé Chart.js para visualizar datos."
+            ]
+          }
+        ],
+        "emptyMessage": "La información de experiencia no está disponible."
+      },
+      "projects": {
+        "id": "projects",
+        "type": "project",
+        "enabled": true,
+        "order": 4,
+        "title": "Proyectos destacados",
+        "subtitle": "Mi trabajo",
+        "description": "Proyectos en los que contribuí al desarrollo frontend, la arquitectura y la experiencia de usuario.",
+        "layout": "grid",
+        "columns": 2,
+        "items": [
+          {
+            "id": "project-01",
+            "type": "project",
+            "title": "Plataforma empresarial de incorporación",
+            "subtitle": "Wells Fargo",
+            "description": "Plataforma de incorporación y gestión documental centrada en agilizar flujos de trabajo y escalar la arquitectura frontend.",
+            "badge": "Banca empresarial",
+            "tags": [
+              "React.js",
+              "TypeScript",
+              "Micro Frontend",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Contribuí a la arquitectura Micro Frontend.",
+              "Participé en la migración al Pioneer Design System.",
+              "Desarrollé componentes frontend reutilizables."
+            ]
+          },
+          {
+            "id": "project-02",
+            "type": "project",
+            "title": "Plataforma de reservas",
+            "subtitle": "Builder.ai",
+            "description": "Plataforma de reservas con interfaces adaptables y funcionalidades frontend reutilizables.",
+            "badge": "Aplicación SaaS",
+            "tags": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript"
+            ],
+            "actions": [],
+            "contributions": [
+              "Desarrollé funcionalidades frontend.",
+              "Creé componentes React reutilizables.",
+              "Integré API REST con tecnologías frontend modernas."
+            ]
+          },
+          {
+            "id": "project-03",
+            "type": "project",
+            "title": "Aplicación bancaria MyCards",
+            "subtitle": "HDFC MyCards",
+            "description": "Aplicación web progresiva bancaria diseñada para ofrecer una experiencia móvil adaptable.",
+            "badge": "FinTech / Banca",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Redux",
+              "PWA",
+              "REST APIs"
+            ],
+            "actions": [],
+            "contributions": [
+              "Desarrollé funcionalidades con React.",
+              "Integré API backend.",
+              "Trabajé en componentes UI reutilizables y diseños adaptables."
+            ]
+          },
+          {
+            "id": "project-04",
+            "type": "project",
+            "title": "Panel de ventas",
+            "subtitle": "Asian Paints",
+            "description": "Panel de ventas para presentar información empresarial mediante visualizaciones interactivas.",
+            "badge": "Panel empresarial",
+            "tags": [
+              "React.js",
+              "JavaScript",
+              "Chart.js",
+              "HTML5",
+              "CSS3"
+            ],
+            "actions": [],
+            "contributions": [
+              "Desarrollé la interfaz del panel con React.",
+              "Trabajé en visualizaciones interactivas de datos.",
+              "Implementé gráficos con Chart.js."
+            ]
+          },
+          {
+            "id": "project-05",
+            "type": "project",
+            "title": "Sistema de reservas aéreas",
+            "subtitle": "Proyecto personal",
+            "description": "Proyecto de sistema de reservas aéreas incluido en mi portfolio de desarrollo.",
+            "badge": "Aplicación web",
+            "tags": [
+              "Web Development"
+            ],
+            "actions": [],
+            "contributions": [
+              "Experiencia en el desarrollo de una aplicación de reservas aéreas."
+            ]
+          }
+        ],
+        "emptyMessage": "Los proyectos no están disponibles."
+      },
+      "contact": {
+        "id": "contact",
+        "type": "contact",
+        "enabled": true,
+        "order": 5,
+        "title": "Trabajemos juntos",
+        "subtitle": "Contacto",
+        "description": "¿Tienes un proyecto, una oportunidad o una idea de colaboración? Envíame un mensaje.",
+        "layout": "feature",
+        "columns": 2,
+        "items": [
+          {
+            "id": "contact-info",
+            "type": "contact",
+            "title": "Información de contacto",
+            "description": "Puedes escribirme para proyectos freelance, oportunidades a tiempo completo y colaboraciones profesionales.",
+            "metadata": [
+              {
+                "label": "Ubicación",
+                "value": "Bengaluru, India"
+              }
+            ],
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/Nishantkpodhar"
+              },
+              {
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/"
+              }
+            ]
+          }
+        ],
+        "emptyMessage": "La información de contacto no está disponible."
+      },
+      "footer": {
+        "copyright": "Todos los derechos reservados."
+      },
+      "sections": [
+        {
+          "id": "about",
+          "type": "feature",
+          "enabled": true,
+          "order": 1,
+          "title": "Sobre mí",
+          "subtitle": "Conóceme",
+          "description": "Soy Nishant Kumar, desarrollador full stack sénior con más de 7 años de experiencia en desarrollo de software. Creo aplicaciones web modernas con React.js, Next.js, TypeScript y JavaScript.\n\nMi experiencia abarca aplicaciones bancarias, fintech y empresariales, con especial atención a la arquitectura Micro Frontend, componentes reutilizables, integración de API, optimización del rendimiento y migración de sistemas de diseño.\n\nAdemás del desarrollo frontend, trabajo con tecnologías backend como Node.js y Express.js y sigo ampliando mis conocimientos de Python y desarrollo backend moderno.\n\nMi objetivo es crear soluciones de software fiables, mantenibles y escalables que resuelvan problemas empresariales reales.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "stat-1",
+              "type": "statistics",
+              "title": "Años de experiencia",
+              "subtitle": "Experiencia en desarrollo de software",
+              "description": "7+"
+            },
+            {
+              "id": "stat-2",
+              "type": "statistics",
+              "title": "Experiencia frontend",
+              "subtitle": "Aplicaciones modernas con React y Next.js",
+              "description": "React"
+            },
+            {
+              "id": "stat-3",
+              "type": "statistics",
+              "title": "Desarrollo de aplicaciones",
+              "subtitle": "Aplicaciones empresariales escalables",
+              "description": "Enterprise"
+            },
+            {
+              "id": "stat-4",
+              "type": "statistics",
+              "title": "Enfoque de desarrollo",
+              "subtitle": "Frontend, API y tecnologías backend",
+              "description": "Full Stack"
+            }
+          ],
+          "emptyMessage": "La información del perfil no está disponible."
+        },
+        {
+          "id": "skills",
+          "type": "skill",
+          "enabled": true,
+          "order": 2,
+          "title": "Habilidades técnicas",
+          "subtitle": "Mi experiencia",
+          "description": "Tecnologías y herramientas que utilizo para crear aplicaciones web modernas y soluciones de software escalables.",
+          "layout": "grid",
+          "columns": 3,
+          "items": [
+            {
+              "id": "skill-01",
+              "type": "skill",
+              "title": "Desarrollo frontend",
+              "description": "Crear interfaces modernas y adaptables.",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript ES6+",
+                "HTML5",
+                "CSS3",
+                "Tailwind CSS",
+                "Material UI"
+              ]
+            },
+            {
+              "id": "skill-02",
+              "type": "skill",
+              "title": "Gestión del estado",
+              "description": "Gestionar el estado de la aplicación y los datos del servidor.",
+              "tags": [
+                "Redux Toolkit",
+                "RTK Query",
+                "React Context API",
+                "React Hook Form",
+                "Zod"
+              ]
+            },
+            {
+              "id": "skill-03",
+              "type": "skill",
+              "title": "Desarrollo backend",
+              "description": "Crear API y servicios de backend.",
+              "tags": [
+                "Node.js",
+                "Express.js",
+                "REST APIs",
+                "JWT Authentication",
+                "Python",
+                "FastAPI"
+              ]
+            },
+            {
+              "id": "skill-04",
+              "type": "skill",
+              "title": "Bases de datos",
+              "description": "Trabajar con bases de datos relacionales y documentales.",
+              "tags": [
+                "MongoDB",
+                "Mongoose",
+                "PostgreSQL",
+                "Prisma"
+              ]
+            },
+            {
+              "id": "skill-05",
+              "type": "skill",
+              "title": "Pruebas y herramientas de desarrollo",
+              "description": "Mantener la calidad y escribir código fiable.",
+              "tags": [
+                "Jest",
+                "React Testing Library",
+                "Git",
+                "GitHub",
+                "Webpack",
+                "Babel",
+                "NPM",
+                "Yarn"
+              ]
+            },
+            {
+              "id": "skill-06",
+              "type": "skill",
+              "title": "Cloud y DevOps",
+              "description": "Trabajar con servicios cloud y procesos de entrega.",
+              "tags": [
+                "AWS",
+                "Docker",
+                "CI/CD",
+                "Azure",
+                "Google Cloud"
+              ]
+            },
+            {
+              "id": "skill-07",
+              "type": "skill",
+              "title": "Arquitectura y herramientas de IA",
+              "description": "Crear aplicaciones escalables con herramientas modernas.",
+              "tags": [
+                "Micro Frontend Architecture",
+                "ChatGPT",
+                "OpenAI Codex",
+                "GitHub Copilot",
+                "Claude"
+              ]
+            }
+          ],
+          "emptyMessage": "Las habilidades no están disponibles."
+        },
+        {
+          "id": "experience",
+          "type": "experience",
+          "enabled": true,
+          "order": 3,
+          "title": "Experiencia profesional",
+          "subtitle": "Mi trayectoria",
+          "description": "Mi trayectoria profesional, mis principales contribuciones y los equipos con los que he trabajado.",
+          "layout": "list",
+          "columns": 2,
+          "items": [
+            {
+              "id": "experience-01",
+              "type": "experience",
+              "title": "Persistent Systems",
+              "subtitle": "Líder sénior de ingeniería / responsable sénior de frontend",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Cliente",
+                  "value": "Wells Fargo"
+                },
+                {
+                  "label": "Periodo",
+                  "value": "Jul. 2025 – jun. 2026"
+                },
+                {
+                  "label": "Ubicación",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "JavaScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Colaboré en una plataforma empresarial de incorporación y gestión documental.",
+                "Contribuí a la arquitectura Micro Frontend y al desarrollo frontend.",
+                "Participé en la migración al Pioneer Design System.",
+                "Colaboré con equipos multidisciplinares para ofrecer experiencias escalables."
+              ]
+            },
+            {
+              "id": "experience-02",
+              "type": "experience",
+              "title": "Apexon",
+              "subtitle": "Ingeniero de software II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Cliente",
+                  "value": "Builder.ai"
+                },
+                {
+                  "label": "Periodo",
+                  "value": "Ago. 2024 – jun. 2025"
+                },
+                {
+                  "label": "Ubicación",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Desarrollé funcionalidades frontend para una plataforma de reservas.",
+                "Trabajé con React.js, Next.js y TypeScript.",
+                "Creé componentes UI reutilizables e integré API REST.",
+                "Me centré en código mantenible e interfaces adaptables."
+              ]
+            },
+            {
+              "id": "experience-03",
+              "type": "experience",
+              "title": "Reward360 Global Services",
+              "subtitle": "Ingeniero de desarrollo de software II",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Cliente",
+                  "value": "HDFC MyCards"
+                },
+                {
+                  "label": "Periodo",
+                  "value": "Sep. 2022 – feb. 2024"
+                },
+                {
+                  "label": "Ubicación",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "REST APIs",
+                "PWA"
+              ],
+              "contributions": [
+                "Trabajé en una aplicación web progresiva móvil para el sector bancario.",
+                "Desarrollé funcionalidades frontend con React.js.",
+                "Integré API y creé componentes UI reutilizables.",
+                "Contribuí a una experiencia bancaria adaptable y fácil de usar."
+              ]
+            },
+            {
+              "id": "experience-04",
+              "type": "experience",
+              "title": "Capgemini India Pvt. Ltd.",
+              "subtitle": "Consultor asociado, ingeniero de software",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Cliente",
+                  "value": ""
+                },
+                {
+                  "label": "Periodo",
+                  "value": "Nov. 2021 – ago. 2022"
+                },
+                {
+                  "label": "Ubicación",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "HTML5",
+                "CSS3",
+                "REST APIs"
+              ],
+              "contributions": [
+                "Trabajé en el desarrollo de aplicaciones frontend.",
+                "Contribuí a crear funcionalidades UI y componentes reutilizables.",
+                "Colaboré con el equipo durante el desarrollo y la entrega."
+              ]
+            },
+            {
+              "id": "experience-05",
+              "type": "experience",
+              "title": "Doodleblue Innovations",
+              "subtitle": "Desarrollador React",
+              "description": "",
+              "metadata": [
+                {
+                  "label": "Cliente",
+                  "value": "Asian Paints"
+                },
+                {
+                  "label": "Periodo",
+                  "value": "Jul. 2021 – sep. 2021"
+                },
+                {
+                  "label": "Ubicación",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "contributions": [
+                "Trabajé en un panel de ventas para Asian Paints.",
+                "Desarrollé componentes del panel con React.js.",
+                "Utilicé Chart.js para visualizar datos."
+              ]
+            }
+          ],
+          "emptyMessage": "La información de experiencia no está disponible."
+        },
+        {
+          "id": "projects",
+          "type": "project",
+          "enabled": true,
+          "order": 4,
+          "title": "Proyectos destacados",
+          "subtitle": "Mi trabajo",
+          "description": "Proyectos en los que contribuí al desarrollo frontend, la arquitectura y la experiencia de usuario.",
+          "layout": "grid",
+          "columns": 2,
+          "items": [
+            {
+              "id": "project-01",
+              "type": "project",
+              "title": "Plataforma empresarial de incorporación",
+              "subtitle": "Wells Fargo",
+              "description": "Plataforma de incorporación y gestión documental centrada en agilizar flujos de trabajo y escalar la arquitectura frontend.",
+              "badge": "Banca empresarial",
+              "tags": [
+                "React.js",
+                "TypeScript",
+                "Micro Frontend",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Contribuí a la arquitectura Micro Frontend.",
+                "Participé en la migración al Pioneer Design System.",
+                "Desarrollé componentes frontend reutilizables."
+              ]
+            },
+            {
+              "id": "project-02",
+              "type": "project",
+              "title": "Plataforma de reservas",
+              "subtitle": "Builder.ai",
+              "description": "Plataforma de reservas con interfaces adaptables y funcionalidades frontend reutilizables.",
+              "badge": "Aplicación SaaS",
+              "tags": [
+                "React.js",
+                "Next.js",
+                "TypeScript",
+                "JavaScript"
+              ],
+              "actions": [],
+              "contributions": [
+                "Desarrollé funcionalidades frontend.",
+                "Creé componentes React reutilizables.",
+                "Integré API REST con tecnologías frontend modernas."
+              ]
+            },
+            {
+              "id": "project-03",
+              "type": "project",
+              "title": "Aplicación bancaria MyCards",
+              "subtitle": "HDFC MyCards",
+              "description": "Aplicación web progresiva bancaria diseñada para ofrecer una experiencia móvil adaptable.",
+              "badge": "FinTech / Banca",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Redux",
+                "PWA",
+                "REST APIs"
+              ],
+              "actions": [],
+              "contributions": [
+                "Desarrollé funcionalidades con React.",
+                "Integré API backend.",
+                "Trabajé en componentes UI reutilizables y diseños adaptables."
+              ]
+            },
+            {
+              "id": "project-04",
+              "type": "project",
+              "title": "Panel de ventas",
+              "subtitle": "Asian Paints",
+              "description": "Panel de ventas para presentar información empresarial mediante visualizaciones interactivas.",
+              "badge": "Panel empresarial",
+              "tags": [
+                "React.js",
+                "JavaScript",
+                "Chart.js",
+                "HTML5",
+                "CSS3"
+              ],
+              "actions": [],
+              "contributions": [
+                "Desarrollé la interfaz del panel con React.",
+                "Trabajé en visualizaciones interactivas de datos.",
+                "Implementé gráficos con Chart.js."
+              ]
+            },
+            {
+              "id": "project-05",
+              "type": "project",
+              "title": "Sistema de reservas aéreas",
+              "subtitle": "Proyecto personal",
+              "description": "Proyecto de sistema de reservas aéreas incluido en mi portfolio de desarrollo.",
+              "badge": "Aplicación web",
+              "tags": [
+                "Web Development"
+              ],
+              "actions": [],
+              "contributions": [
+                "Experiencia en el desarrollo de una aplicación de reservas aéreas."
+              ]
+            }
+          ],
+          "emptyMessage": "Los proyectos no están disponibles."
+        },
+        {
+          "id": "contact",
+          "type": "contact",
+          "enabled": true,
+          "order": 5,
+          "title": "Trabajemos juntos",
+          "subtitle": "Contacto",
+          "description": "¿Tienes un proyecto, una oportunidad o una idea de colaboración? Envíame un mensaje.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "contact-info",
+              "type": "contact",
+              "title": "Información de contacto",
+              "description": "Puedes escribirme para proyectos freelance, oportunidades a tiempo completo y colaboraciones profesionales.",
+              "metadata": [
+                {
+                  "label": "Ubicación",
+                  "value": "Bengaluru, India"
+                }
+              ],
+              "links": [
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/Nishantkpodhar"
+                },
+                {
+                  "label": "LinkedIn",
+                  "href": "https://www.linkedin.com/"
+                }
+              ]
+            }
+          ],
+          "emptyMessage": "La información de contacto no está disponible."
+        },
+        {
+          "id": "home",
+          "type": "profile",
+          "enabled": true,
+          "order": 0,
+          "title": "Desarrollador full stack sénior",
+          "subtitle": "Hola, soy",
+          "description": "Creo aplicaciones web escalables y adaptables con React, Next.js, TypeScript y Python.",
+          "layout": "feature",
+          "columns": 2,
+          "items": [
+            {
+              "id": "profile-card",
+              "type": "profile",
+              "title": "Nishant Kumar",
+              "subtitle": "Desarrollador full stack sénior",
+              "description": "Crear aplicaciones web escalables y mejores experiencias de usuario.",
+              "badge": "Disponible para nuevas oportunidades",
+              "metadata": []
+            }
+          ],
+          "emptyMessage": "La información del perfil no está disponible."
+        }
+      ]
+    }
+  }
+}

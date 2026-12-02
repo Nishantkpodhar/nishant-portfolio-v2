@@ -1,0 +1,58 @@
+{
+  "Navbar": {
+    "mainNavigation": "Navegación principal",
+    "role": "Desarrollador full stack",
+    "chooseLanguage": "Elegir idioma",
+    "toggleTheme": "Cambiar tema",
+    "toggleNavigation": "Mostrar navegación",
+    "hireMe": "Hablemos",
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "skills": "Habilidades",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "contact": "Contacto"
+  },
+  "Hero": {
+    "experienceLabel": "Experiencia",
+    "frontendLabel": "Frontend",
+    "backendLabel": "Backend",
+    "learningLabel": "Aprendiendo"
+  },
+  "Contact": {
+    "genericError": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+    "thankYou": "¡Gracias!",
+    "success": "Tu mensaje se ha enviado correctamente. Te responderé pronto.",
+    "errorTitle": "Se ha producido un error",
+    "closeNotification": "Cerrar notificación",
+    "email": "Correo electrónico",
+    "emailNotSet": "Añade tu correo electrónico",
+    "name": "Tu nombre",
+    "namePlaceholder": "Escribe tu nombre",
+    "emailAddress": "Correo electrónico",
+    "emailPlaceholder": "tu@ejemplo.es",
+    "subject": "Asunto",
+    "subjectPlaceholder": "¿De qué se trata?",
+    "message": "Tu mensaje",
+    "messagePlaceholder": "Cuéntame sobre tu proyecto u oportunidad…",
+    "sending": "Enviando…",
+    "send": "Enviar mensaje",
+    "nameRequired": "Escribe tu nombre.",
+    "emailInvalid": "Escribe una dirección de correo válida.",
+    "subjectRequired": "Escribe un asunto.",
+    "messageInvalid": "El mensaje debe tener entre 10 y 5.000 caracteres."
+  },
+  "Common": {
+    "loading": "Cargando el portfolio…",
+    "errorTitle": "El portfolio no está disponible",
+    "errorMessage": "No se ha podido cargar el contenido. Inténtalo de nuevo.",
+    "emptyPortfolio": "Todavía no se ha publicado contenido del portfolio.",
+    "technologies": "Tecnologías",
+    "retry": "Intentar de nuevo",
+    "imageUnavailable": "Imagen no disponible"
+  },
+  "Metadata": {
+    "title": "Nishant Kumar | Desarrollador full stack sénior",
+    "description": "Portfolio de Nishant Kumar, desarrollador full stack sénior con más de 7 años de experiencia con React.js, Next.js, TypeScript, JavaScript y Node.js."
+  }
+}
