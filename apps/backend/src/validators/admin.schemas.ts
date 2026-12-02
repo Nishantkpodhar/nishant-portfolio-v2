@@ -202,9 +202,19 @@ export const listQuerySchema = z.object({
   resourceType: z.enum(cloudinaryResourceTypes).optional(),
   language_id: z.enum(portfolioLocales).optional(),
   search: z.string().trim().max(100).optional(),
+  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   slug: z.string().trim().min(1).max(100).optional(),
   key: z.string().trim().min(1).max(100).optional(),
-}).strict();
+}).strict().superRefine((query, context) => {
+  if (Boolean(query.from) !== Boolean(query.to)) {
+    context.addIssue({
+      code: "custom",
+      path: ["from"],
+      message: "from and to must be provided together",
+    });
+  }
+});
 
 export const idParamsSchema = z.object({
   id: z.string().regex(/^[a-f\d]{24}$/i, "Invalid record ID"),

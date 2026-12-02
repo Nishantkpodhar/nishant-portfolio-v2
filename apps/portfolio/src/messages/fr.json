@@ -42,6 +42,15 @@
     "subjectRequired": "Veuillez saisir un objet.",
     "messageInvalid": "Le message doit contenir entre 10 et 5 000 caractères."
   },
+  "Analytics": {
+    "title": "Confidentialité et statistiques",
+    "description": "Avec votre accord, ce site recueille des statistiques agrégées simples, comme les pages consultées, le type d’appareil et le navigateur. Votre adresse IP n’est pas stockée et aucun traceur publicitaire n’est utilisé. Vous pouvez modifier votre choix à tout moment.",
+    "disabled": "Les statistiques sont désactivées, car Do Not Track ou Global Privacy Control est activé dans votre navigateur.",
+    "accept": "Autoriser les statistiques",
+    "decline": "Refuser",
+    "settings": "Paramètres de confidentialité",
+    "close": "Fermer"
+  },
   "Common": {
     "loading": "Chargement du portfolio…",
     "errorTitle": "Portfolio indisponible",

@@ -188,6 +188,70 @@ test("admin CRUD service creates drafts, filters lists, and returns 404 for miss
   );
 });
 
+test("message listing supports inclusive date filters and the legacy unread alias", async () => {
+  const model = createFakeModel();
+  const definition = withModel("messages", model);
+  const result = await listRecords(
+    definition,
+    {
+      page: 1,
+      limit: 10,
+      sortBy: "createdAt",
+      sortOrder: "desc",
+      status: "new",
+      from: "2025-01-01",
+      to: "2025-01-02",
+    },
+    () => true,
+  );
+
+  assert.equal(result.pagination.total, 3);
+  assert.deepEqual(model.listFilter, {
+    status: { $in: ["new", "unread"] },
+    createdAt: {
+      $gte: new Date("2025-01-01T00:00:00.000Z"),
+      $lt: new Date("2025-01-03T00:00:00.000Z"),
+    },
+  });
+  assert.equal(
+    listQuerySchema.safeParse({ from: "2025-01-01" }).success,
+    false,
+  );
+  await assert.rejects(
+    listRecords(
+      definition,
+      {
+        page: 1,
+        limit: 10,
+        sortBy: "createdAt",
+        sortOrder: "desc",
+        from: "2025-02-31",
+        to: "2025-03-01",
+      },
+      () => true,
+    ),
+    { code: "INVALID_DATE_RANGE" },
+  );
+});
+
+test("message status updates stamp read, replied, and archive timestamps", async () => {
+  const document = createDocument({ _id: id, status: "new" });
+  const definition = withModel("messages", createFakeModel(document));
+
+  await updateRecord(definition, id, { status: "replied" }, () => true);
+  assert.equal(document.state.status, "replied");
+  assert.ok(document.state.readAt instanceof Date);
+  assert.ok(document.state.repliedAt instanceof Date);
+
+  await updateRecord(definition, id, { status: "archived" }, () => true);
+  assert.ok(document.state.archivedAt instanceof Date);
+
+  await updateRecord(definition, id, { status: "unread" }, () => true);
+  assert.equal(document.state.status, "unread");
+  assert.equal(document.state.readAt, undefined);
+  assert.equal(document.state.archivedAt, undefined);
+});
+
 test("media content references are validated and resource-type filters reach the query", async () => {
   let created = 0;
   const model = createFakeModel(null, (value) => {

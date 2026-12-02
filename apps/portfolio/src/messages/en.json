@@ -42,6 +42,15 @@
     "subjectRequired": "Please enter a subject.",
     "messageInvalid": "Your message must contain between 10 and 5,000 characters."
   },
+  "Analytics": {
+    "title": "Privacy and analytics",
+    "description": "With your permission, this site collects basic, aggregated visit statistics such as pages viewed, device type, and browser. It does not store your IP address or use advertising trackers. You can change your choice at any time.",
+    "disabled": "Analytics is disabled because your browser's Do Not Track or Global Privacy Control preference is enabled.",
+    "accept": "Allow analytics",
+    "decline": "Decline",
+    "settings": "Privacy settings",
+    "close": "Close"
+  },
   "Common": {
     "loading": "Loading portfolio content…",
     "errorTitle": "Portfolio content is unavailable",

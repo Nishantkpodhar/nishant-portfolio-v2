@@ -1,7 +1,6 @@
 import {
   adminResources,
   type AdminResource,
-  type AdminStatus,
 } from "../adminTypes";
 
 export const accessCookieName = "portfolio_access";
@@ -26,14 +25,11 @@ const listQueryKeys = new Set([
   "slug",
   "key",
   "resourceType",
+  "from",
+  "to",
 ]);
-const validStatuses = new Set<AdminStatus>([
-  "draft",
-  "published",
-  "archived",
-  "unread",
-  "read",
-]);
+const messageStatuses = new Set(["new", "unread", "read", "replied", "archived"]);
+const contentStatuses = new Set(["draft", "published", "archived"]);
 const recordIdPattern = /^[a-f\d]{24}$/i;
 const allowedActions = new Set(["publish", "republish", "unpublish", "archive", "draft"]);
 const authActions = new Map([
@@ -95,10 +91,29 @@ function backendUrl(baseUrl: string | undefined, production: boolean): URL | und
   }
 }
 
-function isValidQuery(params: URLSearchParams): boolean {
+function isValidQuery(params: URLSearchParams, resource: string): boolean {
+  const from = params.get("from");
+  const to = params.get("to");
+  if ((from || to) && resource !== "messages") return false;
+  if (Boolean(from) !== Boolean(to)) return false;
+  if ([from, to].some((value) => value !== null && !/^\d{4}-\d{2}-\d{2}$/.test(value))) return false;
+  if (from && to) {
+    const fromDate = new Date(`${from}T00:00:00.000Z`);
+    const toDate = new Date(`${to}T00:00:00.000Z`);
+    if (
+      !Number.isFinite(fromDate.getTime()) ||
+      !Number.isFinite(toDate.getTime()) ||
+      fromDate.toISOString().slice(0, 10) !== from ||
+      toDate.toISOString().slice(0, 10) !== to ||
+      fromDate > toDate ||
+      toDate.getTime() - fromDate.getTime() > 366 * 24 * 60 * 60 * 1000
+    ) return false;
+  }
   for (const [key, value] of params) {
     if (!listQueryKeys.has(key) || value.length > 100) return false;
-    if (key === "status" && !validStatuses.has(value as AdminStatus)) return false;
+    if (key === "status" && !(resource === "messages" ? messageStatuses : contentStatuses).has(value)) {
+      return false;
+    }
     if (key === "language_id" && !["en", "hi", "de", "fr", "es"].includes(value)) return false;
     if (key === "resourceType" && !["image", "raw"].includes(value)) return false;
     if (key === "sortOrder" && !["asc", "desc"].includes(value)) return false;
@@ -107,9 +122,50 @@ function isValidQuery(params: URLSearchParams): boolean {
   return true;
 }
 
+function isValidAnalyticsQuery(params: URLSearchParams): boolean {
+  const allowed = new Set(["range", "from", "to", "countryCode", "deviceType", "page", "limit"]);
+  const range = params.get("range") ?? "7d";
+  const from = params.get("from");
+  const to = params.get("to");
+  if (
+    [...params.keys()].some((key) => !allowed.has(key)) ||
+    !["today", "yesterday", "7d", "30d", "custom"].includes(range) ||
+    (range === "custom" && (!from || !to)) ||
+    (range !== "custom" && (from !== null || to !== null)) ||
+    [from, to].some((value) => value !== null && !/^\d{4}-\d{2}-\d{2}$/.test(value)) ||
+    (params.has("countryCode") && !/^[A-Z]{2}$/.test(params.get("countryCode") ?? "")) ||
+    (params.has("deviceType") &&
+      !["desktop", "mobile", "tablet", "unknown"].includes(params.get("deviceType") ?? "")) ||
+    (params.has("page") && !/^\d+$/.test(params.get("page") ?? "")) ||
+    (params.has("page") && Number(params.get("page")) < 1) ||
+    (params.has("limit") &&
+      (!/^\d+$/.test(params.get("limit") ?? "") ||
+        Number(params.get("limit")) < 1 ||
+        Number(params.get("limit")) > 100))
+  ) {
+    return false;
+  }
+  if (from && to) {
+    const fromDate = new Date(`${from}T00:00:00.000Z`);
+    const toDate = new Date(`${to}T00:00:00.000Z`);
+    if (
+      !Number.isFinite(fromDate.getTime()) ||
+      !Number.isFinite(toDate.getTime()) ||
+      fromDate.toISOString().slice(0, 10) !== from ||
+      toDate.toISOString().slice(0, 10) !== to ||
+      toDate < fromDate ||
+      toDate.getTime() - fromDate.getTime() > 365 * 24 * 60 * 60 * 1000
+    ) return false;
+  }
+  return true;
+}
+
 function isValidAdminRoute(method: string, segments: string[]): boolean {
   const verb = method.toUpperCase();
   const [resource, id, action] = segments;
+  if (resource === "analytics") {
+    return segments.length === 2 && id === "overview" && verb === "GET";
+  }
   if (!adminResources.includes(resource as AdminResource)) return false;
   const typedResource = resource as AdminResource;
 
@@ -369,8 +425,18 @@ export async function forwardAdminRequest(
   }
 
   const searchParams = input.searchParams ?? new URLSearchParams();
-  if (input.section === "admin" && input.pathSegments.length === 1 && !isValidQuery(searchParams)) {
-    return errorResult(400, "Invalid admin query parameters.", "INVALID_QUERY");
+  if (input.section === "admin") {
+    const isAnalyticsOverview =
+      input.pathSegments[0] === "analytics" && input.pathSegments[1] === "overview";
+    if (
+      (isAnalyticsOverview && !isValidAnalyticsQuery(searchParams)) ||
+      (!isAnalyticsOverview &&
+        input.pathSegments.length === 1 &&
+        !isValidQuery(searchParams, input.pathSegments[0] ?? "")) ||
+      (!isAnalyticsOverview && input.pathSegments.length !== 1 && searchParams.size > 0)
+    ) {
+      return errorResult(400, "Invalid admin query parameters.", "INVALID_QUERY");
+    }
   }
   if (input.section === "auth" && searchParams.size > 0) {
     return errorResult(400, "Unexpected authentication query parameters.", "INVALID_QUERY");
@@ -403,7 +469,9 @@ export async function forwardAdminRequest(
 
   const path = input.pathSegments.map(encodeURIComponent).join("/");
   const backendPath = input.section === "auth" ? "auth" : "admin";
-  const query = input.section === "admin" && input.pathSegments.length === 1
+  const query = input.section === "admin" &&
+    (input.pathSegments.length === 1 ||
+      (input.pathSegments[0] === "analytics" && input.pathSegments[1] === "overview"))
     ? searchParams.toString()
     : "";
   const url = new URL(`/api/v1/${backendPath}/${path}${query ? `?${query}` : ""}`, baseUrl);

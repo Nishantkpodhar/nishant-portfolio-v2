@@ -15,6 +15,8 @@ export interface ListOptions {
   status?: string;
   language_id?: string;
   search?: string;
+  from?: string;
+  to?: string;
   slug?: string;
   key?: string;
   resourceType?: string;
@@ -105,7 +107,10 @@ export async function listRecords(
     ) {
       throw new ApiError(400, "Unsupported status filter", "INVALID_FILTER");
     }
-    filter.status = options.status;
+    filter.status =
+      !definition.publishable && options.status === "new"
+        ? { $in: ["new", "unread"] }
+        : options.status;
   }
   if (options.language_id) {
     if (!definition.filterFields.includes("language_id")) {
@@ -127,6 +132,27 @@ export async function listRecords(
       throw new ApiError(400, "Filtering by resource type is not available", "INVALID_FILTER");
     }
     filter.resourceType = options.resourceType;
+  }
+  if (options.from || options.to) {
+    if (definition.publishable || !options.from || !options.to) {
+      throw new ApiError(400, "Date filtering is only available for contact messages", "INVALID_FILTER");
+    }
+    const from = new Date(`${options.from}T00:00:00.000Z`);
+    const toDay = new Date(`${options.to}T00:00:00.000Z`);
+    if (
+      !Number.isFinite(from.getTime()) ||
+      !Number.isFinite(toDay.getTime()) ||
+      from.toISOString().slice(0, 10) !== options.from ||
+      toDay.toISOString().slice(0, 10) !== options.to ||
+      toDay < from ||
+      toDay.getTime() - from.getTime() > 366 * 24 * 60 * 60 * 1000
+    ) {
+      throw new ApiError(400, "Invalid message date range", "INVALID_DATE_RANGE");
+    }
+    filter.createdAt = {
+      $gte: from,
+      $lt: new Date(toDay.getTime() + 24 * 60 * 60 * 1000),
+    };
   }
 
   if (options.search && definition.searchableFields.length > 0) {
@@ -213,6 +239,20 @@ export async function updateRecord(
     }
   } else {
     record.set(data);
+  }
+  if (!definition.publishable && definition.searchableFields.includes("email") && typeof data.status === "string") {
+    const timestamp = new Date();
+    if (data.status === "read") record.set("readAt", timestamp);
+    if (data.status === "new" || data.status === "unread") {
+      record.set("readAt", undefined);
+      record.set("archivedAt", undefined);
+    }
+    if (data.status === "replied") {
+      record.set("readAt", timestamp);
+      record.set("repliedAt", timestamp);
+      record.set("archivedAt", undefined);
+    }
+    if (data.status === "archived") record.set("archivedAt", timestamp);
   }
 
   await record.save();

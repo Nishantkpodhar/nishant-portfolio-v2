@@ -36,12 +36,13 @@ users are redirected to `/admin/login`. The root path `/` redirects to `/admin`.
 
 | Route | Module |
 |---|---|
-| `/admin` | Dashboard totals for projects (including published/draft), skills, experiences, and unread messages |
+| `/admin` | Dashboard totals for projects (including published/draft), skills, experiences, and new messages |
 | `/admin/about` | About profile, hero, and section content |
 | `/admin/skills` | Skills, tags, icon, and order |
 | `/admin/experiences` | Company/role, description, metadata, contributions, and order |
 | `/admin/projects` | Project descriptions, technology tags, metadata, links, and order |
-| `/admin/messages` | View messages, change read/unread status, archive, or delete |
+| `/admin/messages` | Search/filter contact messages by date and status; view details, mark read/replied, archive, restore, or delete |
+| `/admin/analytics` | Consent-based visitor/page-view summaries, trends, referrers, coarse device/browser/location, and recent sessions |
 | `/admin/settings` | The allowlisted public `portfolio-ui` setting |
 | `/admin/media` | Signed Cloudinary uploads, five-locale alt text, search/filter/pagination, previews/details, and reference-safe deletion |
 | `/admin/login` | Secure administrator sign-in |
@@ -78,6 +79,12 @@ The login rate limiter uses the backend process-local store. Before deploying
 multiple backend instances, configure a shared rate-limit store or an edge
 rate limiter. See the [backend authentication guide](../backend/README.md) and
 [Admin architecture](../../docs/architecture/admin-dashboard.md).
+
+Visitor analytics is visible only to authenticated admins. Public tracking is
+gated behind the Portfolio opt-in notice and disabled when Do Not Track or
+Global Privacy Control is enabled. Analytics records do not store raw IPs or
+full user-agent strings and have manual retention; define an approved
+retention and deletion procedure before production use.
 
 ## Translations and publishing
 

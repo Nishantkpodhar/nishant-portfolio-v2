@@ -8,8 +8,10 @@ import {
 } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
+import Script from "next/script";
 import { routing } from "../../i18n/routing";
 import StoreProvider from "../../components/providers/StoreProvider";
+import AnalyticsConsentTracker from "../../components/analytics/AnalyticsConsentTracker";
 import { siteUrl } from "../../lib/seo";
 import "../globals.css";
 
@@ -66,13 +68,16 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className={inter.className}>
+        <Script
+          id="theme-initializer"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
         <StoreProvider>
           <NextIntlClientProvider messages={messages}>
             {children}
+            <AnalyticsConsentTracker />
           </NextIntlClientProvider>
         </StoreProvider>
       </body>

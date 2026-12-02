@@ -120,6 +120,8 @@ async function runDiagnostic(): Promise<boolean> {
         () => verifyModel(models.MessageModel, database),
         () => verifyModel(models.SettingModel, database),
         () => verifyModel(models.MediaModel, database),
+        () => verifyModel(models.VisitorSessionModel, database),
+        () => verifyModel(models.PageViewModel, database),
       ];
       for (const check of modelChecks) {
         passed = (await check()) && passed;

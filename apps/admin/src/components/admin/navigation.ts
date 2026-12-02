@@ -1,5 +1,6 @@
 import {
   BriefcaseBusiness,
+  Activity,
   ChartNoAxesCombined,
   FolderKanban,
   Images,
@@ -21,6 +22,7 @@ export interface AdminNavItem {
 
 export const adminNavigation: AdminNavItem[] = [
   { href: "/admin", label: "Overview", icon: ChartNoAxesCombined },
+  { href: "/admin/analytics", label: "Website visitors", icon: Activity },
   { href: "/admin/about", label: "About", icon: UserRound, resource: "about" },
   { href: "/admin/skills", label: "Skills", icon: Sparkles, resource: "skills" },
   { href: "/admin/experiences", label: "Experience", icon: BriefcaseBusiness, resource: "experiences" },

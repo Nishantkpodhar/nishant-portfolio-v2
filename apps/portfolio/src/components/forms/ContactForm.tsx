@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import MasterCard from "../common/MasterCard";
 import EmptyState from "../common/EmptyState";
@@ -35,6 +35,8 @@ export default function ContactForm({ section }: { section: PortfolioSection }) 
   const [form, setForm] = useState<ContactFormData>(initialForm);
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const submitting = useRef(false);
+  const idempotencyKey = useRef<string | null>(null);
 
   // Automatically hide toast after 5 seconds.
   useEffect(() => {
@@ -66,10 +68,12 @@ export default function ContactForm({ section }: { section: PortfolioSection }) 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (loading) return;
+    if (submitting.current) return;
 
+    submitting.current = true;
     setLoading(true);
     setToast(null);
+    idempotencyKey.current ??= crypto.randomUUID();
 
     try {
       const response = await fetch("/api/contact", {
@@ -77,6 +81,7 @@ export default function ContactForm({ section }: { section: PortfolioSection }) 
         headers: {
           "Content-Type": "application/json",
           "Accept-Language": locale,
+          "Idempotency-Key": idempotencyKey.current,
         },
         body: JSON.stringify(form),
       });
@@ -99,6 +104,7 @@ export default function ContactForm({ section }: { section: PortfolioSection }) 
       }
 
       setForm({ ...initialForm });
+      idempotencyKey.current = null;
       setToast({
         type: "success",
         title: t("thankYou"),
@@ -111,6 +117,7 @@ export default function ContactForm({ section }: { section: PortfolioSection }) 
         message: t("genericError"),
       });
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   }

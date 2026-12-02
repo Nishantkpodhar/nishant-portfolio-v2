@@ -5,6 +5,7 @@ import { createAdminResourceController } from "../controllers/admin-resource.con
 import { createAdminMediaController } from "../controllers/admin-media.controller.js";
 import { adminAuthentication } from "../middlewares/admin-auth.middleware.js";
 import { createTrustedOrigin } from "../middlewares/trusted-origin.middleware.js";
+import adminAnalyticsRouter from "./admin-analytics.routes.js";
 import { resourceDefinitions, type ResourceName } from "../services/resource-definitions.js";
 
 const adminRouter = Router();
@@ -13,6 +14,7 @@ adminRouter.use((_request, response, next) => {
   next();
 });
 adminRouter.use(adminAuthentication, createTrustedOrigin(env.CORS_ORIGINS));
+adminRouter.use("/analytics", adminAnalyticsRouter);
 
 for (const name of Object.keys(resourceDefinitions) as ResourceName[]) {
   if (name === "media") {

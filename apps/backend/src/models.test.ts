@@ -7,10 +7,12 @@ import { authSessionSchema } from "./models/auth-session.model.js";
 import { experienceSchema } from "./models/experience.model.js";
 import { MediaModel, mediaSchema } from "./models/media.model.js";
 import { MessageModel, messageSchema } from "./models/message.model.js";
+import { PageViewModel, pageViewSchema } from "./models/page-view.model.js";
 import { ProjectModel, projectSchema } from "./models/project.model.js";
 import { SettingModel, settingSchema } from "./models/setting.model.js";
 import { SkillModel, skillSchema } from "./models/skill.model.js";
 import { UserModel, userSchema } from "./models/user.model.js";
+import { VisitorSessionModel, visitorSessionSchema } from "./models/visitor-session.model.js";
 import { findPublished } from "./models/publication.js";
 import { portfolioLocales } from "./models/model.types.js";
 import type { PortfolioLocale, Translations } from "./models/model.types.js";
@@ -156,4 +158,56 @@ test("indexes cover unique identities and documented list queries only", () => {
   assert.ok(mediaSchema.indexes().some(([keys, options]) =>
     keys.publicId === 1 && options.unique === true && options.sparse === true,
   ));
+  assert.ok(pageViewSchema.indexes().some(([keys, options]) =>
+    keys.eventId === 1 && options.unique === true,
+  ));
+  assert.ok(pageViewSchema.indexes().some(([keys]) =>
+    keys.sessionId === 1 && keys.createdAt === -1,
+  ));
+  assert.ok(visitorSessionSchema.indexes().some(([keys, options]) =>
+    keys.sessionId === 1 && options.unique === true,
+  ));
+  assert.ok(visitorSessionSchema.indexes().some(([keys]) =>
+    keys.visitorId === 1 && keys.firstSeenAt === -1,
+  ));
+  assert.equal(pageViewSchema.path("ip"), undefined);
+  assert.equal(visitorSessionSchema.path("ip"), undefined);
+});
+
+test("analytics models validate UUID identities and expose no raw IP fields", async () => {
+  const invalidPageView = new PageViewModel({
+    eventId: "not-an-event",
+    visitorId: "not-a-visitor",
+    sessionId: "not-a-session",
+    path: "/en",
+    pageTitle: "Home",
+    language_id: "en",
+    browser: "Other",
+    operatingSystem: "Other",
+    deviceType: "unknown",
+  });
+  await assert.rejects(invalidPageView.validate(), (error: unknown) => {
+    assert.ok(error instanceof mongoose.Error.ValidationError);
+    assert.ok(error.errors.eventId);
+    assert.ok(error.errors.visitorId);
+    assert.ok(error.errors.sessionId);
+    return true;
+  });
+
+  const invalidSession = new VisitorSessionModel({
+    visitorId: "not-a-visitor",
+    sessionId: "not-a-session",
+    firstSeenAt: new Date(),
+    lastSeenAt: new Date(),
+    lastPath: "/en",
+    browser: "Other",
+    operatingSystem: "Other",
+    deviceType: "unknown",
+  });
+  await assert.rejects(invalidSession.validate(), (error: unknown) => {
+    assert.ok(error instanceof mongoose.Error.ValidationError);
+    assert.ok(error.errors.visitorId);
+    assert.ok(error.errors.sessionId);
+    return true;
+  });
 });

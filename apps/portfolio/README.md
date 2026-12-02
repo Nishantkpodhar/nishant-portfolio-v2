@@ -58,12 +58,24 @@ their localized empty message.
 The source `portfolio.mock.json` remains only as the explicit seed input and
 migration reference. It is not imported by the public portfolio runtime.
 
-## Contact, localization, and SEO
+## Contact, analytics, localization, and SEO
 
-The existing localized contact form and its separate `POST /api/contact`
-integration uses `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`
-on the server. Invalid JSON and oversized requests are rejected; configure an
-edge/platform rate limit before enabling public email delivery.
+The localized contact form posts to same-origin `POST /api/contact`, which
+validates and forwards an idempotency-keyed submission to backend Message
+persistence. Success is returned only after the backend confirms persistence.
+Resend (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) is optional
+and sends a best-effort notification after the database write. Invalid JSON
+and oversized requests are rejected. The backend has a process-local rate
+limiter; configure a platform/edge rate limit too.
+
+The privacy notice asks visitors to opt in before page-view events are sent.
+Do Not Track and Global Privacy Control are respected; visitors can change
+consent later, and declining removes locally stored analytics IDs. Events
+contain a localized path, title, first-party random IDs, locale, referrer, and
+browser user-agent only for coarse parsing. The backend does not persist raw
+IP addresses or full user-agent strings. Analytics is manually retained and
+has no automatic TTL cleanup. Optional location enrichment uses a local
+MaxMind City database; no external GeoIP service is called.
 
 Localized metadata, canonical URLs, language alternates, Open Graph/Twitter
 metadata, sitemap, robots, localized routes, and HTML `lang` use all five

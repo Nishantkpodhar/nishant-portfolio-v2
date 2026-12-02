@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/api/*.test.ts src/lib/*.test.ts src/features/portfolio/*.test.ts src/app/api/contact/*.test.ts"
+    "test": "tsx --test src/lib/api/*.test.ts src/lib/*.test.ts src/features/portfolio/*.test.ts src/app/api/contact/*.test.ts src/app/api/analytics/page-view/*.test.ts"
   },
   "dependencies": {
     "@reduxjs/toolkit": "2.16.0",

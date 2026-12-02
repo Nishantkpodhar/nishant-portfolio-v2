@@ -123,6 +123,9 @@ export function ResourceWorkspace({
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(0);
   const [statusFilter, setStatusFilter] = useState(initialStatus);
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [messageCounts, setMessageCounts] = useState<Record<string, number>>({});
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -137,6 +140,22 @@ export function ResourceWorkspace({
     const activeRequestId = ++requestId.current;
     setLoading(true);
     setError("");
+    if (resource === "messages" && Boolean(dateFrom) !== Boolean(dateTo)) {
+      setError("Choose both a start and end date to filter messages.");
+      setLoading(false);
+      setRecords([]);
+      setTotal(0);
+      setPages(0);
+      return;
+    }
+    if (resource === "messages" && dateFrom && dateTo && dateFrom > dateTo) {
+      setError("The message start date must be on or before the end date.");
+      setLoading(false);
+      setRecords([]);
+      setTotal(0);
+      setPages(0);
+      return;
+    }
     try {
       const query = {
         page,
@@ -145,31 +164,51 @@ export function ResourceWorkspace({
         sortOrder: "desc" as const,
         ...(statusFilter ? { status: statusFilter as AdminStatus } : {}),
         ...(search ? { search } : {}),
+        ...(resource === "messages" && dateFrom && dateTo
+          ? { from: dateFrom, to: dateTo }
+          : {}),
         ...(resource === "settings" ? { key: "portfolio-ui" } : {}),
       };
-      const [result, uniqueResult] = await Promise.all([
+      const summaryStatuses = ["new", "read", "replied", "archived"] as const;
+      const [result, uniqueResult, summaries] = await Promise.all([
         adminApi.list(resource, query),
         resource === "about"
           ? adminApi.list(resource, { limit: 1 })
           : resource === "settings"
             ? adminApi.list(resource, { limit: 1, key: "portfolio-ui" })
             : Promise.resolve(null),
+        resource === "messages"
+          ? Promise.all(
+              summaryStatuses.map((status) =>
+                adminApi.list(resource, { ...query, status, page: 1, limit: 1 }),
+              ),
+            )
+          : Promise.resolve([]),
       ]);
       if (requestId.current !== activeRequestId) return;
       setRecords(result.items);
       setTotal(result.pagination.total);
       setPages(result.pagination.pages);
       setUniqueExists(Boolean(uniqueResult?.pagination.total));
+      setMessageCounts(
+        Object.fromEntries(
+          summaryStatuses.map((status, index) => [
+            status,
+            summaries[index]?.pagination.total ?? 0,
+          ]),
+        ),
+      );
     } catch (loadError) {
       if (requestId.current !== activeRequestId) return;
       setError(loadError instanceof Error ? loadError.message : "The content list is unavailable.");
       setRecords([]);
       setTotal(0);
       setPages(0);
+      setMessageCounts({});
     } finally {
       if (requestId.current === activeRequestId) setLoading(false);
     }
-  }, [page, resource, search, statusFilter]);
+  }, [dateFrom, dateTo, page, resource, search, statusFilter]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void load(), 0);
@@ -182,7 +221,7 @@ export function ResourceWorkspace({
   const isPublishable = resource !== "messages";
   const canCreate = !["about", "settings"].includes(resource) || !uniqueExists;
   const statusOptions = resource === "messages"
-    ? ["unread", "read", "archived"]
+    ? ["new", "read", "replied", "archived"]
     : ["draft", "published", "archived"];
 
   const confirm = useMemo(
@@ -252,7 +291,9 @@ export function ResourceWorkspace({
 
   async function toggleMessageStatus(record: AdminRecord) {
     try {
-      const status = record.status === "read" ? "unread" : record.status === "archived" ? "unread" : "read";
+      const status = record.status === "read" || record.status === "replied"
+        ? "unread"
+        : "read";
       await adminApi.update(resource, record._id, { status });
       notify(status === "read" ? "Message marked as read." : "Message marked as unread.");
       await load();
@@ -280,6 +321,20 @@ export function ResourceWorkspace({
             {record.status === "archived" && (
               <button className="small-action" type="button" onClick={() => void toggleMessageStatus(record)}>
                 <RotateCcw size={14} /> Restore to inbox
+              </button>
+            )}
+            {record.status !== "archived" && (
+              <button
+                className="small-action"
+                type="button"
+                onClick={() => void adminApi.update(resource, record._id, { status: "replied" }).then(() => {
+                  notify("Message marked as replied.");
+                  return load();
+                }).catch((actionError: unknown) => {
+                  notify(actionError instanceof Error ? actionError.message : "Message status could not be updated.", "error");
+                })}
+              >
+                Mark replied
               </button>
             )}
             {record.status !== "archived" && (
@@ -345,6 +400,22 @@ export function ResourceWorkspace({
         )}
       </section>
 
+      {resource === "messages" && (
+        <div className="stat-grid message-summary-grid">
+          {[
+            ["new", "New"],
+            ["read", "Read"],
+            ["replied", "Replied"],
+            ["archived", "Archived"],
+          ].map(([status, label]) => (
+            <div className="stat-card" key={status}>
+              <span className="stat-label">{label} messages</span>
+              <strong className="stat-value">{messageCounts[status] ?? 0}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+
       {resource === "skills" && (
         <div className="info-strip">
           The current backend Skill model supports title, description, tags, icon, and order. Category and proficiency fields are not part of its API contract.
@@ -377,6 +448,14 @@ export function ResourceWorkspace({
               <option value="">All statuses</option>
               {statusOptions.map((status) => <option value={status} key={status}>{statusLabel(status as AdminStatus)}</option>)}
             </select>
+            {resource === "messages" && (
+              <>
+                <label className="visually-hidden" htmlFor="messages-from">From date</label>
+                <input id="messages-from" className="filter-select" type="date" value={dateFrom} onChange={(event) => { setDateFrom(event.target.value); setPage(1); }} />
+                <label className="visually-hidden" htmlFor="messages-to">To date</label>
+                <input id="messages-to" className="filter-select" type="date" value={dateTo} onChange={(event) => { setDateTo(event.target.value); setPage(1); }} />
+              </>
+            )}
             <button className="icon-button" type="button" onClick={() => void load()} aria-label="Refresh records" disabled={loading}>
               <RefreshCw size={16} className={loading ? "spin" : ""} />
             </button>

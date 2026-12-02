@@ -59,6 +59,7 @@ export const environmentSchema = z.object({
   CLOUDINARY_CLOUD_NAME: optionalValue,
   CLOUDINARY_API_KEY: optionalValue,
   CLOUDINARY_API_SECRET: optionalValue,
+  GEOIP_DATABASE_PATH: optionalValue,
   CLOUDINARY_FOLDER: z.string()
     .trim()
     .regex(/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/)

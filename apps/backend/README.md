@@ -75,6 +75,7 @@ account or password. Disable an account with
 | `CLOUDINARY_API_KEY` | unset | Cloudinary API key; required only for media upload/deletion. |
 | `CLOUDINARY_API_SECRET` | unset | Server-only Cloudinary secret; never expose it to Admin or portfolio clients. |
 | `CLOUDINARY_FOLDER` | `portfolio-media` | Allowed Cloudinary asset folder. |
+| `GEOIP_DATABASE_PATH` | unset | Optional local MaxMind City database for coarse location enrichment. No external GeoIP lookup is used and raw request IPs are not stored. |
 
 Configuration is validated at startup with Zod. Invalid configuration stops
 startup and reports invalid variable names without printing values. Local
@@ -136,6 +137,33 @@ They accept a `language_id` query parameter (`en`, `hi`, `de`, `fr`, or `es`):
 - `GET /experiences?language_id=en&page=1&limit=50`
 - `GET /projects?language_id=en&page=1&limit=50`
 - `GET /settings?language_id=en&page=1&limit=50`
+
+### Contact persistence and visitor analytics
+
+`POST /api/v1/public/contact` accepts the validated contact fields and a valid
+UUID `Idempotency-Key` header. The backend normalizes the email and persists
+the Message before returning success; retries with the same key do not create
+another record. New messages have status `new`; the protected Admin Messages
+API supports `new`, legacy `unread`, `read`, `replied`, and `archived` states.
+Date filters use inclusive UTC calendar dates (`from` and `to` together);
+search text is escaped before it is used in MongoDB.
+
+`POST /api/v1/public/analytics/page-view` accepts event, visitor, and session
+UUIDs, a path without query/hash, page title, optional referrer, and locale. It
+is used only after visitor opt-in. The backend stores coarse browser/OS/device
+metadata, a normalized referrer origin, and optional offline MaxMind location
+attributes. Raw IP addresses and full user-agent strings are not persisted.
+Authenticated Admin reporting is available at
+`GET /api/v1/admin/analytics/overview` with date range, country/device filters,
+and pagination. Data retention is manual: there is no TTL index or automated
+cleanup, so operators must define and execute a retention policy.
+
+Portfolio `POST /api/contact` forwards to backend persistence first. Resend
+configuration is optional and is used only for a best-effort notification
+after a successful database write. The public route rate limiter is
+process-local and requests arriving through the Portfolio BFF share its
+backend-visible source address; configure edge limits as well. Optional local
+GeoIP lookup failure does not block contact or analytics writes.
 
 Localized CMS documents store `translations` as an array of objects, each
 with a `language_id` and that language's fields. Public responses select one

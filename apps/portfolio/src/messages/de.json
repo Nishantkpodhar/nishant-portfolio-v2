@@ -42,6 +42,15 @@
     "subjectRequired": "Bitte geben Sie einen Betreff ein.",
     "messageInvalid": "Die Nachricht muss zwischen 10 und 5.000 Zeichen lang sein."
   },
+  "Analytics": {
+    "title": "Datenschutz und Analyse",
+    "description": "Mit Ihrer Zustimmung erfasst diese Website grundlegende, aggregierte Besuchsstatistiken wie aufgerufene Seiten, Gerätetyp und Browser. Ihre IP-Adresse wird nicht gespeichert und es werden keine Werbe-Tracker verwendet. Sie können Ihre Auswahl jederzeit ändern.",
+    "disabled": "Die Analyse ist deaktiviert, weil Do Not Track oder Global Privacy Control in Ihrem Browser aktiviert ist.",
+    "accept": "Analyse erlauben",
+    "decline": "Ablehnen",
+    "settings": "Datenschutzeinstellungen",
+    "close": "Schließen"
+  },
   "Common": {
     "loading": "Portfolio-Inhalte werden geladen …",
     "errorTitle": "Portfolio-Inhalte sind nicht verfügbar",

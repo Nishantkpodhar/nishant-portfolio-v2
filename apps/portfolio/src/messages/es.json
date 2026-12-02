@@ -42,6 +42,15 @@
     "subjectRequired": "Escribe un asunto.",
     "messageInvalid": "El mensaje debe tener entre 10 y 5.000 caracteres."
   },
+  "Analytics": {
+    "title": "Privacidad y analítica",
+    "description": "Con tu permiso, este sitio recopila estadísticas agregadas básicas, como las páginas visitadas, el tipo de dispositivo y el navegador. No se guarda tu dirección IP ni se utilizan rastreadores publicitarios. Puedes cambiar tu elección en cualquier momento.",
+    "disabled": "La analítica está desactivada porque Do Not Track o Global Privacy Control está habilitado en tu navegador.",
+    "accept": "Permitir analítica",
+    "decline": "Rechazar",
+    "settings": "Configuración de privacidad",
+    "close": "Cerrar"
+  },
   "Common": {
     "loading": "Cargando el portfolio…",
     "errorTitle": "El portfolio no está disponible",

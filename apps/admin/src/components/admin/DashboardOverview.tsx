@@ -41,7 +41,7 @@ export function DashboardOverview() {
           adminApi.list("projects", { status: "draft", limit: 1 }),
           adminApi.list("skills", { limit: 1 }),
           adminApi.list("experiences", { limit: 1 }),
-          adminApi.list("messages", { status: "unread", limit: 1 }),
+          adminApi.list("messages", { status: "new", limit: 1 }),
         ]);
       setData({ projects, publishedProjects, draftProjects, skills, experiences, unreadMessages });
     } catch (loadError) {

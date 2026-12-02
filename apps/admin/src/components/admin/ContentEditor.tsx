@@ -556,16 +556,16 @@ export function ContentEditor({
             )}
             {resource === "messages" && (
               <>
-                {commonField("name", "Sender name")}
-                {commonField("email", "Email address", { type: "email" })}
-                {commonField("subject", "Subject")}
+                {commonField("name", "Sender name", { readOnly: true })}
+                {commonField("email", "Email address", { type: "email", readOnly: true })}
+                {commonField("subject", "Subject", { readOnly: true })}
                 <label className="form-field" htmlFor="common-message">
                   <span className="form-label">Message</span>
-                  <textarea id="common-message" rows={6} value={common.message ?? ""} onChange={(event) => setCommon((value) => ({ ...value, message: event.target.value }))} />
+                  <textarea id="common-message" rows={6} value={common.message ?? ""} readOnly />
                 </label>
                 <label className="form-field" htmlFor="common-language-id">
                   <span className="form-label">Message locale</span>
-                  <select id="common-language-id" value={common.language_id} onChange={(event) => setCommon((value) => ({ ...value, language_id: event.target.value }))}>
+                  <select id="common-language-id" value={common.language_id} disabled>
                     {portfolioLocales.map((locale) => <option value={locale} key={locale}>{localeLabels[locale]}</option>)}
                   </select>
                 </label>
@@ -577,9 +577,15 @@ export function ContentEditor({
                     disabled={record?.status === "archived"}
                     onChange={(event) => setCommon((value) => ({ ...value, status: event.target.value }))}
                   >
-                    {["unread", "read", ...(record?.status === "archived" ? ["archived"] : [])].map((status) => <option key={status}>{status}</option>)}
+                    {["new", "unread", "read", "replied", ...(record?.status === "archived" ? ["archived"] : [])].map((status) => <option key={status}>{status}</option>)}
                   </select>
                 </label>
+                {record && (
+                  <div className="message-context">
+                    <p><strong>Received:</strong> {record.createdAt ? new Date(record.createdAt).toLocaleString() : "Unknown"}</p>
+                    <p><strong>Location:</strong> {[record.city, record.region, record.country].filter(Boolean).join(", ") || "Not available"}</p>
+                  </div>
+                )}
               </>
             )}
           </div>

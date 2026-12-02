@@ -30,10 +30,10 @@ test("dashboard summary renders all metric labels, values, and module links", ()
   const metrics = getDashboardMetrics(list(8), list(3), list(5), list(12), list(4), list(2));
   const markup = renderToStaticMarkup(createElement(DashboardMetricsView, { metrics, loading: false }));
 
-  for (const label of ["Total projects", "Published projects", "Project drafts", "Total skills", "Experiences", "Unread messages"]) {
+  for (const label of ["Total projects", "Published projects", "Project drafts", "Total skills", "Experiences", "New messages"]) {
     assert.ok(markup.includes(label));
   }
   for (const total of [8, 3, 5, 12, 4, 2]) assert.ok(markup.includes(`>${total}<`));
   assert.ok(markup.includes('href="/admin/projects?status=published"'));
-  assert.ok(markup.includes('href="/admin/messages?status=unread"'));
+  assert.ok(markup.includes('href="/admin/messages?status=new"'));
 });

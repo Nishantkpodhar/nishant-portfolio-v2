@@ -22,7 +22,7 @@ const cards: Array<{
   { key: "draftProjects", label: "Project drafts", icon: Clock3, href: "/admin/projects?status=draft", tone: "amber", helper: "Not public yet" },
   { key: "totalSkills", label: "Total skills", icon: Sparkles, href: "/admin/skills", tone: "blue", helper: "Across all statuses" },
   { key: "totalExperiences", label: "Experiences", icon: BriefcaseBusiness, href: "/admin/experiences", tone: "teal", helper: "Across all statuses" },
-  { key: "unreadMessages", label: "Unread messages", icon: Mail, href: "/admin/messages?status=unread", tone: "rose", helper: "Needs your attention" },
+  { key: "unreadMessages", label: "New messages", icon: Mail, href: "/admin/messages?status=new", tone: "rose", helper: "Needs your attention" },
 ];
 
 export function DashboardMetricsView({

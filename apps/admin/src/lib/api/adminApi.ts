@@ -7,6 +7,8 @@ import {
   type AdminResource,
   type PortfolioLocale,
   type PublishingAction,
+  type VisitorAnalyticsOverview,
+  type VisitorAnalyticsQuery,
 } from "../adminTypes";
 
 export class AdminApiError extends Error {
@@ -178,13 +180,57 @@ function parseUploadSignature(value: unknown): MediaUploadSignature {
   return value as unknown as MediaUploadSignature;
 }
 
-function queryString(query: AdminListQuery): string {
+function queryString(query: AdminListQuery | VisitorAnalyticsQuery): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined && value !== "") params.set(key, String(value));
   }
   const serialized = params.toString();
   return serialized ? `?${serialized}` : "";
+}
+
+function parseVisitorAnalytics(value: unknown): VisitorAnalyticsOverview {
+  const metrics = isObject(value) ? value.metrics : undefined;
+  const recentVisitors = isObject(value) ? value.recentVisitors : undefined;
+  const recentPagination = isObject(recentVisitors)
+    ? recentVisitors.pagination
+    : undefined;
+  if (
+    !isObject(value) ||
+    !isObject(value.range) ||
+    typeof value.range.from !== "string" ||
+    typeof value.range.to !== "string" ||
+    !isObject(metrics) ||
+    ![
+      "totalVisitors",
+      "uniqueVisitors",
+      "totalPageViews",
+      "todayVisitors",
+      "returningVisitors",
+    ].every((key) => typeof metrics[key] === "number") ||
+    (metrics.averageSessionDurationSeconds !== null &&
+      typeof metrics.averageSessionDurationSeconds !== "number") ||
+    ![
+      "visitorsOverTime",
+      "pageViewsOverTime",
+      "topPages",
+      "countries",
+      "cities",
+      "devices",
+      "browsers",
+      "operatingSystems",
+      "referrers",
+    ].every((key) => Array.isArray(value[key])) ||
+    !isObject(recentVisitors) ||
+    !Array.isArray(recentVisitors.items) ||
+    !isObject(recentPagination) ||
+    !["page", "limit", "total", "pages"].every(
+      (key) => typeof recentPagination[key] === "number",
+    )
+  ) {
+    throw new AdminApiError("Admin service returned invalid visitor analytics.", 502);
+  }
+  return value as unknown as VisitorAnalyticsOverview;
 }
 
 export function createAdminApi(fetcher: typeof fetch = fetch) {
@@ -213,6 +259,16 @@ export function createAdminApi(fetcher: typeof fetch = fetch) {
         throw new AdminApiError("Admin service returned an invalid list.", 502);
       }
       return data as unknown as AdminListData;
+    },
+
+    async visitorAnalytics(
+      query: VisitorAnalyticsQuery,
+    ): Promise<VisitorAnalyticsOverview> {
+      const data = await request<unknown>(
+        fetcher,
+        `/admin/api/v1/admin/analytics/overview${queryString(query)}`,
+      );
+      return parseVisitorAnalytics(data);
     },
 
     get(resource: AdminResource, id: string): Promise<AdminRecord> {

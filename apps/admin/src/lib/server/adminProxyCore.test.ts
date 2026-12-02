@@ -368,6 +368,53 @@ test("media listing only forwards supported type filters", async () => {
     searchParams: new URLSearchParams("resourceType=video"),
     accessToken: validAccessToken,
   });
+  const impossibleDate = await forwardAdminRequest(config, {
+    section: "admin",
+    method: "GET",
+    pathSegments: ["analytics", "overview"],
+    searchParams: new URLSearchParams("range=custom&from=2025-99-99&to=2025-12-31"),
+    accessToken: validAccessToken,
+  });
+
+  test("analytics proxy validates date filters and forwards only the protected overview query", async () => {
+    let upstreamUrl = "";
+    const valid = await forwardAdminRequest(
+      config,
+      {
+        section: "admin",
+        method: "GET",
+        pathSegments: ["analytics", "overview"],
+        searchParams: new URLSearchParams("range=custom&from=2025-01-01&to=2025-01-07&limit=20"),
+        accessToken: validAccessToken,
+      },
+      async (input) => {
+        upstreamUrl = String(input);
+        return Response.json({ success: true, data: {} });
+      },
+    );
+    const invalid = await forwardAdminRequest(config, {
+      section: "admin",
+      method: "GET",
+      pathSegments: ["analytics", "overview"],
+      searchParams: new URLSearchParams("range=custom&from=2025-02-31&to=2025-03-01"),
+      accessToken: validAccessToken,
+    });
+    const unsupported = await forwardAdminRequest(config, {
+      section: "admin",
+      method: "GET",
+      pathSegments: ["analytics", "delete"],
+      accessToken: validAccessToken,
+    });
+
+    assert.equal(valid.status, 200);
+    assert.equal(
+      upstreamUrl,
+      "http://localhost:4000/api/v1/admin/analytics/overview?range=custom&from=2025-01-01&to=2025-01-07&limit=20",
+    );
+    assert.equal(invalid.status, 400);
+    assert.equal(impossibleDate.status, 400);
+    assert.equal(unsupported.status, 404);
+  });
 
   assert.equal(filtered.status, 200);
   assert.equal(upstreamUrl, "http://localhost:4000/api/v1/admin/media?resourceType=image&page=1");

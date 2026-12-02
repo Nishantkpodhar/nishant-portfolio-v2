@@ -17,7 +17,7 @@ export default async function ResourcePage({
 
   const status = Array.isArray(query.status) ? query.status[0] : query.status;
   const allowedStatuses = module === "messages"
-    ? ["unread", "read", "archived"]
+    ? ["new", "unread", "read", "replied", "archived"]
     : ["draft", "published", "archived"];
   return (
     <ResourceWorkspace

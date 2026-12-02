@@ -21,7 +21,7 @@ export const adminResources = [
 export type AdminResource = (typeof adminResources)[number];
 
 export type ContentStatus = "draft" | "published" | "archived";
-export type MessageStatus = "unread" | "read" | "archived";
+export type MessageStatus = "new" | "unread" | "read" | "replied" | "archived";
 export type AdminStatus = ContentStatus | MessageStatus;
 export type PublishingAction =
   | "publish"
@@ -59,6 +59,13 @@ export interface AdminRecord {
   updatedAt?: string;
   publishedAt?: string;
   archivedAt?: string;
+  readAt?: string;
+  repliedAt?: string;
+  country?: string | null;
+  countryCode?: string | null;
+  region?: string | null;
+  city?: string | null;
+  timezone?: string | null;
 }
 
 export interface Pagination {
@@ -90,4 +97,59 @@ export interface AdminListQuery {
   slug?: string;
   key?: string;
   resourceType?: "image" | "raw";
+  from?: string;
+  to?: string;
+}
+
+export type AnalyticsRange = "today" | "yesterday" | "7d" | "30d" | "custom";
+export type AnalyticsDeviceType = "desktop" | "mobile" | "tablet" | "unknown";
+
+export interface VisitorAnalyticsQuery {
+  range: AnalyticsRange;
+  from?: string;
+  to?: string;
+  countryCode?: string;
+  deviceType?: AnalyticsDeviceType;
+  page?: number;
+  limit?: number;
+}
+
+export interface VisitorAnalyticsOverview {
+  range: { from: string; to: string };
+  metrics: {
+    totalVisitors: number;
+    uniqueVisitors: number;
+    totalPageViews: number;
+    todayVisitors: number;
+    returningVisitors: number;
+    averageSessionDurationSeconds: number | null;
+  };
+  visitorsOverTime: Array<{ date: string; count: number }>;
+  pageViewsOverTime: Array<{ date: string; count: number }>;
+  topPages: Array<{ path: string; count: number }>;
+  countries: Array<{ country: string; countryCode: string | null; count: number }>;
+  cities: Array<{ city: string; countryCode: string | null; region: string | null; count: number }>;
+  devices: Array<{ deviceType: string; count: number }>;
+  browsers: Array<{ browser: string; count: number }>;
+  operatingSystems: Array<{ operatingSystem: string; count: number }>;
+  referrers: Array<{ referrer: string; count: number }>;
+  recentVisitors: {
+    items: Array<{
+      country: string | null;
+      countryCode: string | null;
+      region: string | null;
+      city: string | null;
+      timezone: string | null;
+      browser: string;
+      operatingSystem: string;
+      deviceType: string;
+      pageViewCount: number;
+      referrer: string | null;
+      firstSeenAt: string;
+      lastSeenAt: string;
+      lastPath: string;
+      isReturningVisitor: boolean;
+    }>;
+    pagination: Pagination;
+  };
 }

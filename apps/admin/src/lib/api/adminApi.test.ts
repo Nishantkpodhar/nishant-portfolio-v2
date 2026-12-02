@@ -19,6 +19,54 @@ test("admin API encodes list filters and validates paginated response data", asy
     return Response.json(listResponse);
   });
 
+  test("admin API requests typed visitor analytics through the same-origin BFF", async () => {
+    let requestedUrl = "";
+    const api = createAdminApi(async (input) => {
+      requestedUrl = String(input);
+      return Response.json({
+        success: true,
+        message: "Retrieved",
+        data: {
+          range: { from: "2025-01-01T00:00:00.000Z", to: "2025-01-08T00:00:00.000Z" },
+          metrics: {
+            totalVisitors: 4,
+            uniqueVisitors: 3,
+            totalPageViews: 9,
+            todayVisitors: 1,
+            returningVisitors: 1,
+            averageSessionDurationSeconds: 30,
+          },
+          visitorsOverTime: [],
+          pageViewsOverTime: [],
+          topPages: [],
+          countries: [],
+          cities: [],
+          devices: [],
+          browsers: [],
+          operatingSystems: [],
+          referrers: [],
+          recentVisitors: {
+            items: [],
+            pagination: { page: 1, limit: 20, total: 4, pages: 1 },
+          },
+        },
+      });
+    });
+
+    const overview = await api.visitorAnalytics({
+      range: "custom",
+      from: "2025-01-01",
+      to: "2025-01-07",
+      page: 1,
+      limit: 20,
+    });
+    assert.equal(
+      requestedUrl,
+      "/admin/api/v1/admin/analytics/overview?range=custom&from=2025-01-01&to=2025-01-07&page=1&limit=20",
+    );
+    assert.equal(overview.metrics.totalPageViews, 9);
+  });
+
   const response = await api.list("projects", { page: 2, limit: 10, status: "draft", search: "a b" });
 
   assert.equal(requestedUrl, "/admin/api/v1/admin/projects?page=2&limit=10&status=draft&search=a+b");
