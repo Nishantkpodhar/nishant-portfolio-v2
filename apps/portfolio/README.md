@@ -19,6 +19,27 @@ npm run build
 
 The development server listens on port `3000`.
 
+The localized routes (`/en`, `/hi`, `/de`, `/fr`, `/es`) belong to the
+Portfolio app. The root route `/` redirects to `/en`. The Admin app serves
+`/admin` and `/admin/login`; requesting `/en` from its server correctly returns
+404.
+
+To run this Portfolio alongside the Admin app, use explicit ports so the
+second Next.js server does not silently select another available port:
+
+```sh
+# Start the backend with these exact browser origins allowed.
+CORS_ORIGINS=http://localhost:3000,http://localhost:3001 npm run backend:dev
+
+# In separate terminals:
+npm run dev
+PORT=3001 npm run admin:dev
+```
+
+Open the Portfolio at `http://localhost:3000/en` and Admin at
+`http://localhost:3001/admin`. If another project already occupies port 3000,
+use the alternate three-app ports documented in the root README instead.
+
 ## Backend public content
 
 The UI continues to use Redux Toolkit and RTK Query. Its single

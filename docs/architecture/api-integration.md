@@ -71,7 +71,8 @@ it, and an unavailable backend never falls back to mock content.
 
 ## Contact endpoint
 
-`POST /api/contact` accepts JSON with this shape:
+`POST /api/contact` accepts JSON with this shape and an optional UUID
+`Idempotency-Key` request header (the form supplies a stable key for retries):
 
 ```json
 {
@@ -85,30 +86,59 @@ it, and an unavailable backend never falls back to mock content.
 The route trims and validates the name (1–100 characters), email (valid syntax,
 at most 254 characters), subject (1–150 characters, no line breaks), and
 message (10–5,000 characters). Request bodies are limited to 16 KiB, and
-malformed JSON receives HTTP 400. Email HTML fields are escaped, and provider
-logs include only the error type. Responses use `{ "message": "..." }`.
+malformed JSON receives HTTP 400. The route forwards the normalized fields to
+`POST /api/v1/public/contact`; the backend persists the Message before this
+route can return success. A generated idempotency key is used if a caller does
+not send one. Responses use `{ "success": true, "message": "..." }`; no
+message body or database identifiers are returned. Resend is optional
+best-effort email notification after persistence. Email HTML fields are
+escaped, and provider logs include only the error type.
 `Accept-Language` selects localized responses for `en`, `hi`, `de`, `fr`, or
 `es`; unsupported values fall back to English.
 
 | HTTP status | Meaning |
 |---|---|
-| `200` | Resend accepted the message. |
+| `200` | The backend confirmed persistence; email notification may be disabled or may fail. |
 | `400` | The request body or contact details are invalid. |
-| `500` | Email configuration is missing or an unexpected handler error occurred. |
-| `502` | Resend returned an email delivery error. |
+| `429` | The backend contact rate limit was reached. |
+| `502` | The backend returned an invalid response. |
+| `503` | Backend persistence is unavailable. |
 | `413` | The request body exceeds 16 KiB. |
 
 The localized ContactForm still sends the four fields to `/api/contact`, shows
 the existing loading/success/error messages, resets only after success, and
-retains input after failure. The endpoint has no application-level rate limit;
-configure and verify a platform/edge rate limit before enabling public email
-delivery.
+retains input and its idempotency key after failure. Backend Messages start in
+`new` status; retries with the same key return the existing record. The
+backend's process-local public limiter is not a substitute for an edge limit,
+particularly because BFF-originated requests share a backend-visible source
+address. Configure and verify a platform/edge rate limit before public release.
 
 The server-side route uses `resend@6.41.0`. Required server-only variables:
-`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`. Optional public
+`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` are required
+only when email notifications are desired. Optional public
 variables are `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_SITE_URL`. Private
 credentials belong only in the ignored local `.env.local`; never expose the
 Resend key through a `NEXT_PUBLIC_` variable.
+
+## Visitor analytics and consent
+
+The Portfolio privacy notice is opt-in. It respects browser Do Not Track and
+Global Privacy Control, and the visitor can later change or revoke consent.
+Page views are sent only after consent to same-origin
+`POST /api/analytics/page-view`, then forwarded to
+`POST /api/v1/public/analytics/page-view`. Events use random first-party
+visitor/session/event IDs, a localized path, page title, locale, optional
+referrer, and user-agent for coarse browser/device parsing. Query strings,
+fragments, screen dimensions, and fingerprinting data are excluded.
+
+The backend stores parsed browser/OS/device labels, referrer origin, and
+optional local MaxMind location data; it does not persist raw IP addresses or
+full user-agent strings. Location may be unavailable behind the Portfolio BFF
+because the backend does not trust arbitrary forwarded IP headers. Analytics
+endpoints are rate limited, and the Admin BFF requires an authenticated Admin
+session for `GET /api/v1/admin/analytics/overview`. Analytics retention is
+manual with no TTL index or automated cleanup; operators must define and carry
+out a retention/deletion policy.
 
 ## Environment and validation
 

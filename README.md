@@ -99,6 +99,11 @@ The Admin app uses a same-origin server BFF and verifies the backend session
 server-side before rendering protected routes. Access and refresh tokens are
 HttpOnly cookies; browser JavaScript never receives or stores them. The
 backend authenticates every admin API request in development and production.
+The Messages workspace supports search, status/date filters, read/replied/
+archive actions, and a detail view. `/admin/analytics` shows aggregated visitor
+reporting only after opt-in; Do Not Track and Global Privacy Control disable
+tracking. Raw IP addresses are not persisted, and analytics data uses manual
+retention (no automatic TTL deletion).
 Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
 `CLOUDINARY_API_SECRET` only in the backend environment for media operations.
 The secret never reaches the browser; media upload and deletion remain
@@ -137,6 +142,13 @@ dry-run is read-only and reports conflicts before any writes; `--apply` is a
 separate explicit action and must not be used until its dry-run report is
 reviewed. See the [language-ID migration record](./docs/migration/language-id-data-migration.md)
 and [database architecture](./docs/architecture/database-architecture.md).
+
+The contact form posts through the Portfolio server to the backend's
+idempotent contact endpoint, which persists a Message before returning
+success. Resend is optional best-effort notification, not the persistence
+layer. The privacy notice gates page-view events to consent; declining removes
+the first-party visitor/session IDs. See the [API contract](./docs/architecture/backend-api-v1.md)
+and [security overview](./docs/security/security-overview.md).
 
 ## Production readiness
 

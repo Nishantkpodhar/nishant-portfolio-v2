@@ -24,6 +24,8 @@
 
 **Final testing, security audit, and deployment readiness — Phase 8.** Local typecheck, lint, test, build, and dependency-audit checks are complete. Production HTTPS enforcement, five-locale SEO metadata/sitemap coverage, contact request bounds, and release/security documentation were added. Live MongoDB, Cloudinary, and Resend checks remain blocked by missing credentials; contact edge rate limiting and production operations must be configured before release. Recommendation: **NO-GO for production deployment** until the release checklist is satisfied.
 
+**Post-audit follow-up — contact persistence, inbox workflow, and visitor analytics.** Implementation and offline verification are complete. Contact submissions persist idempotently in the backend before success; the Admin inbox supports status/date workflows; opt-in analytics and protected Admin reporting are implemented. This follow-up did not connect to MongoDB or external providers and did not write database records.
+
 ## Environment and versions
 
 - Node.js: `v24.21.0`
@@ -312,6 +314,16 @@ No shared-types workspace has been created.
 - Created the ignored local `apps/backend/.env` with the supplied local MongoDB URI, `MONGODB_DB_NAME=portfolio`, and CORS origins for the running destination apps. No password or signing secret was added.
 - Backend health/version and all five public content endpoints returned HTTP 200 after connection. Public About is empty and the list endpoints have zero published records. Portfolio routes remain available; Admin login page loads, but authentication is not configured because `AUTH_ACCESS_TOKEN_SECRET` and a provisioned admin are absent. No login, content-write, seed, or account-provisioning operation was performed.
 - Current services remain running: Backend `:4000`, destination Portfolio `:3001`, Admin `:3101`; the original portfolio on `:3000` remains untouched. Cloudinary and Resend live checks remain blocked by missing configuration.
+
+## Contact persistence and visitor analytics follow-up
+
+- Portfolio `POST /api/contact` forwards validated submissions to `POST /api/v1/public/contact`; the backend requires a UUID idempotency key and stores normalized contact data before success. Resend is optional best-effort notification after persistence, so provider failure does not undo a saved message. The backend diagnostic includes the contact and analytics models without exposing credentials or sensitive fields.
+- The Admin Messages workspace supports search, inclusive UTC date filters, status summaries, detail view, read/replied/archive actions, and restore-to-new behavior. Message lifecycle timestamps now update for non-publishable Message records.
+- Visitor analytics is opt-in and respects Do Not Track and Global Privacy Control. It uses first-party UUIDs, normalized paths/referrers and coarse parsed metadata; raw IP addresses and full user-agent strings are not stored. Visitors can change/revoke consent. Analytics reporting is Admin-session protected, supports date/country/device filters, and uses manual retention without TTL deletion.
+- Verification after these changes: backend **55 tests**, Admin **38 tests**, and Portfolio **16 tests** passed; all three typechecks and ESLint runs passed; all three production builds passed. `npm audit --workspaces --include-workspace-root` reported **0 vulnerabilities**.
+- The Portfolio build initially exposed an incompatible `dynamic = "force-dynamic"` route-segment setting under Cache Components; removing that redundant setting restored the production build. POST route handlers remain dynamic by request semantics.
+- No live database-backed contact, analytics, or Admin inbox workflow was executed in this follow-up. No MongoDB records were created or changed; no Resend request was sent. Cloudinary/live-provider checks and production deployment remain outside this follow-up.
+- Documentation reviewed/updated for this work: root and app READMEs; backend API, database architecture, security, deployment readiness, dependency inventory, release checklist, and this progress record.
 
 ## Important decisions
 

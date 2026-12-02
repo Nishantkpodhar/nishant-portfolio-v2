@@ -412,6 +412,18 @@ test("mounted API requires configured authentication and keeps public reads avai
     const health = await fetch(`${baseUrl}/health`);
     assert.equal(health.status, 200);
 
+    const version = await fetch(`${baseUrl}/version`);
+    assert.equal(version.status, 200);
+    assert.deepEqual(await version.json(), {
+      success: true,
+      message: "Version information",
+      data: {
+        applicationName: env.APP_NAME,
+        apiVersion: "v1",
+        environment: env.NODE_ENV,
+      },
+    });
+
     const admin = await fetch(`${baseUrl}/admin/skills`);
     if (env.AUTH_ACCESS_TOKEN_SECRET) {
       assert.equal(admin.status, 401);

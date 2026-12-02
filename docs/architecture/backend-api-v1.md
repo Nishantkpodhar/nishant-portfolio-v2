@@ -49,7 +49,7 @@ user management.
 
 | Method | Path | Behavior |
 |---|---|---|
-| `GET` | `/{resource}` | List records. Supports `page` (default 1), `limit` (default 20, max 100), `sortBy`, `sortOrder` (`asc`/`desc`), and supported resource filters (`status`, `language_id`, `slug`, `key`, `resourceType`, `search`). |
+| `GET` | `/{resource}` | List records. Supports `page` (default 1), `limit` (default 20, max 100), `sortBy`, `sortOrder` (`asc`/`desc`), and supported resource filters (`status`, `language_id`, `slug`, `key`, `resourceType`, `search`). Messages additionally support inclusive UTC `from`/`to` dates. |
 | `POST` | `/{resource}` | Create a record. Publishable content is always created as `draft`; Media creation is only available through the verified upload flow below. |
 | `GET` | `/{resource}/:id` | Retrieve by 24-character MongoDB document ID. |
 | `PATCH` | `/{resource}/:id` | Update a draft. On published content, stage validated changes without changing the public version. |
@@ -61,8 +61,20 @@ user management.
 | `POST` | `/{content}/:id/draft` | Save/restore as draft, applying staged edits and clearing publication metadata. |
 
 The publishing action routes apply to About, Skills, Experiences, Projects,
-Settings, and Media. Messages support ordinary CRUD and `status` filtering;
-their inbox statuses are `unread`, `read`, and `archived`.
+Settings, and Media. Contact messages support protected read/update/delete
+operations and `status` filtering with `new`, legacy `unread`, `read`,
+`replied`, and `archived` states. Filtering by `new` includes old `unread`
+records.
+
+### Visitor analytics
+
+`GET /api/v1/admin/analytics/overview` is protected by the same Admin session,
+origin, and no-store middleware as other Admin APIs. Supported query values:
+`range=today|yesterday|7d|30d|custom` (default `7d`), optional custom UTC
+`from`/`to` dates (inclusive, maximum 366 days), `countryCode`, `deviceType`,
+`page`, and `limit`. It returns aggregate metrics, daily trends, top pages,
+countries/cities, devices, browsers, operating systems, referrers, and a
+paginated recent-session list.
 
 ### Example: create a draft Skill
 
@@ -171,15 +183,16 @@ existing schema fields (`Project.translations.*.image` and
 | `503` | Authentication is not configured or the database is unavailable. |
 | `500` | Unexpected failure; details and stack traces are not returned. |
 
-## Public read-only API
+## Public content and event APIs
 
-Public endpoints are read-only and use only the Phase 2 `findPublished()`
-query helper. Draft and archived records are excluded in the database query,
-not filtered after retrieval. The requested `language_id` selects exactly one
-translation from the `translations` array, keyed by `language_id`. A missing
-or duplicate matching translation is rejected; the API does not fall back to
-another language. Public serializers allowlist fields and omit MongoDB
-IDs/version keys, publication state/metadata, and staged edits.
+Public content endpoints are read-only and use only the Phase 2
+`findPublished()` query helper. Draft and archived records are excluded in
+the database query, not filtered after retrieval. The requested `language_id`
+selects exactly one translation from the `translations` array, keyed by
+`language_id`. A missing or duplicate matching translation is rejected; the
+API does not fall back to another language. Public serializers allowlist
+fields and omit MongoDB IDs/version keys, publication state/metadata, and
+staged edits.
 
 | Method | Path | Empty state |
 |---|---|---|
@@ -188,6 +201,24 @@ IDs/version keys, publication state/metadata, and staged edits.
 | `GET` | `/api/v1/public/experiences?language_id=en&page=1&limit=50` | Empty `items` and zero totals |
 | `GET` | `/api/v1/public/projects?language_id=en&page=1&limit=50` | Empty `items` and zero totals |
 | `GET` | `/api/v1/public/settings?language_id=en&page=1&limit=50` | Empty `items` and zero totals |
+
+The public write endpoints are limited to contact persistence and
+consent-gated page-view recording:
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/api/v1/public/contact` | Validate and persist a Message. Requires a UUID `Idempotency-Key` header; repeated keys return the prior persistence result without inserting another document. |
+| `POST` | `/api/v1/public/analytics/page-view` | Store an event UUID, visitor/session UUIDs, localized path/title, optional referrer, and coarse request metadata. Duplicate event IDs are idempotent. |
+
+The Portfolio server forwards contact submissions only after form submission.
+The backend normalizes email and stores no raw IP. Resend is optional
+Portfolio-server notification after persistence; email failure does not undo a
+persisted message. Visitor tracking is opt-in in the Portfolio UI, respects Do
+Not Track/Global Privacy Control, and can be revoked. Event paths exclude
+query/hash, referrers are reduced to origin, and user-agent values are parsed
+rather than persisted. Optional location enrichment uses a local MaxMind
+database. Analytics retention is manual; no TTL index or automated cleanup is
+configured.
 
 `language_id` accepts only `en`, `hi`, `de`, `fr`, or `es` and defaults to
 `en`. List endpoints include the selected `language_id` on each translated

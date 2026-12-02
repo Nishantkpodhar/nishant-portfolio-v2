@@ -21,9 +21,9 @@ or publication dates.
 
 No separate CMS requirements document existed. Portfolio content fields are
 derived from the migrated data. The User model supports Phase 6 admin
-authentication. Messages remain metadata-only with respect to the public
-contact form; Media stores Cloudinary metadata from the Phase 7 verified upload
-workflow.
+authentication. Public contact submissions now persist as Message documents;
+visitor analytics uses separate session and page-view collections. Media
+stores Cloudinary metadata from the Phase 7 verified upload workflow.
 
 ## Collections
 
@@ -36,8 +36,10 @@ workflow.
 | `Setting` | Keyed localized portfolio UI settings: navigation, section layout/order/visibility, contact section, and footer. |
 | `User` | Display name, normalized unique email, hidden bcrypt password hash, active/disabled state, initial-bootstrap marker, and login/password-change timestamps. |
 | `AuthSession` | Admin refresh-session ID, user reference, hidden SHA-256 refresh-token hash, absolute expiry, revocation timestamp, and last-used timestamp. |
-| `Message` | Name, normalized email, subject, message, scalar `language_id`, and inbox state (`unread`, `read`, `archived`) matching the current contact payload. Protected Phase 3 admin CRUD exists; the public contact form does not persist messages to MongoDB. |
+| `Message` | Name, normalized email, subject, message, scalar `language_id`, idempotency key (excluded from ordinary selection), optional coarse location, and inbox state (`new`, legacy `unread`, `read`, `replied`, `archived`). The public contact endpoint persists before success. |
 | `Media` | Verified Cloudinary asset/public IDs, HTTPS URL, filename, MIME type, format, resource type, size/dimensions, upload timestamp, and required localized alt text. |
+| `VisitorSession` | Random first-party visitor/session IDs, first/last-seen timestamps, page-view count, last path, parsed browser/OS/device, normalized referrer, and optional coarse location. |
+| `PageView` | Unique event ID, visitor/session IDs, localized path/title/language, parsed browser/OS/device, normalized referrer, optional coarse location, and event timestamp. |
 
 `About`, `Skill`, `Experience`, `Project`, `Setting`, and `Media` use
 `draft | published | archived`. New content defaults to `draft`; publishing
@@ -70,6 +72,11 @@ the public-content helper. A public registration endpoint does not exist.
   one `bootstrapAdmin: true` account.
 - Query indexes: `(status, order)` for ordered Skill/Experience/Project
   listings and `(status, createdAt desc)` for inbox message listings.
+- Message idempotency uses a sparse unique index on `idempotencyKey`; inbox
+  status and creation time support the Admin status/date list filters.
+- Visitor analytics indexes cover unique session/event IDs, visitor/session
+  chronology, page-view dates, paths, countries, and device types. Analytics
+  has no TTL index; retention and deletion are manual by operator decision.
 - Authentication indexes: `(userId, revokedAt)` for session revocation and
   TTL expiry on `AuthSession.expiresAt`.
 - Media indexes: sparse unique indexes on Cloudinary `assetId` and `publicId`
@@ -90,9 +97,9 @@ Production additionally requires `MONGODB_URI` and a random
 `AUTH_ACCESS_TOKEN_SECRET` of at least 32 bytes; without persisted MongoDB
 sessions, admin authentication cannot start.
 
-Run `npm run backend:db:check` after configuring an authorized Atlas URI to
+Run `npm run backend:db:check` after configuring an authorized MongoDB URI to
 perform a read-only connectivity diagnostic. It selects the configured
-database, verifies the nine registered models, performs `findOne()` reads
+database, verifies the eleven registered models, performs `findOne()` reads
 without printing documents, and compares schema indexes with existing
 collections. Mongoose `autoCreate` and `autoIndex` are disabled for this
 standalone process, so the diagnostic cannot create collections or indexes.

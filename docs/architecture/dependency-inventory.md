@@ -91,6 +91,17 @@ SHA-256 hashing. Session state is persisted in the existing Mongoose backend.
 No Cloudinary package or secret is included in the Admin or Portfolio browser
 bundles. Uploads use signed server parameters and browser-to-Cloudinary transfer.
 
+## Backend offline GeoIP dependency
+
+| Package | Manifest version | Workspace/use |
+|---|---:|---|
+| `maxmind` | `^5.1.1` | `apps/backend`; optional local MaxMind database reader for coarse city/country enrichment without sending visitor IPs to an external service. |
+
+The database path is server-only `GEOIP_DATABASE_PATH`. The package does not
+include a GeoIP data file; operators must obtain and manage a licensed local
+database themselves. Location enrichment is unavailable when the path is
+unset, and lookup failure does not block contact or analytics persistence.
+
 The language-ID data-contract migration changed no dependencies or package
 versions.
 
@@ -118,7 +129,8 @@ Existing destination versions were retained for Next.js `16.4.6`, React / React 
 | Locale routing/translations | `next-intl` + `src/i18n/{routing,request,navigation}.ts`, `src/proxy.ts`, `src/messages/*.json` |
 | Portfolio data state | `@reduxjs/toolkit`, `react-redux`, `portfolioApi`, `rootReducer`, store provider/hooks |
 | HTTP adapter and portfolio data access | `axios`, `src/lib/api/*`, `src/features/portfolio/portfolioApi.ts` |
-| Contact email delivery | `resend`, `src/app/api/contact/route.ts` |
+| Contact persistence / notification | `apps/backend` public contact route / `resend` optional notification from `src/app/api/contact/route.ts` |
+| Consent-based visitor analytics | Local Portfolio consent tracker and BFF; backend analytics service; optional `maxmind` offline lookup |
 | Icons | `lucide-react` |
 | Styling | `tailwindcss` and `@tailwindcss/turbopack` 4.3.3 |
 | Lint/type checking | `eslint`, `eslint-config-next`, `typescript`, type packages |

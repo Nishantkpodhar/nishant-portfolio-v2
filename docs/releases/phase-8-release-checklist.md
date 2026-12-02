@@ -7,6 +7,11 @@ operational prerequisites below are resolved.** No deployment was performed.
 
 - [x] Backend, Admin, and Portfolio TypeScript checks, ESLint, tests, and
   production builds passed during Phase 8.
+- [x] Post-audit contact persistence, Admin inbox, and opt-in visitor analytics
+  follow-up: backend 55 tests, Admin 38 tests, Portfolio 16 tests; all three
+  typechecks, lint runs, and production builds passed.
+- [x] `npm audit --workspaces --include-workspace-root` was rerun after the
+  follow-up and reported zero vulnerabilities.
 - [x] `npm audit --workspaces --include-workspace-root` reported zero
   vulnerabilities.
 - [x] Static review covered authentication/session handling, Admin BFF,
@@ -24,9 +29,10 @@ operational prerequisites below are resolved.** No deployment was performed.
   details.
 - [x] Available offline auth, publishing, media, Admin BFF, contact, locale,
   and portfolio response tests passed.
-- [x] No real local `.env` files or service credentials were present. Scans of
-  the Admin and Portfolio client bundles found no backend-only secret-variable
-  names.
+- [x] The Phase 8 environment scan found no local service credentials at that
+  time. A local ignored backend environment file was configured later for
+  local MongoDB use; no secret values are recorded here. Scans of the Admin
+  and Portfolio client bundles found no backend-only secret-variable names.
 
 ## Blocked or required before release
 
@@ -82,3 +88,7 @@ Phase 8 local validation and audit documentation are complete. Production
 readiness remains **NO-GO** until live integrations, public contact rate
 limiting, production configuration, backups/monitoring, and required E2E checks
 are completed by an authorized operator.
+
+The post-audit contact/analytics follow-up was verified with mocked/offline
+tests and production builds only. This follow-up did not connect to MongoDB,
+send email, call Cloudinary, create database records, or deploy.

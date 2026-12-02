@@ -10,8 +10,11 @@ portfolio APIs for admin writes.
 2. Set `MONGODB_URI` to the private database URI and set
    `AUTH_ACCESS_TOKEN_SECRET` to a generated random value of at least 32 bytes.
    For example, generate one with `openssl rand -base64 48`.
-3. Keep `CORS_ORIGINS` set to the exact local origins
-   `http://localhost:3000,http://localhost:3001`.
+3. Keep `CORS_ORIGINS` set to the exact origins used by the local apps. For the
+   default Portfolio (`:3000`) and Admin (`:3001`) setup, use
+   `http://localhost:3000,http://localhost:3001`. If another project already
+   uses `:3000`, follow the alternate ports in the root README
+   (Portfolio `:3001`, Admin `:3101`) and allow those two origins instead.
 4. Copy `apps/admin/.env.example` to `apps/admin/.env.local`; configure
    `BACKEND_API_BASE_URL` if the backend is not at `http://localhost:4000`.
 5. Start the backend and create the initial admin account:
@@ -23,14 +26,16 @@ portfolio APIs for admin writes.
 
    The bootstrap command requires an interactive terminal and asks for the
    password without echoing it. It can provision only the first account.
-6. In another terminal, start the Admin app:
+6. In another terminal, start the Admin app on port 3001:
 
    ```sh
    PORT=3001 npm run admin:dev
    ```
 
-Open [http://localhost:3001/admin](http://localhost:3001/admin). Unauthenticated
-users are redirected to `/admin/login`. The root path `/` redirects to `/admin`.
+Open [http://localhost:3001/admin](http://localhost:3001/admin).
+Unauthenticated users are redirected to `/admin/login`. The Admin root path
+`/` redirects to `/admin`; localized portfolio paths such as `/en` are served
+by the Portfolio app, not Admin.
 
 ## Routes and modules
 
