@@ -17,8 +17,9 @@ The backend rejects production configurations containing HTTP origins.
 
 For media operations, also set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`,
 `CLOUDINARY_API_SECRET`, and `CLOUDINARY_FOLDER`. The API secret is backend
-only. If contact delivery is enabled, set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`,
-and `CONTACT_FROM_EMAIL` on the Portfolio server only.
+only. `GEOIP_DATABASE_PATH` is optional and should point to a locally managed
+MaxMind City database if coarse location enrichment is approved. No external
+GeoIP service is used.
 
 ### Admin
 
@@ -31,7 +32,10 @@ Run the Admin over HTTPS so its Secure, HttpOnly session cookies are sent.
 Set server-only `BACKEND_API_BASE_URL` to the backend HTTPS origin and
 `NEXT_PUBLIC_SITE_URL` to the public Portfolio HTTPS origin. The metadata,
 canonical links, robots file, and sitemap derive from this site URL. Configure
-`NEXT_PUBLIC_CONTACT_EMAIL` only if it is intended to be public.
+`NEXT_PUBLIC_CONTACT_EMAIL` only if it is intended to be public. Resend is
+optional; set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`
+on the Portfolio server only if email notifications are desired. Contact
+Message persistence requires the backend database independently of Resend.
 
 ## Build and launch
 
@@ -67,14 +71,10 @@ compatible Node.js runtimes. Use the checked-in workspace lockfile and Node.js
    a local `.env` file into an image or client bundle.
 3. Configure HTTPS and exact origins for the Admin, Portfolio, and backend.
    The Admin BFF carries authentication cookies server-to-server.
-4. Configure `TRUST_PROXY_HOPS` to the exact verified Render/backend proxy
-   chain. Never set Express `trust proxy` to `true` or infer client IP from an
-   arbitrary forwarded header. Review the Portfolio-to-Backend source-IP path:
-   contact requests may share the BFF egress IP until a trusted forwarding
-   chain is verified.
-5. Confirm the MongoDB-backed quotas (login 5/15m/IP, contact 5/hour/IP,
-   public API 100/min/IP, Admin API 120/min/user) and monitor store failures.
-6. Provision the initial Admin through the interactive backend CLI in a
+4. Configure a shared/edge rate limit for backend authentication before
+   horizontally scaling. Apply platform-level limits to contact and analytics
+   ingestion; Portfolio BFF requests share a backend-visible source address.
+5. Provision the initial Admin through the interactive backend CLI in a
    controlled one-off environment. Do not use the CLI against production
    without an approved operator and a verified target database.
 7. Configure Cloudinary and Resend only if those features are enabled. Verify
@@ -85,17 +85,20 @@ compatible Node.js runtimes. Use the checked-in workspace lockfile and Node.js
 9. Test rollback and recovery, including restoring MongoDB backups and
    disabling/revoking an Admin account. No database migration or production
    seed is automatic.
+9. Approve an analytics privacy notice, consent implementation, and manual
+   retention/deletion schedule. Analytics collections intentionally have no
+   TTL index or automated cleanup.
 
 ## Deployment blockers
 
 - Live MongoDB, Cloudinary, and Resend integration checks have not been run.
 - No production domains, Render service, secret-manager values, backup
   policy, monitoring setup, or rollback procedure have been supplied.
-- The trusted proxy hop count and Portfolio-to-Backend client-IP path must be
-  verified before interpreting per-IP quotas as per-visitor limits.
-- Analytics TTL index creation and asynchronous expiry behavior must be
-  verified in the target MongoDB deployment. Messages and CMS content are not
-  subject to TTL deletion.
+- Contact endpoint edge rate limiting must be configured and verified before
+  production contact collection or optional email delivery is enabled.
+- Manual analytics retention/deletion ownership and schedule are not defined.
+- The backend's built-in auth rate limiter is process-local; use shared or edge
+  enforcement for multiple instances.
 - Lighthouse or equivalent production performance measurements have not been
   run. Production configuration and real published content are needed for a
   representative measurement.

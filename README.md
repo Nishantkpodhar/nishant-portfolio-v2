@@ -344,169 +344,66 @@ In another terminal:
 PORT=3001 npm run admin:dev
 ```
 
-Open [http://localhost:3001/admin/login](http://localhost:3001/admin/login).
-Protected dashboard access requires a provisioned Admin account and working
-MongoDB-backed auth. Unauthenticated `/admin` requests redirect to login.
+The Admin app uses a same-origin server BFF and verifies the backend session
+server-side before rendering protected routes. Access and refresh tokens are
+HttpOnly cookies; browser JavaScript never receives or stores them. The
+backend authenticates every admin API request in development and production.
+The Messages workspace supports search, status/date filters, read/replied/
+archive actions, and a detail view. `/admin/analytics` shows aggregated visitor
+reporting only after opt-in; Do Not Track and Global Privacy Control disable
+tracking. Raw IP addresses are not persisted, and analytics data uses manual
+retention (no automatic TTL deletion).
+Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
+`CLOUDINARY_API_SECRET` only in the backend environment for media operations.
+The secret never reaches the browser; media upload and deletion remain
+unavailable until Cloudinary and MongoDB are configured.
+See
+[Admin Dashboard setup](./apps/admin/README.md) and
+[Admin architecture](./docs/architecture/admin-dashboard.md) and
+[media architecture](./docs/architecture/media-architecture.md).
 
-## 24. Running All Applications
+## Portfolio public API integration
 
-There is no root “run all” script. Start three terminals in dependency order:
+The portfolio server proxies and composes only the backend's published public
+About, Skills, Experiences, Projects, and `portfolio-ui` Settings endpoints.
+Configure `BACKEND_API_BASE_URL` in `apps/portfolio/.env.local` (defaults to
+`http://localhost:4000`). The server-to-server fetches and responses are
+uncached; the browser never calls admin APIs or accesses MongoDB. No mock
+fallback is used. Because seed records are drafts, publish the required About
+and Settings records before expecting portfolio content.
+See [portfolio integration documentation](./docs/architecture/api-integration.md)
+and the [portfolio README](./apps/portfolio/README.md).
 
-```text
-1. MongoDB available and backend environment configured
-2. npm run backend:dev             # :4000
-3. npm run dev                     # Portfolio :3000
-4. PORT=3001 npm run admin:dev     # Admin :3001
-```
+## Migration status
 
-`CORS_ORIGINS` must include the exact browser origins used by Admin and
-Portfolio. Stop each process with Ctrl+C in its terminal.
+The portfolio application and backend remain separate workspaces. See [PROJECT_PROGRESS.md](./PROJECT_PROGRESS.md)
+for completed work and the current phase status.
 
-```mermaid
-flowchart TD
-  Env[Configure MongoDB and backend secrets] --> Backend[Start backend on :4000]
-  Backend --> Portfolio[Start Portfolio on :3000]
-  Backend --> Admin[Start Admin on :3001]
-  Admin --> Bootstrap[Provision first Admin separately]
-  Portfolio --> Publish[Publish required localized content]
-```
+## Localized CMS data
 
-## 25. Build Instructions
+The Backend, Admin, and Portfolio APIs use `language_id` to select a
+translation. CMS records store localized fields in `translations` arrays, with
+one entry for each of `en`, `hi`, `de`, `fr`, and `es`. The existing
+`portfolio.mock.json` remains an input fixture in its original locale-keyed
+layout; the seed builder validates it and transforms it into the database
+contract. The configured local database target is `nishant_portfolio`. Seed
+dry-run is read-only and reports conflicts before any writes; `--apply` is a
+separate explicit action and must not be used until its dry-run report is
+reviewed. See the [language-ID migration record](./docs/migration/language-id-data-migration.md)
+and [database architecture](./docs/architecture/database-architecture.md).
 
-Build each workspace from the repository root:
+The contact form posts through the Portfolio server to the backend's
+idempotent contact endpoint, which persists a Message before returning
+success. Resend is optional best-effort notification, not the persistence
+layer. The privacy notice gates page-view events to consent; declining removes
+the first-party visitor/session IDs. See the [API contract](./docs/architecture/backend-api-v1.md)
+and [security overview](./docs/security/security-overview.md).
 
-```sh
-npm run backend:build
-npm run build
-npm run admin:build
-```
+## Production readiness
 
-Then start the compiled backend with `npm run backend:start`, Portfolio with
-`npm run start`, and Admin with `PORT=3001 npm run admin:start`. Build output
-does not verify database, Cloudinary, Resend, or production hosting.
-
-## 26. Testing Instructions
-
-```sh
-npm run backend:test
-npm run admin:test
-npm test --workspace=@nishant-portfolio/portfolio
-
-npm run backend:typecheck
-npm run backend:lint
-npm run admin:typecheck
-npm run admin:lint
-npm run typecheck --workspace=@nishant-portfolio/portfolio
-npm run lint --workspace=@nishant-portfolio/portfolio
-```
-
-Tests use offline mocks; no browser E2E runner or coverage threshold is
-configured. Latest audit run: 109 tests passed, and all workspace typecheck,
-lint, and build commands passed. See the
-[test execution report](./docs/TEST_EXECUTION_REPORT.md).
-
-## 27. API Health Checks
-
-- Liveness: `GET http://localhost:4000/api/v1/health`
-- Version: `GET http://localhost:4000/api/v1/version`
-- Public API: `GET http://localhost:4000/api/v1/public/about?language_id=en`
-
-Health is not a database-readiness check and may return 200 without MongoDB.
-Public content endpoints require the database and return published content
-only. Admin endpoints require an authenticated session.
-
-## 28. Troubleshooting
-
-- **Portfolio shows unavailable/empty content:** confirm backend and MongoDB
-  are reachable, check that localized About and `portfolio-ui` Settings data
-  are published, and verify `BACKEND_API_BASE_URL`.
-- **Admin redirects to login:** authenticate with the provisioned account;
-  verify MongoDB, signing secret, and Admin origin configuration.
-- **CORS/origin rejection:** use the exact Admin/Portfolio origin in
-  `CORS_ORIGINS`; no paths or trailing slash.
-- **Media upload unavailable:** configure all Cloudinary backend credentials
-  and allowed folder.
-- **Typecheck reports a deleted route in `.next/types`:** run the workspace
-  production build to regenerate Next.js route types, then rerun typecheck.
-- **MongoDB connection failure:** use `backend:db:check` only against an
-  authorized database; it reports safe error categories without exposing the
-  URI.
-
-## 29. Production Deployment
-
-No deployment manifests or production deployment were verified. Before
-release, configure HTTPS, exact HTTPS CORS origins and server-only secrets,
-provide an approved MongoDB deployment, verify `TRUST_PROXY_HOPS` and the
-Portfolio-to-Backend client-IP path, confirm TTL index creation, and run
-isolated integration/E2E checks. See
-[production readiness](./docs/deployment/production-readiness.md) and the
-[release checklist](./docs/releases/phase-8-release-checklist.md).
-
-## 30. CI/CD
-
-No CI/CD workflow files were found. Test/build/lint/typecheck commands are
-available locally but are not automatically enforced by a repository
-workflow.
-
-## 31. Known Issues
-
-- The prior Critical MongoDB-driver findings have been remediated; `npm audit`
-  reports zero vulnerabilities.
-- MongoDB-backed rate limits aggregate across backend instances. The Portfolio
-  BFF may still make visitors share one backend-observed IP until a trusted
-  client-IP chain is verified.
-- `/api/v1/health` remains liveness-only; `/api/v1/health/ready` checks MongoDB.
-  Analytics TTL indexes are configured but need live deployment verification.
-- Live MongoDB/provider, Admin-authenticated browser, and production hosting
-  paths were not verified in the latest audit.
-
-## 32. Pending Features
-
-Not implemented in this product: AI chatbot, public registration, Admin
-user/role management, multi-tenant school/campus workflows, student/guardian
-portals, attendance, and fee management. These are not implied by the
-portfolio/CMS domain and should not be treated as approved roadmap scope.
-
-## 33. Implementation Status
-
-Portfolio, CMS, backend APIs, authentication, contact persistence, media, and
-analytics are implemented and covered by offline tests/builds. Live
-database/provider behavior and browser E2E remain unverified. The current
-feature-by-feature matrix is in
-[docs/audit/PROJECT_AUDIT.md](./docs/audit/PROJECT_AUDIT.md).
-
-## 34. Roadmap
-
-1. Approve and apply a compatible MongoDB driver/Mongoose security update.
-2. Add an edge/shared rate-limit strategy and document trusted proxy handling.
-3. Approve isolated MongoDB integration and browser E2E test environments.
-4. Define analytics retention, backup, monitoring, and recovery procedures.
-5. Add CI/CD and deployment configuration only after the release/security
-   blockers are resolved and approved.
-
-## 35. Contribution Guidelines
-
-- Preserve the separation between public Portfolio, Admin BFF, and backend.
-- Keep secrets server-side and never add default Admin credentials.
-- Keep changes within the approved portfolio/CMS scope; do not infer school or
-  multi-tenant features from generic audit checklists.
-- Run the relevant workspace tests, typecheck, lint, and build.
-- Do not apply database seed writes, resets, production changes, or dependency
-  migrations without review and approval.
-
-## 36. Further Documentation
-
-- [Current workspace analysis](./docs/audit/PROJECT_AUDIT.md)
-- [Portfolio](./apps/portfolio/README.md), [Admin](./apps/admin/README.md),
-  [Backend](./apps/backend/README.md)
-- [API v1](./docs/architecture/backend-api-v1.md)
-- [API integration](./docs/architecture/api-integration.md)
-- [Database](./docs/architecture/database-architecture.md)
-- [Atlas setup, indexes, retention, environment, and validation](./docs/database/README.md)
-- [Admin architecture](./docs/architecture/admin-dashboard.md)
-- [Media architecture](./docs/architecture/media-architecture.md)
-- [Security](./docs/security/security-overview.md)
-- [Testing strategy](./docs/TESTING_STRATEGY.md) and
-  [latest execution report](./docs/TEST_EXECUTION_REPORT.md)
-- [Migration records](./docs/migration/language-id-data-migration.md)
-- [Production readiness](./docs/deployment/production-readiness.md)
+Phase 8 validation and deployment review are recorded in the
+[production readiness guide](./docs/deployment/production-readiness.md),
+[security overview](./docs/security/security-overview.md), and
+[release checklist](./docs/releases/phase-8-release-checklist.md). No deployment
+was performed. Live MongoDB, Cloudinary, and email-provider checks remain
+blocked until credentials and isolated test services are configured.

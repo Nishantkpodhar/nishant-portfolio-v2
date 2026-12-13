@@ -22,11 +22,10 @@ Seed data contains existing content only; it does not generate translations
 or publication dates.
 
 No separate CMS requirements document existed. Portfolio content fields are
-derived from the migrated data. The User model supports administrator authentication. The public contact
-workflow persists validated Messages before reporting success, with an
-idempotency key preventing duplicate writes. Media stores Cloudinary metadata
-from the verified upload workflow. Visitor analytics uses separate PageView
-and VisitorSession collections.
+derived from the migrated data. The User model supports Phase 6 admin
+authentication. Public contact submissions now persist as Message documents;
+visitor analytics uses separate session and page-view collections. Media
+stores Cloudinary metadata from the Phase 7 verified upload workflow.
 
 ## Collections
 
@@ -39,14 +38,10 @@ and VisitorSession collections.
 | `Setting` | Keyed localized portfolio UI settings: navigation, section layout/order/visibility, contact section, and footer. |
 | `User` | Display name, normalized unique email, hidden bcrypt password hash, active/disabled state, initial-bootstrap marker, and login/password-change timestamps. |
 | `AuthSession` | Admin refresh-session ID, user reference, hidden SHA-256 refresh-token hash, absolute expiry, revocation timestamp, and last-used timestamp. |
-| `Message` | Name, normalized email, subject, message, scalar `language_id`, inbox state (`new`, legacy `unread`, `read`, `replied`, `archived`), unique sparse idempotency key, coarse optional location, and read/reply/archive timestamps. The public contact route persists the record before success. |
+| `Message` | Name, normalized email, subject, message, scalar `language_id`, idempotency key (excluded from ordinary selection), optional coarse location, and inbox state (`new`, legacy `unread`, `read`, `replied`, `archived`). The public contact endpoint persists before success. |
 | `Media` | Verified Cloudinary asset/public IDs, HTTPS URL, filename, MIME type, format, resource type, size/dimensions, upload timestamp, and required localized alt text. |
-| `VisitorSession` | UUID visitor/session IDs, first/last-seen dates, return-visitor flag, page-view count, last path/referrer, coarse optional location, parsed browser/OS, and device type. |
-| `PageView` | Unique event UUID, visitor/session UUIDs, path/title/referrer, coarse optional location, parsed browser/OS/device, and `language_id`. |
-| `RateLimitCounter` | HMAC-hashed logical bucket ID, atomic hit count, and window expiry for shared rate limiting. |
-
-There are 12 registered Mongoose models, including the content/auth/analytics
-models above and `RateLimitCounter`. The read-only diagnostic checks all 12.
+| `VisitorSession` | Random first-party visitor/session IDs, first/last-seen timestamps, page-view count, last path, parsed browser/OS/device, normalized referrer, and optional coarse location. |
+| `PageView` | Unique event ID, visitor/session IDs, localized path/title/language, parsed browser/OS/device, normalized referrer, optional coarse location, and event timestamp. |
 
 `About`, `Skill`, `Experience`, `Project`, `Setting`, and `Media` use
 `draft | published | archived`. New content defaults to `draft`; publishing
@@ -79,10 +74,13 @@ the public-content helper. A public registration endpoint does not exist.
   one `bootstrapAdmin: true` account.
 - Query indexes: `(status, order)` for ordered Skill/Experience/Project
   listings and `(status, createdAt desc)` for inbox message listings.
-- Message idempotency uses a unique sparse index on `idempotencyKey`.
-- Authentication indexes: unique normalized User email, a partial unique
-  index for the one bootstrap Admin, `(userId, revokedAt)` for session
-  revocation, and TTL expiry on `AuthSession.expiresAt`.
+- Message idempotency uses a sparse unique index on `idempotencyKey`; inbox
+  status and creation time support the Admin status/date list filters.
+- Visitor analytics indexes cover unique session/event IDs, visitor/session
+  chronology, page-view dates, paths, countries, and device types. Analytics
+  has no TTL index; retention and deletion are manual by operator decision.
+- Authentication indexes: `(userId, revokedAt)` for session revocation and
+  TTL expiry on `AuthSession.expiresAt`.
 - Media indexes: sparse unique indexes on Cloudinary `assetId` and `publicId`
   support idempotent confirmation, duplicate detection, and safe deletion
   while retaining compatibility with older metadata records.
@@ -114,18 +112,15 @@ Production additionally requires `MONGODB_URI` and a random
 `AUTH_ACCESS_TOKEN_SECRET` of at least 32 bytes; without persisted MongoDB
 sessions, admin authentication cannot start.
 
-Run `npm run backend:db:check` after configuring an authorized URI to perform
-a read-only connectivity diagnostic. It selects the configured database,
-inventories collections and indexes, verifies the 12 registered models,
-performs `findOne()` reads without printing documents, and compares schema
-indexes with actual indexes. Optional `--check-duplicates` and
-`--check-ttl-fields` scans are bounded and read-only. The separate
-`npm run backend:db:indexes` command plans schema indexes without writes;
-`--apply --confirm-database <name>` is the explicit index-build operation and
-missing TTL indexes require `--allow-ttl-indexes`. See
-[`docs/database/validation.md`](../database/validation.md). The check
-suppresses raw error messages and classifies common DNS, network, TLS,
-authentication, and permission errors. It exits before connecting when
+Run `npm run backend:db:check` after configuring an authorized MongoDB URI to
+perform a read-only connectivity diagnostic. It selects the configured
+database, verifies the eleven registered models, performs `findOne()` reads
+without printing documents, and compares schema indexes with existing
+collections. Mongoose `autoCreate` and `autoIndex` are disabled for this
+standalone process, so the diagnostic cannot create collections or indexes.
+Missing collections/indexes are reported as incomplete and are not repaired.
+The command suppresses raw error messages and classifies common DNS, network,
+TLS, authentication, and permission errors. It exits before connecting when
 `MONGODB_URI` is unset.
 
 Set Atlas cluster access and database-user credentials outside source control.

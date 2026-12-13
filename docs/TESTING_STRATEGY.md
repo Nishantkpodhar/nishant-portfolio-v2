@@ -113,11 +113,9 @@ HTML/LCOV report or threshold is configured.
 Existing offline tests exercise authentication/session rotation, cookies,
 origin checks, BFF route allowlists, response redaction, publishing isolation,
 media verification/deletion safeguards, contact validation, and analytics
-privacy fields. Follow-up tests cover atomic rate-counter concurrency, logical
-window reset, route quotas, `Retry-After`, store failures, proxy-chain IP
-selection, TTL index scope, and liveness/readiness semantics. These tests use
-an in-memory atomic fake and do not verify live MongoDB counter pipelines,
-index creation, or TTL monitor timing.
+privacy fields. The broader security overview also records operational limits:
+process-local rate limits, health being a liveness check, and manual analytics
+retention.
 
 No E2E/browser runner or E2E script is configured in the workspaces. Playwright
 is not a direct workspace test dependency. Do not add a browser framework as
@@ -128,8 +126,7 @@ publishing, localized rendering, contact, and consent behavior.
 ## Known limitations
 
 - Unit and mocked integration tests do not establish live MongoDB persistence,
-  atomic pipeline behavior across processes, TTL monitor timing, Cloudinary
-  behavior, or email delivery.
+  Cloudinary behavior, email delivery, or multi-instance rate limiting.
 - Admin view tests inspect selected components/helpers, not a full browser
   session, responsive layout, hydration, or console output.
 - Portfolio tests validate data composition and metadata, not visual layout,

@@ -34,15 +34,15 @@ in the executed suites; most candidate cases were not run as individual cases.
 
 | ID | Test title | Actual result / status | Method | Related test file |
 |---|---|---|---|---|
-| TC-B001 | Backend starts successfully with valid configuration | Local process start without MongoDB and liveness/version smoke tests: PASS; production/MongoDB startup not verified | Local smoke | `docs/audit/PHASE-3-BACKEND-DEPLOYMENT-REPORT.md` |
+| TC-B001 | Backend starts successfully with valid configuration | Build and mounted-app tests pass; process startup not exercised: NOT IMPLEMENTED | Automated build only | — |
 | TC-B002 | Backend handles missing optional configuration safely | Optional service configuration is partially covered; full missing-config startup scenario not run: NOT IMPLEMENTED | Automated partial | `apps/backend/src/media.test.ts` |
-| TC-B003 | Health endpoint returns HTTP 200 | HTTP 200 asserted in tests and local smoke: PASS | Automated + local smoke | `apps/backend/src/health.test.ts`; `docs/audit/PHASE-3-BACKEND-DEPLOYMENT-REPORT.md` |
-| TC-B004 | Version endpoint returns correct application information | HTTP 200 and complete configured response asserted; local smoke: PASS | Automated + local smoke | `apps/backend/src/api.test.ts`; `docs/audit/PHASE-3-BACKEND-DEPLOYMENT-REPORT.md` |
+| TC-B003 | Health endpoint returns HTTP 200 | HTTP 200 asserted: PASS | Automated | `apps/backend/src/api.test.ts` |
+| TC-B004 | Version endpoint returns correct application information | HTTP 200 and complete configured response asserted: PASS | Automated | `apps/backend/src/api.test.ts` |
 | TC-B005 | Unknown endpoint returns HTTP 404 | No mounted unknown-route assertion in this run: NOT IMPLEMENTED | Not run | — |
 | TC-B006 | Invalid JSON returns HTTP 400 | No mounted malformed-JSON assertion in this run: NOT IMPLEMENTED | Not run | — |
 | TC-B007 | Unsupported HTTP methods are handled correctly | No method-matrix test: NOT IMPLEMENTED | Not run | — |
-| TC-B008 | CORS allows configured origins | Approved origin and explicit preflight method/header policy asserted: PASS | Automated | `apps/backend/src/cors.test.ts` |
-| TC-B009 | CORS rejects unauthorized origins according to configuration | Unconfigured origin receives no allow-origin header: PASS | Automated | `apps/backend/src/cors.test.ts` |
+| TC-B008 | CORS allows configured origins | No standalone allow-origin assertion: NOT IMPLEMENTED | Not run | — |
+| TC-B009 | CORS rejects unauthorized origins according to configuration | No standalone reject-origin assertion: NOT IMPLEMENTED | Not run | — |
 | TC-B010 | Security headers are present | Headers appeared in test-server logs but were not asserted: NOT IMPLEMENTED | Not run | — |
 | TC-B011 | Unexpected server errors use the standard error response | Known/unexpected error mapping and safe response asserted: PASS | Automated | `apps/backend/src/api.test.ts` |
 | TC-B012 | Graceful shutdown closes the database connection | No process/database lifecycle test: BLOCKED | Not run; isolated DB needed | — |
@@ -183,10 +183,8 @@ in the executed suites; most candidate cases were not run as individual cases.
 | TC-AUTH024 | Protected APIs reject invalid tokens | Auth middleware rejects invalid sessions/tokens: PASS | Automated | `apps/backend/src/auth.test.ts` |
 | TC-AUTH025 | Cookie flags are correct | HttpOnly, SameSite, production Secure behavior asserted: PASS | Automated | `apps/backend/src/auth.test.ts` |
 | TC-AUTH026 | Origin and CSRF protections work | Mutation-origin protections tested: PASS | Automated | `apps/backend/src/auth.test.ts`, `apps/admin/src/lib/server/adminProxyCore.test.ts` |
-| TC-AUTH027 | Login enforces five attempts per IP per 15 minutes | Fifth attempt succeeds through auth and sixth is 429 with `Retry-After`: PASS | Automated | `apps/backend/src/auth.test.ts` |
+| TC-AUTH027 | Rate limiting protects login endpoints | Repeated login attempts are rate limited: PASS | Automated | `apps/backend/src/auth.test.ts` |
 | TC-AUTH028 | Tokens and credentials are never logged | Error logger omits request messages/stack; token-specific log scan not run: PASS (logger behavior) | Automated | `apps/backend/src/logger.test.ts` |
-| TC-AUTH029 | Authenticated Admin API enforces 120 requests per user per minute | 120 requests succeed and the next is 429 with `Retry-After`: PASS | Automated | `apps/backend/src/auth.test.ts` |
-| TC-AUTH030 | Rate-limit middleware fails closed when the store is unavailable | Store outage returns safe 503 before the protected handler: PASS | Automated | `apps/backend/src/rate-limit.test.ts` |
 
 ## Phase 7 — Cloudinary media
 
@@ -221,8 +219,6 @@ in the executed suites; most candidate cases were not run as individual cases.
 | TC-DEP008 | All health checks behave correctly | Backend health endpoint asserted; deployed health checks not: PASS (local endpoint) | Automated | `apps/backend/src/api.test.ts` |
 | TC-DEP009 | Application can start with documented production configuration | No production-configured startup: BLOCKED | Not run | — |
 | TC-DEP010 | No secrets are present in tracked files or client bundles | No fresh tracked/client-bundle scan run: NOT IMPLEMENTED | Not run | — |
-| TC-DEP011 | Readiness distinguishes MongoDB connectivity from liveness | `/health` remains UP and `/health/ready` returns 503 when DB unavailable: PASS | Automated | `apps/backend/src/health.test.ts` |
-| TC-DEP012 | Trusted proxy count cannot be bypassed with arbitrary XFF | Trusted hop selects the closest forwarded IP; disabled trust ignores XFF: PASS | Automated | `apps/backend/src/rate-limit.test.ts` |
 
 ## Phase 9 — Contact and messages
 
@@ -236,8 +232,6 @@ in the executed suites; most candidate cases were not run as individual cases.
 | TC-CONTACT006 | Message is persisted in MongoDB | Persistence ordering is tested through mocks; MongoDB not used: PASS (mocked boundary) | Automated | `apps/portfolio/src/app/api/contact/route.test.ts`, `apps/backend/src/public-routes.test.ts` |
 | TC-CONTACT007 | Success response occurs only after persistence | Persistence-before-success behavior asserted: PASS | Automated | `apps/portfolio/src/app/api/contact/route.test.ts` |
 | TC-CONTACT008 | MongoDB failure returns a safe error | Backend failure does not report success: PASS | Automated | `apps/portfolio/src/app/api/contact/route.test.ts` |
-| TC-CONTACT025 | Contact quota is five requests per observed IP per hour | Five submissions persist; sixth is 429; persistence is not called again: PASS | Automated | `apps/backend/src/public-routes.test.ts` |
-| TC-CONTACT026 | Contact rate limit preserves `Retry-After` through the BFF | Valid upstream retry header is forwarded with the safe 429 response: PASS | Automated | `apps/portfolio/src/app/api/contact/route.test.ts` |
 | TC-CONTACT009 | Duplicate submission handling works | Repeated same-key contact request not asserted: NOT IMPLEMENTED | Not run | — |
 | TC-CONTACT010 | Loading state works | Browser form interaction not tested: BLOCKED | Not run; no E2E runner | — |
 | TC-CONTACT011 | Success message appears after persistence | Browser form interaction not tested: BLOCKED | Not run; no E2E runner | — |
@@ -280,9 +274,7 @@ in the executed suites; most candidate cases were not run as individual cases.
 | TC-VIS019 | Unauthorized analytics access is rejected | Shared authenticated admin protections exercised; analytics endpoint-specific denial not: PASS (shared auth) | Automated | `apps/backend/src/auth.test.ts`, `apps/admin/src/lib/server/adminProxyCore.test.ts` |
 | TC-VIS020 | Analytics failures do not break portfolio navigation | Analytics proxy fails closed; browser navigation not run: PASS (route boundary) | Automated | `apps/portfolio/src/app/api/analytics/page-view/route.test.ts` |
 | TC-VIS021 | Analytics opt-out is respected | Consent component/browser storage behavior not tested: BLOCKED | Not run; no E2E runner | — |
-| TC-VIS022 | Retention policy is tested without deleting real data | PageView and VisitorSession have 90-day TTL indexes; Message/CMS schemas have no TTL index: PASS (schema-level; live expiry not verified) | Automated | `apps/backend/src/models.test.ts` |
-| TC-VIS023 | Public API quota covers 100 requests per observed IP per minute | First 100 requests are admitted and the 101st is 429: PASS | Automated | `apps/backend/src/public-routes.test.ts` |
-| TC-VIS024 | Page-view BFF preserves rate-limit retry timing | Valid upstream `Retry-After` is returned with HTTP 429: PASS | Automated | `apps/portfolio/src/app/api/analytics/page-view/route.test.ts` |
+| TC-VIS022 | Retention policy is tested without deleting real data | Manual retention is documented; no retention test exists: NOT IMPLEMENTED | Not run | — |
 
 ## Phase 11 — AI chatbot
 

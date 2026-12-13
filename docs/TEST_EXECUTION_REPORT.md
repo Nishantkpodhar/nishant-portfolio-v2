@@ -108,44 +108,17 @@ as a failure.
 
 ## Security findings and remaining risks
 
-The initial audit identified process-local rate limits, liveness-only health,
-and manual analytics retention. The follow-up hardening and its remaining live
-deployment verification are summarized below. This audit did not conduct a
-penetration test or independently verify production controls.
+The existing [security overview](./security/security-overview.md) identifies
+process-local contact/page-view and authentication rate limits, liveness-only
+health semantics, and manual analytics retention. This audit did not conduct
+a penetration test or independently verify those operational controls.
 
-No Critical or High application issue was found in the executed offline test
-run; that statement does not include dependency advisories. This is not a
-security certification. Live integration and deployment risks remain until
+No Critical or High issue was found in the executed offline tests. This is not
+a security certification. Live integration and deployment risks remain until
 the release prerequisites in
 [`deployment/production-readiness.md`](./deployment/production-readiness.md)
 and [`releases/phase-8-release-checklist.md`](./releases/phase-8-release-checklist.md)
 are completed.
-
-## Revalidation on 2026-12-13
-
-The three workspace test suites were rerun with the repository scripts:
-
-| Workspace | Tests passed | Failed |
-|---|---:|---:|
-| Backend | 55 | 0 |
-| Admin | 38 | 0 |
-| Portfolio | 16 | 0 |
-| **Total** | **109** | **0** |
-
-All three workspaces also passed typecheck, lint, and production build. The
-first Portfolio typecheck encountered a stale generated `.next/types` route
-entry for an already-removed empty source page; rebuilding regenerated the
-route types, after which typecheck and lint passed. No source code or
-dependency files were changed for this revalidation.
-
-`npm audit --workspaces --include-workspace-root` exited nonzero and reported
-two Critical findings in the transitive MongoDB driver locked at `6.20.0`
-under Mongoose `8.24.11`. See the current
-[security overview](./security/security-overview.md). No dependency upgrade
-was made because dependency changes are outside this documentation audit.
-
-No live MongoDB diagnostic, seed apply, admin bootstrap, Cloudinary operation,
-Resend delivery, production deployment, or browser E2E was performed.
 
 ## Recommended next steps
 
@@ -156,42 +129,5 @@ Resend delivery, production deployment, or browser E2E was performed.
 3. Decide whether to add a browser E2E framework; if approved, add it as a
    direct development dependency and build tests around isolated test data.
 4. Perform production configuration checks and bundle secret scanning in CI.
-5. Verify the Render proxy hop count, Portfolio BFF client-IP path, TTL index
-   creation, and readiness monitoring before production.
-
-## Phase 1 dependency remediation revalidation
-
-The backend dependency was updated from Mongoose `8.24.11` / MongoDB driver
-`6.20.0` to Mongoose `9.13.4` / driver `7.9.1`. Mongoose 9 type changes and
-deprecated update return options were migrated; model validation tests now use
-the asynchronous validation API.
-
-Post-upgrade results on 2026-12-13:
-
-- Portfolio: 16/16 tests, typecheck, lint, and production build passed.
-- Admin: 38/38 tests, typecheck, lint, and production build passed.
-- Backend: 55/55 tests, typecheck, lint, and production build passed.
-- `npm audit --workspaces --include-workspace-root`: zero vulnerabilities.
-- No live database, provider, or deployment validation was performed.
-
-## Follow-up hardening revalidation
-
-The follow-up implementation adds MongoDB-backed rate limits, explicit proxy
-trust configuration, analytics TTL indexes, and database readiness. The full
-workspace validation was rerun after these changes:
-
-| Workspace | Tests passed | Failed | Typecheck | Lint | Production build |
-|---|---:|---:|---|---|---|
-| Backend | 67 | 0 | PASS | PASS | PASS |
-| Admin | 38 | 0 | PASS | PASS | PASS |
-| Portfolio | 18 | 0 | PASS | PASS | PASS |
-| **Total** | **123** | **0** | **PASS** | **PASS** | **PASS** |
-
-`npm audit --workspaces --include-workspace-root` reports zero vulnerabilities.
-Focused coverage verifies the configured quotas, HMAC-obscured counter keys,
-concurrent increments through an atomic fake, logical expiry/reset, fail-closed
-store errors, `Retry-After`, trusted/untrusted XFF behavior, TTL index scope,
-and readiness/liveness response contracts. No live MongoDB counter-pipeline
-concurrency, TTL monitor timing, Render proxy chain, or provider/deployment
-verification was performed; the in-memory fake is not a substitute for those
-integration checks.
+5. Address edge/shared rate limiting and define analytics retention before
+   production.

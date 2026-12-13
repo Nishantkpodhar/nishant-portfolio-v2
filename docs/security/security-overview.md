@@ -33,25 +33,25 @@
   MIME/extension/size rules, authoritative Cloudinary metadata checks, and
   reference checks before deletion.
 - Contact input is capped at 16 KiB, validated before delivery, HTML-escaped
-  for email content, and provider logs include only an error type.
+  for optional email content, and persisted idempotently before success.
+  Resend is optional best-effort notification; provider logs include only an
+  error type.
+- Visitor analytics is opt-in, respects Do Not Track and Global Privacy
+  Control, supports revocation, and sends only random first-party IDs, a
+  localized path/title, locale, optional referrer, and user-agent for coarse
+  parsing. Raw IP addresses and full user-agent strings are not persisted.
+- Analytics location enrichment uses an optional local MaxMind database. No
+  external GeoIP provider receives visitor addresses. Analytics has no TTL;
+  retention is a manual operational responsibility.
 
 ## Findings and operational limits
 
-The initial `npm audit --workspaces --include-workspace-root` on 2026-12-13
-found advisories in MongoDB Node.js driver `6.20.0`, transitive through
-Mongoose `8.24.11`. Mongoose was upgraded to `9.13.4`, which resolves driver
-`7.9.1`; the current audit reports zero vulnerabilities. The three reviewed
-advisories concern SRV validation redirecting database traffic, timeout
-handling exposing another user's database reply, and OIDC environment
-confusion exposing human-callback bearer tokens:
-[GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c),
-[GHSA-77w5-j825-v4qm](https://github.com/advisories/GHSA-77w5-j825-v4qm), and
-[GHSA-c5cf-gf4q-92vj](https://github.com/advisories/GHSA-c5cf-gf4q-92vj).
-Applicability of the original driver findings depended on connection and
-authentication configuration. The compatibility review covered Mongoose 9's
-documented breaking changes; the codebase's update return options and query
-filter types were migrated, and all workspace checks passed after the upgrade.
-No database schema or API contract was intentionally changed.
+| Severity | Finding | Release action |
+|---|---|---|
+| Moderate | Backend contact/page-view rate limits are process-local. Requests proxied by the Portfolio share the backend-visible source address, so the built-in per-IP limit is not a reliable per-visitor abuse control and can throttle legitimate users together. | Configure and verify edge/platform rate limits; monitor contact volume and optional email provider spend. |
+| Low | Backend login/refresh rate limits use the process-local memory store. Limits do not aggregate across replicas and reset on restart. | Use a shared rate-limit store or edge controls before running multiple backend instances. |
+| Low | `/api/v1/health` is a liveness check and can return HTTP 200 without a usable database. | Configure separate database dependency monitoring/readiness checks; do not treat this route as proof that CMS operations work. |
+| Informational | This audit uses static review, offline tests, and builds; it is not a penetration test or a live provider/database verification. | Complete isolated end-to-end testing and consider an independent security assessment before production. |
 
 | Severity | Finding | Affected location | Release action |
 |---|---|---|---|
@@ -76,8 +76,9 @@ inspected or tested; no penetration test was performed.
   through the deployment platform's secret manager.
 - Keep Cloudinary and Resend credentials server-side. Scan CI artifacts and
   deployment bundles for accidental environment injection.
-- Configure and verify the exact `TRUST_PROXY_HOPS` value before production;
-  database-backed limits aggregate across replicas but may see the Portfolio
-  BFF as the client.
+- Apply platform-level request limits to contact and analytics ingestion and
+  protect Admin login at the edge if running multiple replicas.
+- Publish an accurate analytics consent/privacy notice and define a manual
+  analytics retention/deletion schedule before enabling production collection.
 - Configure backups, alerts, log retention, credential rotation, and a tested
   rollback procedure.

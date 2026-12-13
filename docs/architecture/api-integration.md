@@ -71,7 +71,8 @@ it, and an unavailable backend never falls back to mock content.
 
 ## Contact endpoint
 
-`POST /api/contact` accepts JSON with this shape:
+`POST /api/contact` accepts JSON with this shape and an optional UUID
+`Idempotency-Key` request header (the form supplies a stable key for retries):
 
 ```json
 {
@@ -85,60 +86,59 @@ it, and an unavailable backend never falls back to mock content.
 The route trims and validates the name (1–100 characters), email (valid syntax,
 at most 254 characters), subject (1–150 characters, no line breaks), and
 message (10–5,000 characters). Request bodies are limited to 16 KiB, and
-malformed JSON receives HTTP 400. It creates an idempotency key when the
-caller does not supply a valid UUID, then forwards the submission to the
-backend's `POST /api/v1/public/contact`. The backend persists the Message
-before returning success; duplicate keys do not create another record.
-
-Only after persistence succeeds does the Portfolio route attempt an optional
-Resend notification. Email delivery is best-effort: a provider/configuration
-failure is logged by error type and does not undo a saved message or turn a
-successful persistence response into a failure. Email HTML fields are escaped.
+malformed JSON receives HTTP 400. The route forwards the normalized fields to
+`POST /api/v1/public/contact`; the backend persists the Message before this
+route can return success. A generated idempotency key is used if a caller does
+not send one. Responses use `{ "success": true, "message": "..." }`; no
+message body or database identifiers are returned. Resend is optional
+best-effort email notification after persistence. Email HTML fields are
+escaped, and provider logs include only the error type.
 `Accept-Language` selects localized responses for `en`, `hi`, `de`, `fr`, or
 `es`; unsupported values fall back to English.
 
 | HTTP status | Meaning |
 |---|---|
-| `200` | Backend persistence succeeded (including an idempotent duplicate); the Portfolio route returns this after the backend's `201`/`200`. |
+| `200` | The backend confirmed persistence; email notification may be disabled or may fail. |
 | `400` | The request body or contact details are invalid. |
-| `429` | Backend contact rate limit was reached. |
-| `502` | Backend returned an invalid response. |
-| `503` | Backend/database is unavailable or persistence did not succeed. |
+| `429` | The backend contact rate limit was reached. |
+| `502` | The backend returned an invalid response. |
+| `503` | Backend persistence is unavailable. |
 | `413` | The request body exceeds 16 KiB. |
 
 The localized ContactForm still sends the four fields to `/api/contact`, shows
 the existing loading/success/error messages, resets only after success, and
-retains input after failure. MongoDB applies an atomic limit of 5 contact
-submissions per hour per backend-observed IP; the Portfolio BFF forwards
-`Retry-After` on HTTP 429 responses. Because the BFF makes the server-to-server
-request, visitors behind the same Portfolio egress may share one bucket.
-Confirm the trusted proxy chain before forwarding any client IP; do not trust
-arbitrary client-supplied `X-Forwarded-For`.
+retains input and its idempotency key after failure. Backend Messages start in
+`new` status; retries with the same key return the existing record. The
+backend's process-local public limiter is not a substitute for an edge limit,
+particularly because BFF-originated requests share a backend-visible source
+address. Configure and verify a platform/edge rate limit before public release.
 
 The server-side route uses `resend@6.41.0`. Required server-only variables:
 `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` are required
-together only to enable email notification; all three are optional for message
-persistence. Optional public variables are `NEXT_PUBLIC_CONTACT_EMAIL` and
-`NEXT_PUBLIC_SITE_URL`. Private credentials belong only in the ignored local
-`.env.local`; never expose the Resend key through a `NEXT_PUBLIC_` variable.
+only when email notifications are desired. Optional public
+variables are `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_SITE_URL`. Private
+credentials belong only in the ignored local `.env.local`; never expose the
+Resend key through a `NEXT_PUBLIC_` variable.
 
-## Visitor analytics endpoint
+## Visitor analytics and consent
 
-The consent tracker posts a validated event to the Portfolio's
-`POST /api/analytics/page-view` handler. It forwards to
-`POST /api/v1/public/analytics/page-view`; the backend persists the page view
-and updates the corresponding visitor session. The backend applies a MongoDB-backed limit of 100 public API requests per
-minute per backend-observed IP, including analytics events. The Portfolio BFF
-preserves `Retry-After` on upstream HTTP 429 responses. The
-Portfolio proxy rejects malformed fields, unsupported locales, and unsafe
-paths, then maps upstream failures to a safe response.
+The Portfolio privacy notice is opt-in. It respects browser Do Not Track and
+Global Privacy Control, and the visitor can later change or revoke consent.
+Page views are sent only after consent to same-origin
+`POST /api/analytics/page-view`, then forwarded to
+`POST /api/v1/public/analytics/page-view`. Events use random first-party
+visitor/session/event IDs, a localized path, page title, locale, optional
+referrer, and user-agent for coarse browser/device parsing. Query strings,
+fragments, screen dimensions, and fingerprinting data are excluded.
 
-Tracking is opt-in and disabled when Do Not Track or Global Privacy Control
-is enabled. The backend stores coarse parsed browser/device/OS and optional
-offline GeoIP location fields, not raw IP addresses or full user-agent strings.
-`PageView` events are idempotent by event UUID. PageView records expire after
-90 days from creation and VisitorSession records 90 days after last activity.
-Message and CMS content are not covered by TTL deletion.
+The backend stores parsed browser/OS/device labels, referrer origin, and
+optional local MaxMind location data; it does not persist raw IP addresses or
+full user-agent strings. Location may be unavailable behind the Portfolio BFF
+because the backend does not trust arbitrary forwarded IP headers. Analytics
+endpoints are rate limited, and the Admin BFF requires an authenticated Admin
+session for `GET /api/v1/admin/analytics/overview`. Analytics retention is
+manual with no TTL index or automated cleanup; operators must define and carry
+out a retention/deletion policy.
 
 ## Environment and validation
 
