@@ -69,7 +69,7 @@ workspace and is never bundled into the Admin app.
 
 | Package | Exact version | Workspace/use |
 |---|---:|---|
-| `mongoose` | `8.24.11` | `apps/backend` only; typed MongoDB ODM, model validation, indexes, and connection lifecycle. |
+| `mongoose` | `9.13.4` | `apps/backend` only; typed MongoDB ODM, model validation, indexes, and connection lifecycle. Requires Node.js `20.19+`. |
 
 ## Backend authentication dependencies added in Phase 6
 
@@ -77,7 +77,6 @@ workspace and is never bundled into the Admin app.
 |---|---:|---|
 | `bcryptjs` | `^3.0.2` | `apps/backend`; bcrypt password hashing at cost 12 without native bindings. |
 | `jose` | `^6.1.3` | `apps/backend`; HS256 access-token signing and verification. |
-| `express-rate-limit` | `^8.2.1` | `apps/backend`; IP and login-address rate limiting for auth endpoints. |
 
 Refresh tokens use Node's built-in `node:crypto` for random generation and
 SHA-256 hashing. Session state is persisted in the existing Mongoose backend.
@@ -94,7 +93,10 @@ bundles. Uploads use signed server parameters and browser-to-Cloudinary transfer
 The language-ID data-contract migration changed no dependencies or package
 versions.
 
-Mongoose's MongoDB driver is transitive. The portfolio manifest has no
+Mongoose's MongoDB driver is transitive and currently resolves to `7.9.1`.
+The backend upgrade from Mongoose 8 was validated with all workspace tests,
+typechecks, linters, and builds; `npm audit` reports zero vulnerabilities.
+The portfolio manifest has no
 Mongoose dependency; the portfolio workspace `npm ls mongoose` check reports
 empty. No connection-pool overrides were added because deployment topology and
 workload measurements are not yet available.
@@ -123,7 +125,7 @@ Existing destination versions were retained for Next.js `16.4.6`, React / React 
 | Styling | `tailwindcss` and `@tailwindcss/turbopack` 4.3.3 |
 | Lint/type checking | `eslint`, `eslint-config-next`, `typescript`, type packages |
 | Admin dashboard, API proxy, locale validation | `apps/admin/src/components/admin/*`, `apps/admin/src/lib/{api,forms,server}/*`, `zod`, `lucide-react` |
-| Admin authentication and sessions | `bcryptjs`, `jose`, `express-rate-limit`, Mongoose `User` / `AuthSession` models, same-origin Admin BFF |
+| Admin authentication and sessions | `bcryptjs`, `jose`, Mongoose `User` / `AuthSession` / `RateLimitCounter` models, same-origin Admin BFF |
 
 ## Peer and version compatibility
 
@@ -155,9 +157,18 @@ The `.env.local` file was not read for values and must not be copied. The source
 
 “No imports found” was established by source import search, not by removal from the source project. Step 2 itself was read-only; the migration added only destination packages needed by migrated code. Resend provider delivery was not tested because no credentials were available, and no real email was sent.
 
-## Phase 8 dependency and vulnerability review
+## Phase 8 dependency and vulnerability review (historical snapshot)
 
-- `npm audit --workspaces --include-workspace-root`: **0 vulnerabilities** reported across the workspace dependency graph.
-- `npm outdated --workspaces --include-workspace-root` found available patch/minor updates, including dotenv `17.4.2`, Mongoose `8.24.12`, Pino `10.4.0`, React/React DOM `19.3.1`, Tailwind `4.3.5`, and Lucide `1.85.0`. It also lists newer major versions for ESLint, TypeScript, Node types, and Mongoose.
-- No packages were upgraded during the audit. Retain the tested manifest versions until compatibility and regression checks are run; do not make blind major upgrades.
+- `npm audit --workspaces --include-workspace-root`: **0 vulnerabilities** reported across the workspace dependency graph after upgrading Mongoose to `9.13.4` / MongoDB driver `7.9.1`.
+- The Phase 8 `npm outdated` output was a point-in-time snapshot; its listed Mongoose `8.24.12` is superseded by the Phase 1 remediation below.
+- No packages were upgraded during the Phase 8 audit. The later Mongoose major upgrade was compatibility-checked and regression-tested as recorded below.
 - The audit used the npm advisory database available at audit time. A clean audit does not replace code review, runtime monitoring, or regular dependency maintenance.
+
+## Phase 1 dependency remediation
+
+The backend now pins its supported major through manifest range
+`mongoose@^9.13.4`; the lockfile resolves `mongoose@9.13.4` and
+`mongodb@7.9.1`. This resolves the three reviewed MongoDB driver advisories.
+The update was validated with 55 backend tests, backend typecheck/lint/build,
+all other workspace checks, and a clean workspace `npm audit`. Mongoose 9
+requires Node.js `20.19.0` or newer.

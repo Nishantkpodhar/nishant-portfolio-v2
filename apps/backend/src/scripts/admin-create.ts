@@ -90,7 +90,7 @@ function safeFailureMessage(error: unknown): string {
       "Configure AUTH_ACCESS_TOKEN_SECRET before creating an admin",
       "Configure MONGODB_URI before creating an admin",
       "Run this command in an interactive terminal to enter the password securely",
-      "Admin setup cancelled",
+      "Password input cancelled",
       "Passwords do not match",
       "Password input ended before completion",
       "Created Admin account could not be verified in MongoDB.",

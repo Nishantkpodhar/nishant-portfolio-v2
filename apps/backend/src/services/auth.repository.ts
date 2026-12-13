@@ -107,7 +107,7 @@ export class MongoAuthRepository implements AuthRepository {
     const session = await AuthSessionModel.findOneAndUpdate(
       { _id: id, refreshTokenHash: currentHash, revokedAt: null, expiresAt: { $gt: now } },
       { $set: { refreshTokenHash: nextHash, lastUsedAt: now } },
-      { new: true },
+      { returnDocument: "after" },
     )
       .select("+refreshTokenHash")
       .exec();
@@ -125,7 +125,7 @@ export class MongoAuthRepository implements AuthRepository {
     const user = await UserModel.findByIdAndUpdate(
       id,
       { $set: { status: "disabled" } },
-      { new: true },
+      { returnDocument: "after" },
     ).exec();
     return mapUser(user);
   }

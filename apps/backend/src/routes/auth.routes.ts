@@ -1,5 +1,4 @@
-import { ipKeyGenerator, rateLimit } from "express-rate-limit";
-import { Router, type Request, type Response } from "express";
+import { Router, type Response } from "express";
 
 import { env } from "../config/env.js";
 import { createAdminAuthentication } from "../middlewares/admin-auth.middleware.js";
@@ -9,8 +8,11 @@ import {
   refreshCookieName,
 } from "../middlewares/auth-cookies.js";
 import { createTrustedOrigin } from "../middlewares/trusted-origin.middleware.js";
+import { createRateLimitMiddleware } from "../middlewares/rate-limit.middleware.js";
 import { getAuthService } from "../services/auth.runtime.js";
 import type { IssuedSession, PublicAdmin } from "../services/auth.service.js";
+import { mongoRateLimitStore } from "../services/rate-limit.store.js";
+import type { RateLimitStore } from "../services/rate-limit.store.js";
 import { loginBodySchema } from "../validators/auth.schemas.js";
 
 export interface AuthRouteService {
@@ -29,16 +31,6 @@ export function authCookieOptions(
     secure: nodeEnv === "production",
     sameSite: "lax",
     path,
-  };
-}
-
-function rateLimitResponse(message: string) {
-  return (_request: Request, response: Response) => {
-    response.status(429).json({
-      success: false,
-      message,
-      code: "RATE_LIMITED",
-    });
   };
 }
 
@@ -67,6 +59,7 @@ function clearSessionCookies(response: Response): void {
 
 export function createAuthRouter(
   getService: () => AuthRouteService | undefined = getAuthService,
+  rateLimitStore: RateLimitStore = mongoRateLimitStore,
 ): Router {
   const authRouter = Router();
   authRouter.use((_request, response, next) => {
@@ -76,38 +69,36 @@ export function createAuthRouter(
   });
   const requireTrustedOrigin = createTrustedOrigin(env.CORS_ORIGINS);
   const requireAdmin = createAdminAuthentication(getService);
-  const loginIpLimit = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 60,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    handler: rateLimitResponse("Too many login attempts. Try again later."),
-  });
-  const loginEmailLimit = rateLimit({
+  const loginIpLimit = createRateLimitMiddleware({
+    namespace: "auth-login",
     windowMs: 15 * 60 * 1000,
     limit: 5,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    keyGenerator: (request) => {
-      const email = request.body && typeof request.body.email === "string"
-        ? request.body.email.trim().toLowerCase()
-        : "";
-      return email ? `email:${email}` : `ip:${ipKeyGenerator(request.ip || "127.0.0.1")}`;
-    },
-    handler: rateLimitResponse("Too many login attempts. Try again later."),
-  });
-  const refreshLimit = rateLimit({
+    identity: (request) => request.ip,
+  }, rateLimitStore);
+  const refreshLimit = createRateLimitMiddleware({
+    namespace: "auth-refresh",
     windowMs: 60 * 1000,
     limit: 30,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    handler: rateLimitResponse("Too many session requests. Try again later."),
-  });
+    identity: (request) => request.ip,
+  }, rateLimitStore);
+  const adminApiLimit = createRateLimitMiddleware({
+    namespace: "admin-api",
+    windowMs: 60 * 1000,
+    limit: 120,
+    identity: (_request, response) => {
+      const admin = response.locals.adminUser;
+      return typeof admin === "object" &&
+        admin !== null &&
+        "id" in admin &&
+        typeof admin.id === "string"
+        ? admin.id
+        : undefined;
+    },
+  }, rateLimitStore);
 
   authRouter.post(
     "/login",
     loginIpLimit,
-    loginEmailLimit,
     requireTrustedOrigin,
     async (request, response) => {
       const input = loginBodySchema.parse(request.body);
@@ -190,7 +181,7 @@ export function createAuthRouter(
     });
   });
 
-  authRouter.get("/me", requireAdmin, (request, response) => {
+  authRouter.get("/me", requireAdmin, adminApiLimit, (_request, response) => {
     response.status(200).json({
       success: true,
       message: "Current admin retrieved",

@@ -8,6 +8,7 @@ import { experienceSchema } from "./models/experience.model.js";
 import { MediaModel, mediaSchema } from "./models/media.model.js";
 import { MessageModel, messageSchema } from "./models/message.model.js";
 import { PageViewModel, pageViewSchema } from "./models/page-view.model.js";
+import { rateLimitCounterSchema } from "./models/rate-limit-counter.model.js";
 import { ProjectModel, projectSchema } from "./models/project.model.js";
 import { SettingModel, settingSchema } from "./models/setting.model.js";
 import { SkillModel, skillSchema } from "./models/skill.model.js";
@@ -22,10 +23,13 @@ function translated<T>(select: (language_id: PortfolioLocale) => T): Translation
 }
 
 test("user and message schemas validate required fields and contact constraints", async () => {
-  const userError = new UserModel({}).validateSync();
-  assert.ok(userError?.errors.email);
-  assert.ok(userError?.errors.displayName);
-  assert.ok(userError?.errors.passwordHash);
+  await assert.rejects(new UserModel({}).validate(), (error: unknown) => {
+    assert.ok(error instanceof mongoose.Error.ValidationError);
+    assert.ok(error.errors.email);
+    assert.ok(error.errors.displayName);
+    assert.ok(error.errors.passwordHash);
+    return true;
+  });
 
   const invalidMessage = new MessageModel({
     name: "Sender",
@@ -107,11 +111,17 @@ test("publishable models default to draft and set publication metadata", async (
 });
 
 test("media, settings, and about schemas have timestamps and required localized fields", async () => {
-  const aboutError = new AboutModel({ slug: "portfolio-about" }).validateSync();
-  assert.ok(aboutError?.errors.translations);
+  await assert.rejects(new AboutModel({ slug: "portfolio-about" }).validate(), (error: unknown) => {
+    assert.ok(error instanceof mongoose.Error.ValidationError);
+    assert.ok(error.errors.translations);
+    return true;
+  });
 
-  const settingError = new SettingModel({ key: "Bad Key" }).validateSync();
-  assert.ok(settingError?.errors.key);
+  await assert.rejects(new SettingModel({ key: "Bad Key" }).validate(), (error: unknown) => {
+    assert.ok(error instanceof mongoose.Error.ValidationError);
+    assert.ok(error.errors.key);
+    return true;
+  });
   assert.ok(settingSchema.options.timestamps);
 
   const media = new MediaModel({
@@ -158,6 +168,7 @@ test("indexes cover unique identities and documented list queries only", () => {
   assert.ok(mediaSchema.indexes().some(([keys, options]) =>
     keys.publicId === 1 && options.unique === true && options.sparse === true,
   ));
+  assert.ok(mediaSchema.indexes().some(([keys]) => keys.url === 1));
   assert.ok(pageViewSchema.indexes().some(([keys, options]) =>
     keys.eventId === 1 && options.unique === true,
   ));
@@ -170,8 +181,46 @@ test("indexes cover unique identities and documented list queries only", () => {
   assert.ok(visitorSessionSchema.indexes().some(([keys]) =>
     keys.visitorId === 1 && keys.firstSeenAt === -1,
   ));
+  assert.ok(visitorSessionSchema.indexes().some(([keys]) =>
+    keys.firstSeenAt === -1 && Object.keys(keys).length === 1,
+  ));
+  assert.ok(visitorSessionSchema.indexes().some(([keys]) =>
+    keys.countryCode === 1 && keys.firstSeenAt === -1,
+  ));
+  assert.ok(visitorSessionSchema.indexes().some(([keys]) =>
+    keys.deviceType === 1 && keys.firstSeenAt === -1,
+  ));
+  assert.equal(pageViewSchema.indexes().some(([keys]) => keys.path === 1), false);
   assert.equal(pageViewSchema.path("ip"), undefined);
   assert.equal(visitorSessionSchema.path("ip"), undefined);
+});
+
+test("analytics retention and rate-limit TTL indexes stay scoped to their intended data", () => {
+  const retentionSeconds = 90 * 24 * 60 * 60;
+  assert.ok(pageViewSchema.indexes().some(([keys, options]) =>
+    keys.createdAt === -1 && options.expireAfterSeconds === retentionSeconds,
+  ));
+  assert.ok(visitorSessionSchema.indexes().some(([keys, options]) =>
+    keys.lastSeenAt === -1 && options.expireAfterSeconds === retentionSeconds,
+  ));
+
+  for (const schema of [
+    aboutSchema,
+    experienceSchema,
+    mediaSchema,
+    messageSchema,
+    projectSchema,
+    settingSchema,
+    skillSchema,
+  ]) {
+    assert.equal(
+      schema.indexes().some(([, options]) => options.expireAfterSeconds !== undefined),
+      false,
+    );
+  }
+  assert.ok(rateLimitCounterSchema.indexes().some(([keys, options]) =>
+    keys.resetAt === 1 && options.expireAfterSeconds === 0,
+  ));
 });
 
 test("analytics models validate UUID identities and expose no raw IP fields", async () => {

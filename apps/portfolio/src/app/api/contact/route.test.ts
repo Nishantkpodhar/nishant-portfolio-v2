@@ -116,6 +116,20 @@ test("contact endpoint does not report success when the backend fails", async ()
   assert.doesNotMatch(JSON.stringify(body), /Database unavailable/);
 });
 
+test("contact endpoint preserves a valid backend Retry-After for rate limits", async () => {
+  const handler = createContactPostHandler({
+    backendUrl: () => "http://localhost:4000",
+    fetchBackend: async () => Response.json(
+      { success: false, code: "RATE_LIMITED" },
+      { status: 429, headers: { "Retry-After": "3600" } },
+    ),
+  });
+  const response = await handler(request(JSON.stringify(validPayload)));
+
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("Retry-After"), "3600");
+});
+
 test("email delivery failure does not undo a contact message already persisted", async () => {
   const handler = createContactPostHandler({
     backendUrl: () => "http://localhost:4000",

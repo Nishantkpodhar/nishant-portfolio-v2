@@ -6,7 +6,7 @@ CRUD and publishing APIs, and published-only public read APIs.
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 20.19 or newer (required by Mongoose 9)
 - npm 12 (use the root lockfile)
 
 ## Setup and commands
@@ -29,6 +29,7 @@ npm run backend:build
 npm run backend:start
 npm run backend:test
 npm run backend:db:check
+npm run backend:db:indexes
 npm run backend:admin:status
 npm run backend:seed -- --dry-run
 ```
@@ -36,17 +37,34 @@ npm run backend:seed -- --dry-run
 `backend:start` runs the compiled build; run `backend:build` first.
 `backend:db:check` requires a configured `MONGODB_URI` and performs only
 database reads: it checks the selected database, model registration, readable
-collections, schema indexes, Admin collection availability, and active Admin
-count. It disables Mongoose automatic collection and index creation for this
-process, does not print the URI or raw database errors, and exits nonzero if a
-collection/index is missing or a check fails.
+collections, collection/index inventory, TTL index and Date-field definitions,
+Admin collection availability, and active Admin count. Optional
+`--check-duplicates` and `--check-ttl-fields` flags perform bounded read-only
+checks; values are not printed. It disables Mongoose automatic collection and
+index creation for this process, does not print the URI or raw database
+errors, and exits nonzero if a collection/index is missing or a check fails.
 Empty/uninitialized collections are reported as partial rather than created.
+`backend:db:indexes` prints a read-only index plan by default. Applying indexes
+requires `--apply --confirm-database <name>` matching `MONGODB_DB_NAME`;
+missing TTL indexes also require `--allow-ttl-indexes`. Unique-index duplicate
+checks and TTL Date-field checks run before creation. See
+[`docs/database/validation.md`](../../docs/database/validation.md).
 `backend:admin:status` is a read-only check that reports the selected database,
 whether the Admin collection exists, and the number of active Admin accounts.
 It does not print user fields, hashes, tokens, or connection details.
-The seed command defaults to dry-run; `npm run backend:seed -- --apply` is the
-only mode that writes to MongoDB. The dry run compares the planned records
-against the configured database using reads only; it reports inserts,
+The seed command defaults to dry-run. For a fresh database, the explicit
+apply command is:
+
+```sh
+npm run backend:seed -- --apply --confirm-database nishant_portfolio --allow-ttl-indexes
+```
+
+`--allow-ttl-indexes` is required when the target is missing TTL indexes
+because existing documents may expire.
+Apply requires an exact explicit database confirmation, stops on conflicts,
+preflights missing unique indexes, creates schema indexes for all 12 models,
+and inserts only missing draft records. The dry run compares the planned
+records against the configured database using reads only; it reports inserts,
 unchanged records, and conflicts without creating collections or indexes.
 Create the first administrator with `npm run backend:admin:create`. At the first
 prompt, enter exactly `CREATE`; the email and display-name prompts follow. The
@@ -55,6 +73,11 @@ active Admin record after insertion before reporting success. Passwords must
 be at least 12 characters and at most 72 UTF-8 bytes. There is no default
 account or password. Disable an account with
 `npm run backend:admin:disable -- --email admin@example.com`.
+For local development only, reset an existing bootstrap Admin password with
+`npm run backend:admin:password-reset`. It requires `NODE_ENV=development`,
+an explicit `MONGODB_DB_NAME`, and interactive confirmation; it revokes that
+account's active sessions. Verify `MONGODB_URI` targets the intended local
+database before running it. Production mode is refused.
 
 ## Configuration
 
@@ -63,9 +86,10 @@ account or password. Disable an account with
 | `NODE_ENV` | `development` | `development`, `test`, or `production`. |
 | `PORT` | `4000` | HTTP port from 1 through 65535. |
 | `APP_NAME` | `nishant-portfolio-backend` | Public application name returned by the version endpoint. |
-| `CORS_ORIGINS` | `http://localhost:3000,http://localhost:3001` | Comma-separated allowed origins. Browser mutations require an exact allowed `Origin`; production requires HTTPS origins and the deployed Admin origin. |
+| `CORS_ORIGINS` | `http://localhost:3000,http://localhost:3001` | Comma-separated allowed origins. Browser mutations require an exact allowed `Origin`; production requires HTTPS origins and the deployed Admin origin. CORS methods and request headers are explicit; credentialed cross-origin requests are disabled. |
+| `TRUST_PROXY_HOPS` | unset | Required in production. Exact integer count of trusted reverse-proxy hops (1–10); confirm the Render/backend topology before setting. Never set Express trust proxy to `true`. |
 | `MONGODB_URI` | unset/blank | Optional `mongodb://` or `mongodb+srv://` connection string in development. Required in production for persisted authentication sessions. |
-| `MONGODB_DB_NAME` | unset | Optional database-name override; otherwise the URI database path is used. Local migration target: `nishant_portfolio`. |
+| `MONGODB_DB_NAME` | unset | Optional app-connection database override; otherwise the URI database path is used. Index/seed apply requires it explicitly. Local migration target: `nishant_portfolio`. |
 | `AUTH_ACCESS_TOKEN_SECRET` | unset/blank | Random signing secret of at least 32 bytes. Required for auth endpoints; mandatory in production. Generate with `openssl rand -base64 48`. |
 | `AUTH_ACCESS_TOKEN_TTL_SECONDS` | `900` | Access-token lifetime, 300–3600 seconds. |
 | `AUTH_REFRESH_TOKEN_TTL_DAYS` | `7` | Absolute refresh-session lifetime, 1–90 days. |
@@ -83,9 +107,9 @@ startup and reports invalid variable names without printing values. Local
 Do not log or commit `MONGODB_URI`; URL-encode special characters in credentials.
 Leave it blank for offline development, or replace the example format with your
 private Atlas connection string.
-Without an Atlas URI, health/version endpoints remain available and database
-features are unavailable. Authentication and admin APIs cannot be used without
-MongoDB and a configured signing secret.
+Without an Atlas URI, liveness/version endpoints remain available and
+database-backed readiness/features are unavailable. Authentication and admin
+APIs cannot be used without MongoDB and a configured signing secret.
 
 ## Foundation API
 
@@ -155,14 +179,22 @@ metadata, a normalized referrer origin, and optional offline MaxMind location
 attributes. Raw IP addresses and full user-agent strings are not persisted.
 Authenticated Admin reporting is available at
 `GET /api/v1/admin/analytics/overview` with date range, country/device filters,
-and pagination. Data retention is manual: there is no TTL index or automated
-cleanup, so operators must define and execute a retention policy.
+and pagination. PageView records expire 90 days after creation; VisitorSession
+records expire 90 days after their last activity. MongoDB's TTL monitor removes
+expired analytics documents asynchronously. Messages and CMS content have no
+TTL index and are never deleted by this policy.
 
 Portfolio `POST /api/contact` forwards to backend persistence first. Resend
 configuration is optional and is used only for a best-effort notification
-after a successful database write. The public route rate limiter is
-process-local and requests arriving through the Portfolio BFF share its
-backend-visible source address; configure edge limits as well. Optional local
+after a successful database write. MongoDB-backed atomic fixed-window limits
+apply per backend-observed IP: public API 100/minute, contact 5/hour, login
+5/15 minutes, and authenticated Admin API 120/minute per user. Responses
+include `Retry-After` when limited. Login/refresh, contact, and Admin API
+limits fail closed if MongoDB rate limiting is unavailable; public read limits
+fail open. Because contact reaches the Backend through the Portfolio BFF,
+the backend-observed IP may be the BFF egress address shared by its visitors.
+Do not forward arbitrary client-supplied `X-Forwarded-For`; verify the
+complete proxy chain before enabling any client-IP forwarding. Optional local
 GeoIP lookup failure does not block contact or analytics writes.
 
 Localized CMS documents store `translations` as an array of objects, each
@@ -192,7 +224,9 @@ Passwords are hashed with bcrypt cost 12 and must be at least 12 characters
 registration or default account. The interactive one-time bootstrap CLI
 requires a database, signing secret, and hidden terminal password entry. A
 unique partial index prevents a second bootstrap admin; account disabling
-revokes all refresh sessions.
+revokes all refresh sessions. A development-only password-recovery CLI changes
+the existing password and revokes active sessions; no production recovery
+workflow is available.
 
 Access tokens are signed HS256 JWTs with a 15-minute default lifetime and are
 checked against the persisted session and active account on every admin
@@ -200,12 +234,14 @@ request. Refresh credentials are opaque random tokens; MongoDB stores only
 their SHA-256 hashes. Refresh rotation detects reuse and revokes the session.
 Sessions have a seven-day absolute expiry and a TTL index.
 
-Login and refresh requests are rate limited (per IP and normalized login
-address). The built-in rate-limit store is process-local; use a shared store or
-an edge rate limiter before running multiple backend instances. Configure
-HTTPS and the exact Admin origin in production. Production startup fails unless
-`MONGODB_URI`, `AUTH_ACCESS_TOKEN_SECRET`, and HTTPS-only `CORS_ORIGINS` are
-configured.
+Login requests are limited to 5 per 15 minutes per backend-observed IP;
+refresh is limited to 30 per minute. MongoDB stores atomic counters with
+HMAC-hashed identities and TTL cleanup. Admin API limits are keyed by the
+authenticated user. Configure HTTPS, the exact Admin origin, and the verified
+`TRUST_PROXY_HOPS` count in production. Production startup fails unless
+`MONGODB_URI`, `AUTH_ACCESS_TOKEN_SECRET`, HTTPS-only `CORS_ORIGINS`, and
+nonzero `TRUST_PROXY_HOPS` are configured. `/api/v1/health` remains a liveness
+check; `/api/v1/health/ready` returns 503 when MongoDB is unavailable.
 
 The temporary `X-Admin-API-Key` mechanism and its environment variable have
 been removed. Admin routes return HTTP 401 without a valid session, HTTP 403

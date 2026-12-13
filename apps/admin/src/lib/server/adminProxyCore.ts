@@ -69,8 +69,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function backendUrl(baseUrl: string | undefined, production: boolean): URL | undefined {
-  if (!baseUrl) return new URL("http://localhost:4000");
+export function resolveBackendUrl(baseUrl: string | undefined, production: boolean): URL | undefined {
+  if (!baseUrl) return production ? undefined : new URL("http://localhost:4000");
 
   try {
     const url = new URL(baseUrl);
@@ -445,7 +445,7 @@ export async function forwardAdminRequest(
   const validatedBody = validateBody(input.section, action ?? "", input.body);
   if ("status" in validatedBody) return validatedBody;
 
-  const baseUrl = backendUrl(config.backendApiBaseUrl, config.production === true);
+  const baseUrl = resolveBackendUrl(config.backendApiBaseUrl, config.production === true);
   if (!baseUrl) return errorResult(503, "Backend is unavailable.", "BACKEND_UNAVAILABLE");
 
   const accessToken = safeCookieValue(input.accessToken);

@@ -148,6 +148,29 @@ test("production BFF refuses an insecure backend URL", async () => {
   assert.equal(fetched, false);
 });
 
+test("production BFF fails closed when the backend URL is missing", async () => {
+  let fetched = false;
+  const result = await forwardAdminRequest(
+    { production: true },
+    {
+      section: "auth",
+      method: "POST",
+      pathSegments: ["login"],
+      body: JSON.stringify({ email: "admin@example.com", password: "pass" }),
+      origin: sameOrigin.origin,
+      expectedOrigin: sameOrigin.expectedOrigin,
+    },
+    async () => {
+      fetched = true;
+      return Response.json({ success: true });
+    },
+  );
+
+  assert.equal(result.status, 503);
+  assert.equal(result.body.code, "BACKEND_UNAVAILABLE");
+  assert.equal(fetched, false);
+});
+
 test("proxy rejects unsupported routes, IDs, queries, JSON, and extra login fields", async () => {
   const unsupported = await forwardAdminRequest(config, {
     section: "admin",

@@ -5,6 +5,7 @@ import express, { type Express } from "express";
 import { environmentSchema } from "./config/env.js";
 import { createAdminAuthentication } from "./middlewares/admin-auth.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
+import { InMemoryRateLimitStore } from "./test-utils/in-memory-rate-limit.store.js";
 import {
   AuthService,
   bcryptPasswordHasher,
@@ -179,14 +180,24 @@ test("production environment requires a signing secret and MongoDB session persi
     AUTH_ACCESS_TOKEN_SECRET: "production-signing-secret-with-32-bytes-minimum",
     MONGODB_URI: "mongodb://127.0.0.1:27017/portfolio",
     CORS_ORIGINS: "https://admin.example.com,https://portfolio.example.com",
+    TRUST_PROXY_HOPS: "1",
   });
   assert.equal(configured.success, true);
+
+  const missingProxyHops = environmentSchema.safeParse({
+    NODE_ENV: "production",
+    AUTH_ACCESS_TOKEN_SECRET: "production-signing-secret-with-32-bytes-minimum",
+    MONGODB_URI: "mongodb://127.0.0.1:27017/portfolio",
+    CORS_ORIGINS: "https://admin.example.com",
+  });
+  assert.equal(missingProxyHops.success, false);
 
   const insecureOrigins = environmentSchema.safeParse({
     NODE_ENV: "production",
     AUTH_ACCESS_TOKEN_SECRET: "production-signing-secret-with-32-bytes-minimum",
     MONGODB_URI: "mongodb://127.0.0.1:27017/portfolio",
     CORS_ORIGINS: "http://admin.example.com",
+    TRUST_PROXY_HOPS: "1",
   });
   assert.equal(insecureOrigins.success, false);
 });
@@ -328,7 +339,7 @@ test("auth routes validate origin and body, keep failures generic, and set secur
     authenticateAccessToken: async () => user,
   };
   const app = express();
-  app.use(express.json(), createAuthRouter(() => service), errorMiddleware);
+  app.use(express.json(), createAuthRouter(() => service, new InMemoryRateLimitStore()), errorMiddleware);
   const server = await listen(app);
 
   try {
@@ -411,11 +422,12 @@ test("login endpoint rate-limits repeated attempts", async () => {
     authenticateAccessToken: async () => null,
   };
   const app = express();
-  app.use(express.json(), createAuthRouter(() => service), errorMiddleware);
+  app.use(express.json(), createAuthRouter(() => service, new InMemoryRateLimitStore()), errorMiddleware);
   const server = await listen(app);
 
   try {
     const statuses: number[] = [];
+    let retryAfter: string | null = null;
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const response = await fetch(`${server.baseUrl}/login`, {
         method: "POST",
@@ -426,9 +438,52 @@ test("login endpoint rate-limits repeated attempts", async () => {
         body: JSON.stringify({ email: "limited@example.com", password: "wrong-password" }),
       });
       statuses.push(response.status);
+      if (attempt === 5) retryAfter = response.headers.get("Retry-After");
     }
     assert.deepEqual(statuses, [401, 401, 401, 401, 401, 429]);
+    assert.ok(Number(retryAfter) >= 1);
     assert.equal(loginCalls, 5);
+  } finally {
+    await server.close();
+  }
+});
+
+test("authenticated admin API is limited to 120 requests per user per minute", async () => {
+  const user: PublicAdmin = {
+    id: "0123456789abcdef01234567",
+    email: "admin@example.com",
+    displayName: "Portfolio Admin",
+  };
+  const service: AuthRouteService = {
+    login: async () => null,
+    refresh: async () => null,
+    logout: async () => undefined,
+    authenticateAccessToken: async () => user,
+  };
+  const app = express();
+  app.use(
+    express.json(),
+    createAuthRouter(() => service, new InMemoryRateLimitStore()),
+    errorMiddleware,
+  );
+  const server = await listen(app);
+
+  try {
+    const statuses: number[] = [];
+    let retryAfter: string | null = null;
+    for (let attempt = 0; attempt < 121; attempt += 1) {
+      const response = await fetch(`${server.baseUrl}/me`, {
+        headers: { Cookie: "portfolio_access=test-access-token" },
+      });
+      statuses.push(response.status);
+      if (attempt === 120) {
+        retryAfter = response.headers.get("Retry-After");
+      }
+    }
+
+    assert.equal(statuses.filter((status) => status === 200).length, 120);
+    assert.equal(statuses[120], 429);
+    assert.ok(Number(retryAfter) >= 1);
   } finally {
     await server.close();
   }

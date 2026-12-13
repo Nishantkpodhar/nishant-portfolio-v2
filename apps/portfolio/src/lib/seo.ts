@@ -3,8 +3,35 @@ import type { Metadata } from "next";
 import { routing } from "../i18n/routing";
 import type { PortfolioLocale } from "../features/portfolio/portfolioTypes";
 
-function resolveSiteUrl(value: string | undefined): URL {
-  const url = new URL(value || "https://your-domain.com");
+interface SiteUrlEnvironment {
+  NODE_ENV?: string;
+  VERCEL_ENV?: string;
+  VERCEL_URL?: string;
+}
+
+const placeholderHosts = new Set([
+  "example.com",
+  "www.example.com",
+  "your-domain.com",
+  "www.your-domain.com",
+]);
+
+export function resolveSiteUrl(
+  value: string | undefined,
+  environment: SiteUrlEnvironment = process.env,
+): URL {
+  const isProduction = environment.NODE_ENV === "production";
+  const previewUrl = environment.VERCEL_ENV === "preview" && environment.VERCEL_URL
+    ? `https://${environment.VERCEL_URL}`
+    : undefined;
+  const configuredUrl = value?.trim() || previewUrl ||
+    (isProduction ? undefined : "https://your-domain.com");
+
+  if (!configuredUrl) {
+    throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTPS origin in production");
+  }
+
+  const url = new URL(configuredUrl);
   if (
     !["http:", "https:"].includes(url.protocol) ||
     url.username ||
@@ -12,7 +39,8 @@ function resolveSiteUrl(value: string | undefined): URL {
     url.pathname !== "/" ||
     url.search ||
     url.hash ||
-    (process.env.NODE_ENV === "production" && url.protocol !== "https:")
+    (isProduction && placeholderHosts.has(url.hostname)) ||
+    (isProduction && url.protocol !== "https:")
   ) {
     throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTPS origin in production");
   }

@@ -3,6 +3,7 @@ import helmet from "helmet";
 import { Router } from "express";
 
 import { corsMiddleware } from "./config/cors.js";
+import { env } from "./config/env.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import healthRouter from "./routes/health.routes.js";
@@ -15,6 +16,8 @@ import { requestLogger } from "./utils/logger.js";
 const app = express();
 const apiRouter = Router();
 
+app.set("trust proxy", env.TRUST_PROXY_HOPS ?? false);
+
 apiRouter.use("/health", healthRouter);
 apiRouter.use("/version", versionRouter);
 apiRouter.use("/auth", authRouter);
@@ -23,6 +26,10 @@ apiRouter.use("/public", publicRouter);
 
 app.disable("x-powered-by");
 app.use(requestLogger);
+app.use((_request, response, next) => {
+  response.setHeader("X-Robots-Tag", "noindex, nofollow");
+  next();
+});
 app.use(helmet());
 app.use(corsMiddleware);
 app.use(express.json({ limit: "1mb" }));

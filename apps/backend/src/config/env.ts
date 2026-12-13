@@ -41,11 +41,17 @@ const optionalValue = z.preprocess(
   z.string().trim().min(1).optional(),
 );
 
+const optionalProxyHops = z.preprocess(
+  (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.coerce.number().int().min(0).max(10).optional(),
+);
+
 export const environmentSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   APP_NAME: z.string().trim().min(1).default("nishant-portfolio-backend"),
   CORS_ORIGINS: originList,
+  TRUST_PROXY_HOPS: optionalProxyHops,
   MONGODB_URI: mongoUri,
   MONGODB_DB_NAME: z.string().trim().min(1).optional(),
   AUTH_ACCESS_TOKEN_SECRET: z.preprocess(
@@ -87,6 +93,16 @@ export const environmentSchema = z.object({
       code: "custom",
       path: ["MONGODB_URI"],
       message: "is required in production for authentication sessions",
+    });
+  }
+  if (
+    value.NODE_ENV === "production" &&
+    (value.TRUST_PROXY_HOPS === undefined || value.TRUST_PROXY_HOPS === 0)
+  ) {
+    context.addIssue({
+      code: "custom",
+      path: ["TRUST_PROXY_HOPS"],
+      message: "must be explicitly set to the trusted Render proxy hop count in production",
     });
   }
 });

@@ -1,4 +1,4 @@
-import type { FilterQuery, Model, SortOrder } from "mongoose";
+import type { Model, QueryFilter, SortOrder } from "mongoose";
 import { findPublished } from "../models/publication.js";
 import type { PublicationFields } from "../models/model.types.js";
 
@@ -61,11 +61,11 @@ export function adaptModel<T>(model: Model<T>): ResourceModel {
     publishedOnly: boolean,
   ): ResourceListQuery =>
     createListQuery(async (sort, skip, limit) => {
-      const typedFilter = filter as FilterQuery<T>;
+      const typedFilter = filter as QueryFilter<T>;
       const query = publishedOnly
         ? findPublished(
             model as Model<T & PublicationFields>,
-            filter as FilterQuery<T & PublicationFields>,
+            filter as QueryFilter<T & PublicationFields>,
           )
         : model.find(typedFilter);
       return query.sort(sort).skip(skip).limit(limit).lean().exec() as Promise<unknown[]>;
@@ -86,7 +86,7 @@ export function adaptModel<T>(model: Model<T>): ResourceModel {
     }),
     countDocuments: (filter) => ({
       async exec() {
-        return model.countDocuments(filter as FilterQuery<T>).exec();
+        return model.countDocuments(filter as QueryFilter<T>).exec();
       },
     }),
     async create(value) {

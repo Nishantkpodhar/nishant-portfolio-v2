@@ -64,3 +64,17 @@ test("page-view route rejects invalid events and fails closed on upstream errors
   assert.equal(unavailable.status, 503);
   assert.equal(fetchCount, 1);
 });
+
+test("page-view route preserves Retry-After from an upstream rate limit", async () => {
+  const handler = createPageViewPostHandler({
+    backendUrl: () => "https://backend.example",
+    fetchBackend: async () => Response.json(
+      { success: false },
+      { status: 429, headers: { "Retry-After": "60" } },
+    ),
+  });
+  const response = await handler(request(JSON.stringify(payload)));
+
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("Retry-After"), "60");
+});

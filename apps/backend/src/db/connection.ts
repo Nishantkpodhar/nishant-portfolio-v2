@@ -1,10 +1,24 @@
 import mongoose from "mongoose";
-import type { Connection } from "mongoose";
+import type { ConnectOptions, Connection } from "mongoose";
 
 import { env } from "../config/env.js";
 import { logger } from "../utils/logger.js";
 
 let connectionPromise: Promise<typeof mongoose> | undefined;
+
+export function getMongoConnectionOptions(
+  nodeEnv: typeof env.NODE_ENV,
+  databaseName?: string,
+): ConnectOptions {
+  return {
+    ...(databaseName ? { dbName: databaseName } : {}),
+    autoCreate: nodeEnv !== "production",
+    autoIndex: nodeEnv !== "production",
+    connectTimeoutMS: 30_000,
+    serverSelectionTimeoutMS: 30_000,
+    ...(nodeEnv === "production" ? { tls: true } : {}),
+  };
+}
 
 mongoose.connection.on("connected", () => {
   logger.info("MongoDB connection established");
@@ -22,7 +36,7 @@ mongoose.connection.on("error", (error: unknown) => {
   );
 });
 
-export async function connectDatabase(): Promise<Connection> {
+export async function connectDatabase(overrides: ConnectOptions = {}): Promise<Connection> {
   if (!env.MONGODB_URI) {
     throw new Error("MONGODB_URI is required to connect to MongoDB");
   }
@@ -32,7 +46,10 @@ export async function connectDatabase(): Promise<Connection> {
   }
 
   if (!connectionPromise) {
-    const options = env.MONGODB_DB_NAME ? { dbName: env.MONGODB_DB_NAME } : {};
+    const options = {
+      ...getMongoConnectionOptions(env.NODE_ENV, env.MONGODB_DB_NAME),
+      ...overrides,
+    };
     connectionPromise = mongoose.connect(env.MONGODB_URI, options).catch((error: unknown) => {
       connectionPromise = undefined;
       throw error;

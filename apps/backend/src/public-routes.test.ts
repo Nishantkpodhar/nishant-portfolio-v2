@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { randomUUID } from "node:crypto";
 import type { AddressInfo } from "node:net";
 import test from "node:test";
 import express from "express";
 
 import { createPublicRouter } from "./routes/public.routes.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
+import { InMemoryRateLimitStore } from "./test-utils/in-memory-rate-limit.store.js";
 import type { PersistContactInput } from "./services/contact.service.js";
 
 const payload = {
@@ -32,6 +34,7 @@ async function withPublicServer(
       locationSource: null,
     }),
     databaseReady: () => true,
+    rateLimitStore: new InMemoryRateLimitStore(),
   }));
   app.use(errorMiddleware);
   const server = app.listen(0);
@@ -90,4 +93,47 @@ test("public contact route rejects missing idempotency keys without persisting",
     assert.equal(result.code, "INVALID_IDEMPOTENCY_KEY");
   });
   assert.equal(saveCount, 0);
+});
+
+test("public contact route allows five submissions per IP per hour", async () => {
+  let saveCount = 0;
+  await withPublicServer(async () => {
+    saveCount += 1;
+    return { duplicate: false, createdAt: new Date() };
+  }, async (baseUrl) => {
+    const statuses: number[] = [];
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      const response = await fetch(`${baseUrl}/api/v1/public/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": randomUUID(),
+        },
+        body: JSON.stringify(payload),
+      });
+      statuses.push(response.status);
+      if (attempt === 5) {
+        assert.ok(Number(response.headers.get("Retry-After")) >= 1);
+      }
+    }
+
+    assert.deepEqual(statuses, [201, 201, 201, 201, 201, 429]);
+  });
+  assert.equal(saveCount, 5);
+});
+
+test("public API allows 100 requests per backend-observed IP per minute", async () => {
+  await withPublicServer(async () => ({
+    duplicate: false,
+    createdAt: new Date(),
+  }), async (baseUrl) => {
+    const statuses: number[] = [];
+    for (let attempt = 0; attempt < 101; attempt += 1) {
+      const response = await fetch(`${baseUrl}/api/v1/public/not-a-resource`);
+      statuses.push(response.status);
+    }
+
+    assert.equal(statuses.slice(0, 100).every((status) => status === 404), true);
+    assert.equal(statuses[100], 429);
+  });
 });

@@ -52,8 +52,9 @@ export const visitorSessionSchema = new Schema<VisitorSession>(
 
 visitorSessionSchema.index({ sessionId: 1 }, { unique: true });
 visitorSessionSchema.index({ visitorId: 1, firstSeenAt: -1 });
-visitorSessionSchema.index({ lastSeenAt: -1 });
-visitorSessionSchema.index({ countryCode: 1, lastSeenAt: -1 });
-visitorSessionSchema.index({ deviceType: 1, lastSeenAt: -1 });
+visitorSessionSchema.index({ firstSeenAt: -1 });
+visitorSessionSchema.index({ lastSeenAt: -1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 });
+visitorSessionSchema.index({ countryCode: 1, firstSeenAt: -1 });
+visitorSessionSchema.index({ deviceType: 1, firstSeenAt: -1 });
 
 export const VisitorSessionModel = model<VisitorSession>("VisitorSession", visitorSessionSchema);

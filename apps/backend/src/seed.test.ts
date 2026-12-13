@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { buildSeedDocuments } from "./scripts/seed-content.js";
-import { insertOnlyUpsert } from "./scripts/seed-safety.js";
+import { insertOnlyUpsert, parseSeedArguments } from "./scripts/seed-safety.js";
 import { portfolioLocales } from "./models/model.types.js";
 
 test("seed uses only the existing portfolio content in every locale", () => {
@@ -50,4 +50,24 @@ test("seed upserts are insert-only and cannot overwrite existing content", () =>
     },
   });
   assert.equal("$set" in operation.updateOne.update, false);
+});
+
+test("seed apply requires an explicit confirmed database and rejects ambiguous modes", () => {
+  assert.deepEqual(parseSeedArguments([]), { apply: false, allowTtlIndexes: false });
+  assert.deepEqual(parseSeedArguments(["--dry-run"]), { apply: false, allowTtlIndexes: false });
+  assert.deepEqual(
+    parseSeedArguments([
+      "--apply",
+      "--confirm-database",
+      "nishant_portfolio",
+      "--allow-ttl-indexes",
+    ]),
+    { apply: true, confirmDatabase: "nishant_portfolio", allowTtlIndexes: true },
+  );
+  assert.throws(() => parseSeedArguments(["--apply"]), /requires --confirm-database/);
+  assert.throws(
+    () => parseSeedArguments(["--apply", "--dry-run", "--confirm-database", "db"]),
+    /cannot be used together/,
+  );
+  assert.throws(() => parseSeedArguments(["--allow-ttl-indexes"]), /only valid with --apply/);
 });

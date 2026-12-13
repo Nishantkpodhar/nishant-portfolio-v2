@@ -85,30 +85,60 @@ it, and an unavailable backend never falls back to mock content.
 The route trims and validates the name (1–100 characters), email (valid syntax,
 at most 254 characters), subject (1–150 characters, no line breaks), and
 message (10–5,000 characters). Request bodies are limited to 16 KiB, and
-malformed JSON receives HTTP 400. Email HTML fields are escaped, and provider
-logs include only the error type. Responses use `{ "message": "..." }`.
+malformed JSON receives HTTP 400. It creates an idempotency key when the
+caller does not supply a valid UUID, then forwards the submission to the
+backend's `POST /api/v1/public/contact`. The backend persists the Message
+before returning success; duplicate keys do not create another record.
+
+Only after persistence succeeds does the Portfolio route attempt an optional
+Resend notification. Email delivery is best-effort: a provider/configuration
+failure is logged by error type and does not undo a saved message or turn a
+successful persistence response into a failure. Email HTML fields are escaped.
 `Accept-Language` selects localized responses for `en`, `hi`, `de`, `fr`, or
 `es`; unsupported values fall back to English.
 
 | HTTP status | Meaning |
 |---|---|
-| `200` | Resend accepted the message. |
+| `200` | Backend persistence succeeded (including an idempotent duplicate); the Portfolio route returns this after the backend's `201`/`200`. |
 | `400` | The request body or contact details are invalid. |
-| `500` | Email configuration is missing or an unexpected handler error occurred. |
-| `502` | Resend returned an email delivery error. |
+| `429` | Backend contact rate limit was reached. |
+| `502` | Backend returned an invalid response. |
+| `503` | Backend/database is unavailable or persistence did not succeed. |
 | `413` | The request body exceeds 16 KiB. |
 
 The localized ContactForm still sends the four fields to `/api/contact`, shows
 the existing loading/success/error messages, resets only after success, and
-retains input after failure. The endpoint has no application-level rate limit;
-configure and verify a platform/edge rate limit before enabling public email
-delivery.
+retains input after failure. MongoDB applies an atomic limit of 5 contact
+submissions per hour per backend-observed IP; the Portfolio BFF forwards
+`Retry-After` on HTTP 429 responses. Because the BFF makes the server-to-server
+request, visitors behind the same Portfolio egress may share one bucket.
+Confirm the trusted proxy chain before forwarding any client IP; do not trust
+arbitrary client-supplied `X-Forwarded-For`.
 
 The server-side route uses `resend@6.41.0`. Required server-only variables:
-`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`. Optional public
-variables are `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_SITE_URL`. Private
-credentials belong only in the ignored local `.env.local`; never expose the
-Resend key through a `NEXT_PUBLIC_` variable.
+`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` are required
+together only to enable email notification; all three are optional for message
+persistence. Optional public variables are `NEXT_PUBLIC_CONTACT_EMAIL` and
+`NEXT_PUBLIC_SITE_URL`. Private credentials belong only in the ignored local
+`.env.local`; never expose the Resend key through a `NEXT_PUBLIC_` variable.
+
+## Visitor analytics endpoint
+
+The consent tracker posts a validated event to the Portfolio's
+`POST /api/analytics/page-view` handler. It forwards to
+`POST /api/v1/public/analytics/page-view`; the backend persists the page view
+and updates the corresponding visitor session. The backend applies a MongoDB-backed limit of 100 public API requests per
+minute per backend-observed IP, including analytics events. The Portfolio BFF
+preserves `Retry-After` on upstream HTTP 429 responses. The
+Portfolio proxy rejects malformed fields, unsupported locales, and unsafe
+paths, then maps upstream failures to a safe response.
+
+Tracking is opt-in and disabled when Do Not Track or Global Privacy Control
+is enabled. The backend stores coarse parsed browser/device/OS and optional
+offline GeoIP location fields, not raw IP addresses or full user-agent strings.
+`PageView` events are idempotent by event UUID. PageView records expire after
+90 days from creation and VisitorSession records 90 days after last activity.
+Message and CMS content are not covered by TTL deletion.
 
 ## Environment and validation
 
@@ -118,6 +148,7 @@ Set the backend origin in `apps/portfolio/.env.local`:
 BACKEND_API_BASE_URL=http://localhost:4000
 ```
 
-No MongoDB Atlas credentials were available during Phase 4, so a live
-MongoDB-backed integration could not be verified. Automated client tests use
-mocked HTTP responses and do not require Atlas.
+Automated client tests use mocked HTTP responses and do not require MongoDB.
+This documentation audit did not access the configured database or perform
+live persistence checks; prior database verification recorded elsewhere is
+historical evidence, not a result of this audit.

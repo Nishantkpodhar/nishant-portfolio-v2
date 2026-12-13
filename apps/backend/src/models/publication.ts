@@ -1,5 +1,10 @@
 import { Schema } from "mongoose";
-import type { FilterQuery, Model, Schema as MongooseSchema } from "mongoose";
+import type {
+  HydratedDocument,
+  Model,
+  QueryFilter,
+  Schema as MongooseSchema,
+} from "mongoose";
 
 import { contentStatuses } from "./model.types.js";
 import type { PublicationFields } from "./model.types.js";
@@ -17,10 +22,8 @@ export const publicationFields = {
   pendingChanges: { type: Schema.Types.Mixed, default: undefined },
 };
 
-export function addPublicationLifecycle<T extends PublicationFields, M extends Model<T>>(
-  schema: MongooseSchema<T, M>,
-): void {
-  schema.pre("validate", function () {
+export function addPublicationLifecycle<T extends PublicationFields>(schema: MongooseSchema<T>): void {
+  schema.pre("validate", function (this: HydratedDocument<T>) {
     if (this.status === "published" && !this.publishedAt) {
       this.publishedAt = new Date();
     }
@@ -32,7 +35,7 @@ export function addPublicationLifecycle<T extends PublicationFields, M extends M
 
 export function findPublished<T extends PublicationFields>(
   model: Model<T>,
-  filter: FilterQuery<T> = {},
+  filter: QueryFilter<T> = {},
 ) {
   return model.find({ ...filter, status: "published" });
 }

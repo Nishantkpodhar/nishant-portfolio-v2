@@ -22,7 +22,22 @@ Login failures always return HTTP 401 with `Invalid email or password`; the
 response does not identify whether the account or password was incorrect.
 Refresh-token reuse revokes that session. Missing/expired sessions return
 HTTP 401. Authentication configuration or database failures return HTTP 503.
-Login and refresh requests are rate limited.
+Login is limited to 5 requests per 15 minutes per backend-observed IP; refresh
+is limited to 30 requests per minute. Public API requests are limited to 100
+per minute per backend-observed IP, contact submissions to 5 per hour, and
+authenticated Admin API requests to 120 per minute per user. Rate-limited
+responses include `Retry-After`. Login, contact, and Admin API limits fail
+closed when MongoDB is unavailable; public read limits fail open.
+
+The limits use atomic MongoDB counters with HMAC-hashed identities and TTL
+cleanup. The Backend trusts only an explicitly configured proxy hop count via
+`TRUST_PROXY_HOPS`; production must set the exact verified topology and never
+trust arbitrary `X-Forwarded-For` values. Requests forwarded by the Portfolio
+BFF may share its backend-visible source IP unless a verified client-IP
+forwarding chain is configured.
+
+`GET /api/v1/health` is liveness-only. `GET /api/v1/health/ready` returns
+HTTP 503 until MongoDB is connected.
 
 Cookie names are `portfolio_access` and `portfolio_refresh`. Both are
 HttpOnly, SameSite=Lax, host-only, and Secure in production. The access cookie
@@ -43,9 +58,10 @@ All routes below are under `/api/v1/admin`. Supported collections:
 | Media metadata | `/media` | Publishable |
 | Messages | `/messages` | Inbox state, not publishable |
 
-`Users` has no admin endpoint. The Phase 2 User model is reserved for the
-authentication work planned for Phase 6 and is not suitable for unauthenticated
-user management.
+`Users` has no admin endpoint. The User model backs administrator
+authentication and is managed only through the one-time bootstrap/disable
+operator commands; there is no public registration or dashboard user
+management.
 
 | Method | Path | Behavior |
 |---|---|---|
@@ -62,7 +78,9 @@ user management.
 
 The publishing action routes apply to About, Skills, Experiences, Projects,
 Settings, and Media. Messages support ordinary CRUD and `status` filtering;
-their inbox statuses are `unread`, `read`, and `archived`.
+their allowed statuses are `new`, legacy `unread`, `read`, `replied`, and
+`archived`. New contact submissions are persisted with status `new`; status
+transitions stamp `readAt`, `repliedAt`, or `archivedAt` as applicable.
 
 ### Example: create a draft Skill
 
@@ -238,5 +256,7 @@ Production startup requires both the database URI and signing secret.
 The temporary `X-Admin-API-Key`/`ADMIN_API_KEY` mechanism has been removed.
 The Admin BFF uses the cookie session and the backend verifies the account and
 session for every admin request. Public endpoints remain unauthenticated and
-read-only. The built-in rate limiter uses an in-process store; horizontally
-scaled deployments must configure a shared limiter or edge rate limiting.
+read-only. Rate-limit counters are shared through MongoDB, so quotas aggregate
+across Backend instances. The configured window resets logically on the next
+atomic request; MongoDB TTL deletion is asynchronous and is only storage
+cleanup.

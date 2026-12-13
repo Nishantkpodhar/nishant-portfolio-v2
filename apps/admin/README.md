@@ -75,16 +75,19 @@ Disable an account and revoke its sessions with:
 npm run backend:admin:disable -- --email admin@example.com
 ```
 
-The login rate limiter uses the backend process-local store. Before deploying
-multiple backend instances, configure a shared rate-limit store or an edge
-rate limiter. See the [backend authentication guide](../backend/README.md) and
+The backend uses shared MongoDB rate-limit counters: login is capped at five
+requests per 15 minutes per observed IP, and authenticated Admin API traffic at
+120 requests per minute per user. The deployment must set the exact verified
+`TRUST_PROXY_HOPS` value; do not trust arbitrary forwarded headers. See the
+[backend authentication guide](../backend/README.md) and
 [Admin architecture](../../docs/architecture/admin-dashboard.md).
 
 Visitor analytics is visible only to authenticated admins. Public tracking is
 gated behind the Portfolio opt-in notice and disabled when Do Not Track or
 Global Privacy Control is enabled. Analytics records do not store raw IPs or
-full user-agent strings and have manual retention; define an approved
-retention and deletion procedure before production use.
+full user-agent strings. PageView records expire after 90 days and visitor
+sessions after 90 days without activity; Message and CMS content are not
+covered by TTL deletion.
 
 ## Translations and publishing
 

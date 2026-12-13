@@ -38,9 +38,11 @@ operational prerequisites below are resolved.** No deployment was performed.
   and reference-safe deletion with disposable assets.
 - [ ] Resend delivery and provider failure handling using a controlled test
   mailbox.
-- [ ] Configure and verify an edge/platform rate limit on `POST /api/contact`.
-- [ ] If running multiple backend instances, configure a shared or edge
-  authentication rate limit.
+- [ ] Set and verify the exact `TRUST_PROXY_HOPS` count for the production
+  Render topology; do not enable blanket XFF trust.
+- [ ] Verify which client IP the Portfolio-to-Backend path exposes. Until a
+  trusted chain is established, per-IP contact limits may be shared by BFF
+  visitors.
 - [ ] Set production HTTPS domains and exact backend `CORS_ORIGINS`; supply all
   required secrets via a deployment secret manager.
 - [ ] Configure MongoDB backup/restore, monitoring, alerting, error tracking,
@@ -52,10 +54,11 @@ operational prerequisites below are resolved.** No deployment was performed.
 
 ## Known limitations
 
-- The current health endpoint is a liveness check, not a database readiness
-  check.
-- Authentication rate limiting is process-local and does not aggregate across
-  instances.
+- `/api/v1/health` is liveness-only; use `/api/v1/health/ready` for MongoDB
+  readiness.
+- MongoDB-backed rate counters are shared across backend instances, but the
+  client-IP semantics of the Portfolio BFF and Render proxy chain need live
+  verification.
 - No live infrastructure credentials were configured, so live integrations
   and production behavior remain unverified.
 - `npm audit` reports known advisories only; a zero result is not proof of
