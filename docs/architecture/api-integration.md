@@ -148,6 +148,7 @@ Set the backend origin in `apps/portfolio/.env.local`:
 BACKEND_API_BASE_URL=http://localhost:4000
 ```
 
-No MongoDB Atlas credentials were available during Phase 4, so a live
-MongoDB-backed integration could not be verified. Automated client tests use
-mocked HTTP responses and do not require Atlas.
+Automated client tests use mocked HTTP responses and do not require MongoDB.
+This documentation audit did not access the configured database or perform
+live persistence checks; prior database verification recorded elsewhere is
+historical evidence, not a result of this audit.

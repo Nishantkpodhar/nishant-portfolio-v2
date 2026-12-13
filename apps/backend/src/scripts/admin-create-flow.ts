@@ -87,7 +87,7 @@ export function readHiddenPassword(
     const onData: PasswordDataListener = (chunk) => {
       for (const character of Buffer.isBuffer(chunk) ? chunk.toString("utf8") : chunk) {
         if (character === "\u0003") {
-          finish(new Error("Admin setup cancelled"));
+          finish(new Error("Password input cancelled"));
           return;
         }
         if (character === "\r" || character === "\n") {

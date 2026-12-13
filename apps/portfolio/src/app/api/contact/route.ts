@@ -270,6 +270,10 @@ export function createContactPostHandler(dependencies: ContactDependencies = {})
       backendBody.success !== true
     ) {
       const status = response.status === 400 || response.status === 429 ? response.status : 503;
+      const retryAfter = response.headers.get("Retry-After");
+      const headers = status === 429 && retryAfter && /^\d+$/.test(retryAfter)
+        ? { "Retry-After": retryAfter }
+        : undefined;
       return Response.json(
         {
           success: false,
@@ -278,7 +282,7 @@ export function createContactPostHandler(dependencies: ContactDependencies = {})
               ? getResponseMessage(request, "invalidDetails")
               : getResponseMessage(request, "unable"),
         },
-        { status },
+        { status, headers },
       );
     }
 

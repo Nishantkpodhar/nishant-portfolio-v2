@@ -72,13 +72,14 @@ injection, status endpoint, and production locked state have been removed.
 
 ## Rate limiting and deployment
 
-Backend login requests have IP and normalized-email rate limits; refresh has
-an IP rate limit. The current `express-rate-limit` memory store is per
-process. Production deployments with multiple backend instances must configure
-a shared rate-limit store or enforce equivalent limits at the edge. Production
-must use HTTPS and configure the Admin origin in `CORS_ORIGINS`. Keep the JWT
-secret and MongoDB URI in server-side secret management; do not put them in
-`NEXT_PUBLIC_*` variables.
+Backend login is limited to 5 requests per 15 minutes per backend-observed IP;
+refresh is limited to 30 per minute. Authenticated Admin API traffic is limited
+to 120 requests per minute per user. Atomic MongoDB counters aggregate across
+Backend instances and fail closed when unavailable. Configure the exact
+`TRUST_PROXY_HOPS` value for the deployed topology; do not trust arbitrary
+forwarded headers. Production must use HTTPS and configure the Admin origin in
+`CORS_ORIGINS`. Keep the JWT secret and MongoDB URI in server-side secret
+management; do not put them in `NEXT_PUBLIC_*` variables.
 
 The Admin BFF uses `BACKEND_API_BASE_URL` as a server-only origin, restricts
 route resources/actions/query keys, scopes Settings to `portfolio-ui`, caps
@@ -121,6 +122,7 @@ rate limiting, and production configuration requirements. Database-backed
 session persistence still needs verification against a configured MongoDB
 deployment; ordinary tests use repository fakes and do not require Atlas.
 
-The backend rate limiter requires a shared store before horizontal scaling.
+Live MongoDB index creation and readiness behavior still require deployment
+verification.
 The first-admin bootstrap is intentionally one-time; recover a lost
 administrator through a separately controlled database-operator procedure.

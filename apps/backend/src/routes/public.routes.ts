@@ -1,5 +1,4 @@
-import { ipKeyGenerator, rateLimit } from "express-rate-limit";
-import { Router, type Request, type Response } from "express";
+import { Router } from "express";
 import mongoose from "mongoose";
 
 import { createPublicController } from "../controllers/public.controller.js";
@@ -7,6 +6,9 @@ import { lookupGeoLocation } from "../services/geo-location.service.js";
 import { persistContactMessage } from "../services/contact.service.js";
 import { createVisitorAnalyticsService } from "../services/visitor-analytics.service.js";
 import type { PersistContactInput } from "../services/contact.service.js";
+import { mongoRateLimitStore } from "../services/rate-limit.store.js";
+import type { RateLimitStore } from "../services/rate-limit.store.js";
+import { createRateLimitMiddleware } from "../middlewares/rate-limit.middleware.js";
 import type { PageViewSubmission } from "../validators/public.schemas.js";
 import {
   contactSubmissionSchema,
@@ -21,16 +23,7 @@ interface PublicRouteDependencies {
   lookupLocation?: typeof lookupGeoLocation;
   analytics?: ReturnType<typeof createVisitorAnalyticsService>;
   databaseReady?: () => boolean;
-}
-
-function rateLimitResponse(message: string) {
-  return (_request: Request, response: Response) => {
-    response.status(429).json({
-      success: false,
-      message,
-      code: "RATE_LIMITED",
-    });
-  };
+  rateLimitStore?: RateLimitStore;
 }
 
 function localeFromHeader(value: string | undefined) {
@@ -48,23 +41,21 @@ export function createPublicRouter(dependencies: PublicRouteDependencies = {}): 
   const lookupLocation = dependencies.lookupLocation ?? lookupGeoLocation;
   const analytics = dependencies.analytics ?? createVisitorAnalyticsService();
   const databaseReady = dependencies.databaseReady ?? isDatabaseReady;
+  const rateLimitStore = dependencies.rateLimitStore ?? mongoRateLimitStore;
 
-  const contactLimit = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 20,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    keyGenerator: (request) => ipKeyGenerator(request.ip || "127.0.0.1"),
-    handler: rateLimitResponse("Too many contact submissions. Try again later."),
-  });
-  const analyticsLimit = rateLimit({
+  router.use(createRateLimitMiddleware({
+    namespace: "public-api",
     windowMs: 60 * 1000,
-    limit: 120,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    keyGenerator: (request) => ipKeyGenerator(request.ip || "127.0.0.1"),
-    handler: rateLimitResponse("Analytics request limit reached."),
-  });
+    limit: 100,
+    storeFailure: "open",
+    identity: (request) => request.ip,
+  }, rateLimitStore));
+  const contactLimit = createRateLimitMiddleware({
+    namespace: "public-contact",
+    windowMs: 60 * 60 * 1000,
+    limit: 5,
+    identity: (request) => request.ip,
+  }, rateLimitStore);
 
   router.post("/contact", contactLimit, async (request, response) => {
     if (!databaseReady()) {
@@ -90,7 +81,7 @@ export function createPublicRouter(dependencies: PublicRouteDependencies = {}): 
     });
   });
 
-  router.post("/analytics/page-view", analyticsLimit, async (request, response) => {
+  router.post("/analytics/page-view", async (request, response) => {
     if (!databaseReady()) {
       throw new ApiError(503, "Database is unavailable", "DATABASE_UNAVAILABLE");
     }

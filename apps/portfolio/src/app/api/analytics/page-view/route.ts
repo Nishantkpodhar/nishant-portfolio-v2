@@ -85,9 +85,16 @@ export function createPageViewPostHandler(dependencies: PageViewRouteDependencie
     }
 
     if (!response.ok) {
+      const retryAfter = response.headers.get("Retry-After");
+      const headers = response.status === 429 && retryAfter && /^\d+$/.test(retryAfter)
+        ? { "Retry-After": retryAfter }
+        : undefined;
       return Response.json(
         { success: false },
-        { status: response.status === 429 ? 429 : response.status === 400 ? 400 : 503 },
+        {
+          status: response.status === 429 ? 429 : response.status === 400 ? 400 : 503,
+          headers,
+        },
       );
     }
 

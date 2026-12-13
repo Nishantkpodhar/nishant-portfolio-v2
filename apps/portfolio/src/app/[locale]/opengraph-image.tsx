@@ -93,17 +93,6 @@ export default async function OpenGraphImage({ params }: Props) {
           <span>Node.js</span>
         </div>
 
-        <div
-          style={{
-            position: "absolute",
-            bottom: 35,
-            right: 75,
-            fontSize: 20,
-            color: "#71717a",
-          }}
-        >
-          nishantkumar.dev
-        </div>
       </div>
     ),
     {

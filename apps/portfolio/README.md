@@ -6,7 +6,8 @@ Spanish using localized routes such as `/en` and `/hi`.
 
 ## Requirements and commands
 
-Use Node.js 20.9 or newer and npm 12 from the repository root:
+Use Node.js 20.19 or newer and npm 12 from the repository root. The backend
+workspace's Mongoose version sets the monorepo's minimum Node.js version:
 
 ```sh
 npm install
@@ -86,16 +87,21 @@ validates and forwards an idempotency-keyed submission to backend Message
 persistence. Success is returned only after the backend confirms persistence.
 Resend (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) is optional
 and sends a best-effort notification after the database write. Invalid JSON
-and oversized requests are rejected. The backend has a process-local rate
-limiter; configure a platform/edge rate limit too.
+and oversized requests are rejected. The backend applies a MongoDB-backed
+limit of five contact submissions per hour per backend-observed IP and returns
+the upstream `Retry-After` header when limited. Since the Portfolio BFF
+forwards server-to-server, visitors may share its egress-IP bucket until the
+trusted client-IP proxy chain is verified. Do not forward arbitrary
+client-supplied `X-Forwarded-For`.
 
 The privacy notice asks visitors to opt in before page-view events are sent.
 Do Not Track and Global Privacy Control are respected; visitors can change
 consent later, and declining removes locally stored analytics IDs. Events
 contain a localized path, title, first-party random IDs, locale, referrer, and
 browser user-agent only for coarse parsing. The backend does not persist raw
-IP addresses or full user-agent strings. Analytics is manually retained and
-has no automatic TTL cleanup. Optional location enrichment uses a local
+IP addresses or full user-agent strings. PageView records expire after 90
+days; visitor sessions expire 90 days after last activity. Optional location
+enrichment uses a local
 MaxMind City database; no external GeoIP service is called.
 
 Localized metadata, canonical URLs, language alternates, Open Graph/Twitter

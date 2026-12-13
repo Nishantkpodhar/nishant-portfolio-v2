@@ -50,8 +50,7 @@ export const pageViewSchema = new Schema<PageView>(
 
 pageViewSchema.index({ eventId: 1 }, { unique: true });
 pageViewSchema.index({ sessionId: 1, createdAt: -1 });
-pageViewSchema.index({ createdAt: -1 });
-pageViewSchema.index({ path: 1, createdAt: -1 });
+pageViewSchema.index({ createdAt: -1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 });
 pageViewSchema.index({ countryCode: 1, createdAt: -1 });
 pageViewSchema.index({ deviceType: 1, createdAt: -1 });
 

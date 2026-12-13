@@ -3,7 +3,7 @@ import "server-only";
 import { cookies } from "next/headers";
 
 import type { AdminIdentity } from "../api/adminAuthApi";
-import { accessCookieName } from "./adminProxyCore";
+import { accessCookieName, resolveBackendUrl } from "./adminProxyCore";
 
 type AdminSessionCheck =
   | { status: "authenticated"; user: AdminIdentity }
@@ -11,24 +11,11 @@ type AdminSessionCheck =
   | { status: "unavailable" };
 
 function backendEndpoint(): URL | null {
-  const baseUrl = process.env.BACKEND_API_BASE_URL ?? "http://localhost:4000";
-  try {
-    const url = new URL(baseUrl);
-    if (
-      !["http:", "https:"].includes(url.protocol) ||
-      (process.env.NODE_ENV === "production" && url.protocol !== "https:") ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash ||
-      (url.pathname !== "/" && url.pathname !== "")
-    ) {
-      return null;
-    }
-    return new URL("/api/v1/auth/me", url);
-  } catch {
-    return null;
-  }
+  const baseUrl = resolveBackendUrl(
+    process.env.BACKEND_API_BASE_URL,
+    process.env.NODE_ENV === "production",
+  );
+  return baseUrl ? new URL("/api/v1/auth/me", baseUrl) : null;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

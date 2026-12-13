@@ -2,11 +2,13 @@
 
 ## Scope and source data
 
-The backend uses Mongoose `8.24.11` with the existing MongoDB Node.js driver defaults.
-No connection-pool or timeout overrides are set because deployment topology,
-concurrency, and observed operation times are not yet known. Monitor Atlas
-connection counts, pool wait/checkout behavior, operation latency, and
-connection errors before tuning those values.
+The backend uses Mongoose `9.13.4` and MongoDB Node.js driver `7.9.1`.
+Connections use 30-second connect and server-selection timeouts. Production
+also enforces TLS and disables automatic collection/index creation; indexes
+are applied explicitly after operator review. No connection-pool override is
+set because deployment topology, concurrency, and observed operation times
+are not yet known. Monitor Atlas connection counts, pool wait/checkout
+behavior, operation latency, and connection errors before tuning the pool.
 
 The source for portfolio seed content is
 [`apps/portfolio/src/data/portfolio.mock.json`](../../apps/portfolio/src/data/portfolio.mock.json),
@@ -82,17 +84,30 @@ the public-content helper. A public registration endpoint does not exist.
 - Media indexes: sparse unique indexes on Cloudinary `assetId` and `publicId`
   support idempotent confirmation, duplicate detection, and safe deletion
   while retaining compatibility with older metadata records.
-- Index definitions are tested offline; applying/building indexes against a
-  database happens only when explicitly running the seed with `--apply`.
+- Visitor analytics indexes: unique `PageView.eventId`, session/date, date,
+  country/date, and device/date indexes; unique `VisitorSession.sessionId`,
+  visitor/first-seen, first-seen, last-seen, country/first-seen, and
+  device/first-seen indexes.
+- Rate-limit counters use a TTL index on `resetAt`; the atomic update resets
+  expired windows without relying on asynchronous TTL cleanup.
+- Media URLs are indexed because CMS writes validate them with `$in` lookups.
+  The prior PageView path/date and VisitorSession country/device plus
+  last-seen indexes did not align with current match predicates and are no
+  longer declared. Existing database indexes are not automatically dropped;
+  inspect their usage before any manual removal.
+- Index definitions are tested offline. Production indexes are planned and
+  applied with `backend:db:indexes`; apply requires an exact database
+  confirmation, a unique-key duplicate preflight, and explicit TTL approval.
 
 ## Connection lifecycle and environment
 
-`MONGODB_URI` is optional so Phase 1 endpoints continue to run without Atlas
+`MONGODB_URI` is optional in development so endpoints can run without Atlas
 credentials. When present, it must use `mongodb://` or `mongodb+srv://` and
-the server connects before listening. `MONGODB_DB_NAME` optionally selects a
-database name; otherwise the database path in the URI is used. The current local migration target is
-`nishant_portfolio`, configured in the ignored `apps/backend/.env`. Connection
-errors are logged by error type only, never with the URI or error message.
+the server connects before listening. Production requires TLS. `MONGODB_DB_NAME`
+optionally selects a database name for app connections; otherwise the
+database path in the URI is used. Index and seed apply commands require an
+explicit configured database name. Connection errors are logged by error
+type only, never with the URI or error message.
 Production additionally requires `MONGODB_URI` and a random
 `AUTH_ACCESS_TOKEN_SECRET` of at least 32 bytes; without persisted MongoDB
 sessions, admin authentication cannot start.
@@ -119,8 +134,11 @@ with the documented URI format to connect. Do not commit a populated `.env`.
 `npm run backend:seed -- --dry-run` is equivalent. The dry run connects to the
 selected database to compare stable IDs and reports inserts, unchanged
 records, and conflicts. It disables automatic collection/index creation and
-performs no writes. Only `npm run backend:seed -- --apply` is allowed to
-initialize indexes and insert records.
+performs no writes. Only `npm run backend:seed -- --apply --confirm-database <name>` is allowed to
+initialize indexes and insert records; if TTL indexes are missing, it also
+requires `--allow-ttl-indexes`. Seed apply checks missing unique indexes for
+duplicate values, validates missing TTL fields, creates schema indexes for
+all 12 models, and then inserts the approved fixture records.
 
 The seed transforms 19 records from the existing mock data: one About, seven
 Skills, five Experiences, five Projects, and one Setting. Each record contains
@@ -135,9 +153,9 @@ is never imported or run during server startup.
 
 Model validation, language-ID completeness, lifecycle behavior, query/index
 definitions, seed counts, and insert-only operation shape are tested offline.
-The local MongoDB URI is configured in the ignored Backend `.env`; a read-only
-diagnostic previously found the selected `nishant_portfolio` database without
-initialized application collections. The approved seed has since initialized
-the schema; all 19 draft records and indexes were verified. Detailed results
-are recorded in
+Prior database and seed verification is recorded in
 [`docs/migration/language-id-data-migration.md`](../migration/language-id-data-migration.md).
+This audit did not read the ignored `.env` values, connect to MongoDB, or
+revalidate the live collection/index state. Treat the migration note as
+historical evidence and rerun the documented read-only diagnostic only against
+an authorized database before relying on its current status.

@@ -10,6 +10,8 @@ export { MessageModel, messageSchema, messageStatuses } from "./message.model.js
 export type { Message, MessageStatus } from "./message.model.js";
 export { PageViewModel, pageViewSchema } from "./page-view.model.js";
 export type { PageView } from "./page-view.model.js";
+export { RateLimitCounterModel, rateLimitCounterSchema } from "./rate-limit-counter.model.js";
+export type { RateLimitCounter } from "./rate-limit-counter.model.js";
 export { ProjectModel, projectSchema } from "./project.model.js";
 export type { Project, ProjectTranslation } from "./project.model.js";
 export { SettingModel, settingSchema } from "./setting.model.js";

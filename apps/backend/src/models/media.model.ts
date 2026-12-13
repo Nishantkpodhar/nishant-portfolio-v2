@@ -70,6 +70,7 @@ export const mediaSchema = new Schema<Media, Model<Media>>(
 );
 
 addPublicationLifecycle(mediaSchema);
+mediaSchema.index({ url: 1 });
 mediaSchema.index({ assetId: 1 }, { unique: true, sparse: true });
 mediaSchema.index({ publicId: 1 }, { unique: true, sparse: true });
 

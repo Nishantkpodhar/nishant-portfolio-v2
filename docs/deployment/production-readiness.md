@@ -1,8 +1,9 @@
 # Production deployment readiness
 
-No deployment was performed as part of Phase 8. There is no provider-specific
-infrastructure configuration in this repository; choose hosting that supports
-the runtime requirements below and keep credentials in its secret manager.
+No deployment has been performed. Render is the documented backend target,
+but no Render service or provider-specific infrastructure manifest is
+configured in this repository. Keep credentials in the provider secret
+manager.
 
 ## Required environment
 
@@ -57,9 +58,10 @@ npm run build --workspace=@nishant-portfolio/portfolio
 ```
 
 Deploy the backend as a long-running Node.js service that supports SIGTERM and
-graceful shutdown. Run the Admin and Portfolio Next.js servers in compatible
-Node.js runtimes. Use the checked-in workspace lockfile and Node.js 20.9 or
-newer.
+graceful shutdown. `/api/v1/health` is liveness; `/api/v1/health/ready`
+checks MongoDB readiness. Run the Admin and Portfolio Next.js servers in
+compatible Node.js runtimes. Use the checked-in workspace lockfile and Node.js
+20.19 or newer (Mongoose 9 requirement).
 
 ## Operational setup
 
@@ -75,13 +77,12 @@ newer.
 5. Provision the initial Admin through the interactive backend CLI in a
    controlled one-off environment. Do not use the CLI against production
    without an approved operator and a verified target database.
-6. Configure Cloudinary and Resend only if those features are enabled. Verify
+7. Configure Cloudinary and Resend only if those features are enabled. Verify
    upload restrictions and delivery with disposable test assets/messages.
-7. Monitor backend liveness at `/api/v1/health`, and separately alert on
-   MongoDB connectivity, auth failures, contact provider errors, and Cloudinary
-   failures. The health endpoint does not prove that database-backed routes
-   are ready.
-8. Test rollback and recovery, including restoring MongoDB backups and
+8. Monitor liveness at `/api/v1/health` and readiness at
+   `/api/v1/health/ready`; alert on MongoDB connectivity, auth failures,
+   contact provider errors, and Cloudinary failures.
+9. Test rollback and recovery, including restoring MongoDB backups and
    disabling/revoking an Admin account. No database migration or production
    seed is automatic.
 9. Approve an analytics privacy notice, consent implementation, and manual
@@ -91,7 +92,7 @@ newer.
 ## Deployment blockers
 
 - Live MongoDB, Cloudinary, and Resend integration checks have not been run.
-- No production domains, hosting provider, secret-manager values, backup
+- No production domains, Render service, secret-manager values, backup
   policy, monitoring setup, or rollback procedure have been supplied.
 - Contact endpoint edge rate limiting must be configured and verified before
   production contact collection or optional email delivery is enabled.

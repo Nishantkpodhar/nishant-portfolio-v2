@@ -411,6 +411,7 @@ test("mounted API requires configured authentication and keeps public reads avai
   try {
     const health = await fetch(`${baseUrl}/health`);
     assert.equal(health.status, 200);
+    assert.equal(health.headers.get("X-Robots-Tag"), "noindex, nofollow");
 
     const version = await fetch(`${baseUrl}/version`);
     assert.equal(version.status, 200);
@@ -425,6 +426,7 @@ test("mounted API requires configured authentication and keeps public reads avai
     });
 
     const admin = await fetch(`${baseUrl}/admin/skills`);
+    assert.equal(admin.headers.get("X-Robots-Tag"), "noindex, nofollow");
     if (env.AUTH_ACCESS_TOKEN_SECRET) {
       assert.equal(admin.status, 401);
       assert.deepEqual(await admin.json(), {
@@ -443,6 +445,7 @@ test("mounted API requires configured authentication and keeps public reads avai
 
     const publicResponse = await fetch(`${baseUrl}/public/skills?language_id=en`);
     assert.equal(publicResponse.status, 503);
+    assert.equal(publicResponse.headers.get("X-Robots-Tag"), "noindex, nofollow");
     assert.deepEqual(await publicResponse.json(), {
       success: false,
       message: "Database is unavailable",

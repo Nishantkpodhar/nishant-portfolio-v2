@@ -30,7 +30,7 @@ async function main(): Promise<void> {
     const user = await UserModel.findOneAndUpdate(
       { email },
       { $set: { status: "disabled" } },
-      { new: true },
+      { returnDocument: "after" },
     )
       .select("_id email")
       .exec();

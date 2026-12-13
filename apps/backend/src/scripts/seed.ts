@@ -1,26 +1,31 @@
 import mongoose from "mongoose";
+import type { Model } from "mongoose";
 
 import { AboutModel } from "../models/about.model.js";
 import { AuthSessionModel } from "../models/auth-session.model.js";
 import { ExperienceModel } from "../models/experience.model.js";
 import { MediaModel } from "../models/media.model.js";
 import { MessageModel } from "../models/message.model.js";
+import { PageViewModel } from "../models/page-view.model.js";
 import { ProjectModel } from "../models/project.model.js";
+import { RateLimitCounterModel } from "../models/rate-limit-counter.model.js";
 import { SettingModel } from "../models/setting.model.js";
 import { SkillModel } from "../models/skill.model.js";
 import { UserModel } from "../models/user.model.js";
+import { VisitorSessionModel } from "../models/visitor-session.model.js";
 import type { SeedDocuments } from "./seed-content.js";
 import { buildSeedDocuments } from "./seed-content.js";
 import { env } from "../config/env.js";
 import { connectDatabase, disconnectDatabase } from "../db/connection.js";
+import {
+  findUniqueIndexDuplicates,
+  hasInvalidDateValues,
+  indexMatchesSchema,
+} from "../db/index-guard.js";
 import { logger } from "../utils/logger.js";
-import { insertOnlyUpsert } from "./seed-safety.js";
+import { insertOnlyUpsert, parseSeedArguments } from "./seed-safety.js";
 
 const argumentsList = process.argv.slice(2);
-const applyChanges = argumentsList.includes("--apply");
-const validArguments =
-  argumentsList.length <= 1 &&
-  argumentsList.every((argument) => argument === "--apply" || argument === "--dry-run");
 
 class SafeSeedError extends Error {}
 
@@ -164,39 +169,111 @@ async function buildPlan(entries: SeedEntry[]) {
   return plan;
 }
 
+async function verifyIndexCandidates<T>(
+  model: Model<T>,
+  database: NonNullable<Awaited<ReturnType<typeof connectDatabase>>["db"]>,
+  allowTtlIndexes: boolean,
+): Promise<void> {
+  const collectionExists = await database
+    .listCollections({ name: model.collection.name }, { nameOnly: true })
+    .hasNext();
+  const actualIndexes = collectionExists ? await model.collection.indexes() : [];
+  const schemaIndexes = model.schema.indexes();
+
+  if (
+    actualIndexes.some(
+      (actual) =>
+        actual.expireAfterSeconds !== undefined &&
+        !schemaIndexes.some(([keys, options]) =>
+          indexMatchesSchema(actual, keys, options),
+        ),
+    )
+  ) {
+    throw new SafeSeedError(
+      `Index creation stopped: ${model.modelName} has an unexpected TTL index`,
+    );
+  }
+
+  const missingTtlIndexes = schemaIndexes.filter(
+    ([keys, options]) =>
+      options.expireAfterSeconds !== undefined &&
+      !actualIndexes.some((actual) => indexMatchesSchema(actual, keys, options)),
+  );
+  if (missingTtlIndexes.length > 0 && !allowTtlIndexes) {
+    throw new SafeSeedError(
+      "Index creation stopped: missing TTL indexes require --allow-ttl-indexes because existing documents may expire",
+    );
+  }
+  for (const [keys] of missingTtlIndexes) {
+    const field = Object.keys(keys)[0];
+    if (!field || model.schema.path(field)?.instance !== "Date") {
+      throw new SafeSeedError(`Index creation stopped: ${model.modelName} TTL field is not a Date`);
+    }
+    if (collectionExists && (await hasInvalidDateValues(model, field))) {
+      throw new SafeSeedError(
+        `Index creation stopped: ${model.modelName}.${field} contains a non-Date TTL value`,
+      );
+    }
+  }
+
+  const duplicates = await findUniqueIndexDuplicates(model, database);
+  if (duplicates.length > 0) {
+    throw new SafeSeedError(
+      `Index creation stopped: ${model.modelName} has duplicate values for a required unique index`,
+    );
+  }
+}
+
 async function initializeIndexes(): Promise<void> {
-  await Promise.all([
-    AboutModel.init(),
-    AuthSessionModel.init(),
-    SkillModel.init(),
-    ExperienceModel.init(),
-    ProjectModel.init(),
-    SettingModel.init(),
-    MessageModel.init(),
-    UserModel.init(),
-    MediaModel.init(),
-  ]);
+  const createIndexes = [
+    () => AboutModel.createIndexes(),
+    () => AuthSessionModel.createIndexes(),
+    () => SkillModel.createIndexes(),
+    () => ExperienceModel.createIndexes(),
+    () => ProjectModel.createIndexes(),
+    () => SettingModel.createIndexes(),
+    () => MessageModel.createIndexes(),
+    () => UserModel.createIndexes(),
+    () => MediaModel.createIndexes(),
+    () => VisitorSessionModel.createIndexes(),
+    () => PageViewModel.createIndexes(),
+    () => RateLimitCounterModel.createIndexes(),
+  ];
+
+  for (const createIndexesForModel of createIndexes) {
+    await createIndexesForModel();
+  }
 }
 
 async function runSeed(): Promise<void> {
-  if (!validArguments) {
-    throw new SafeSeedError("Use no arguments or specify only --dry-run or --apply");
-  }
+  const options = parseSeedArguments(argumentsList);
+  const applyChanges = options.apply;
   if (!env.MONGODB_URI) {
     throw new SafeSeedError("MONGODB_URI is not configured; no seed writes were made");
+  }
+  if (
+    applyChanges &&
+    (!env.MONGODB_DB_NAME || options.confirmDatabase !== env.MONGODB_DB_NAME)
+  ) {
+    throw new SafeSeedError(
+      "--apply requires --confirm-database to exactly match the configured MONGODB_DB_NAME",
+    );
   }
 
   const documents = buildSeedDocuments();
   await validateSeedDocuments(documents);
   const entries = seedEntries(documents);
 
-  if (!applyChanges) {
-    mongoose.set("autoIndex", false);
-    mongoose.set("autoCreate", false);
-  }
-  await connectDatabase();
+  mongoose.set("autoIndex", false);
+  mongoose.set("autoCreate", false);
+  const connection = await connectDatabase({ autoCreate: false, autoIndex: false });
 
   try {
+    if (applyChanges && connection.name !== options.confirmDatabase) {
+      throw new SafeSeedError(
+        "Seed stopped without writing: selected database does not match --confirm-database",
+      );
+    }
     const plan = await buildPlan(entries);
     const counts = {
       records: plan.length,
@@ -221,6 +298,25 @@ async function runSeed(): Promise<void> {
       );
     }
 
+    if (!connection.db) {
+      throw new SafeSeedError("No MongoDB database is selected; no seed writes were made");
+    }
+    const database = connection.db;
+    const indexChecks = [
+      () => verifyIndexCandidates(AboutModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(AuthSessionModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(SkillModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(ExperienceModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(ProjectModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(SettingModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(MessageModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(UserModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(MediaModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(VisitorSessionModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(PageViewModel, database, options.allowTtlIndexes),
+      () => verifyIndexCandidates(RateLimitCounterModel, database, options.allowTtlIndexes),
+    ];
+    for (const check of indexChecks) await check();
     await initializeIndexes();
     for (const item of plan) {
       if (item.status === "insert") await item.entry.insertIfMissing();
